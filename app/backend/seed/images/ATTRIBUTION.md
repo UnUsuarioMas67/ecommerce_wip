@@ -1,0 +1,198 @@
+# Product image sources
+
+Images were located through the [Openverse](https://openverse.org/) API using
+the search terms in `images/manifest.json`. Only results marked for commercial
+use were downloaded. Attribution for each file is listed below.
+
+- `images/mouses/MOU-001-thumb.jpg` — "Logitech MX Master 3S HS09" by Hayden Schiff (by). https://creativecommons.org/licenses/by/4.0/
+- `images/mouses/MOU-001-1.jpg` — "Logitech MX Master 3S HS19" by Hayden Schiff (by). https://creativecommons.org/licenses/by/4.0/
+- `images/mouses/MOU-001-2.jpg` — "Logitech MX Master 3S HS04" by Hayden Schiff (by). https://creativecommons.org/licenses/by/4.0/
+- `images/mouses/MOU-001-3.jpg` — "Logitech MX Master 3S HS16" by Hayden Schiff (by). https://creativecommons.org/licenses/by/4.0/
+- `images/mouses/MOU-002-thumb.jpg` — "G9's Weight Tuning System" by Erik Charlton (by). https://creativecommons.org/licenses/by/2.0/
+- `images/mouses/MOU-002-1.jpg` — "My Desk - 18th December 07" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-002-2.jpg` — "Keyboard" by webhamster (by). https://creativecommons.org/licenses/by/2.0/
+- `images/mouses/MOU-002-3.jpg` — "Logitech G5" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-003-thumb.jpg` — "Apple generation III" by Johan Larsson (by). https://creativecommons.org/licenses/by/2.0/
+- `images/mouses/MOU-003-1.jpg` — "Refresh" by Saad Baig (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/mouses/MOU-003-2.jpg` — "Healthy Gaming" by Ruanon (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-003-3.jpg` — "HDR photo of Razer Mouse" by subflux (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-004-thumb.jpg` — "Desk - 1st September '09" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-004-1.jpg` — "Desk - 5th October '09" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-004-2.jpg` — "Computer Mouse Isolated on White Background" by Trostle (by). https://creativecommons.org/licenses/by/2.0/
+- `images/mouses/MOU-004-3.jpg` — "Computer Mouse" by espensorvik (by). https://creativecommons.org/licenses/by/2.0/
+- `images/mouses/MOU-005-thumb.jpg` — "Desktop July 2014" by Seluryar (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-005-1.jpg` — "BitFenix Prodigy" by TJStamp (by). https://creativecommons.org/licenses/by/2.0/
+- `images/mouses/MOU-005-2.jpg` — "Refresh" by Saad Baig (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/mouses/MOU-005-3.jpg` — "Desk April 2014" by Seluryar (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-006-thumb.jpg` — "Microsoft Sculpt Ergonomic Mouse" by mastermaq (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-006-1.jpg` — "Microsoft Sculpt Ergonomic Mouse (13491077733)" by Mack Male from Edmonton, AB, Canada (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-006-2.jpg` — "Microsoft Computer Mouse (17390241610)" by Cheon Fong Liew from Kluang, Malaysia (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mouses/MOU-006-3.jpg` — "Microsoft Notebook Optical Mouse 3000" by liewcf (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/keyboards/KEY-001-thumb.jpg` — "ASUS PB278Q (PXL 20250914 223256075)" by Hayden Schiff (by). https://creativecommons.org/licenses/by/4.0/
+- `images/keyboards/KEY-001-1.jpg` — "Nice little Keychron keyboard and Mac Mini (54850084703)" by Thomas Vogt from Paderborn, Deutschland (by). https://creativecommons.org/licenses/by/4.0/
+- `images/keyboards/KEY-001-2.jpg` — "computer keyboard" by abegum (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-001-3.jpg` — "Computer Keyboard - stock photo" by espensorvik (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-002-thumb.jpg` — "Logitech MX Keys YR0073 Wireless Keyboard" by TaurusEmerald (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/keyboards/KEY-002-1.jpg` — "Logitech G15 Keyboard" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/keyboards/KEY-002-2.jpg` — "Fast Hands" by chrismetcalfTV (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-002-3.jpg` — "My Desk - 18th December 07" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/keyboards/KEY-003-thumb.jpg` — "Apple generation III" by Johan Larsson (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-003-1.jpg` — "Back again" by Johan Larsson (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-003-2.jpg` — "Workstation - April 2011" by Forrestal_PL (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/keyboards/KEY-003-3.jpg` — "Razer BlackWidow Ultimate 2014 Elite Mechanical Gaming Keyboard" by osman.gucel (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-004-thumb.jpg` — "Desktop July 2014" by Seluryar (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/keyboards/KEY-004-1.webp` — "Scrambled widely across this black board" by sagesolar (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-004-2.jpg` — "'Smurf', Smith-Corona Corsair Deluxe" by mpclemens (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-004-3.jpg` — "BitFenix Prodigy" by TJStamp (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-005-thumb.jpg` — "ducky-shine4" by Sinchen.Lin (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-005-1.jpg` — "ducky-zero-dk2108" by Sinchen.Lin (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-005-2.jpg` — "ducky-shine4" by Sinchen.Lin (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-005-3.jpg` — "ducky-zero-dk2108" by Sinchen.Lin (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-006-thumb.jpg` — "Microsoft Type Cover 2 - IMG_4253" by Nicola since 1972 (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-006-1.jpg` — "Microsoft Type Cover 2 - IMG_4252" by Nicola since 1972 (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-006-2.jpg` — "Microsoft Surface 2" by Janitors (by). https://creativecommons.org/licenses/by/2.0/
+- `images/keyboards/KEY-006-3.jpg` — "Microsoft Surface 2" by Janitors (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-001-thumb.jpg` — "SONY Noise Canceling Headphone WH-1000XM5" by TheBetterDay (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/headphones/HDP-001-1.jpg` — "SONY Noise Canceling Headphone WH-1000XM5" by TheBetterDay (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/headphones/HDP-001-2.jpg` — "SONY Noise Canceling Headphone WH-1000XM5" by TheBetterDay (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/headphones/HDP-001-3.jpg` — "SONY Noise Canceling Headphone WH-1000XM5" by TheBetterDay (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/headphones/HDP-002-thumb.jpg` — "Checking out the Bose headphones!" by daveparker (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-002-1.jpg` — "BOSE Headphone" by bfishadow (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-002-2.jpg` — "Bose Headphones" by JeepersMedia (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-002-3.jpg` — "Darfting out my plans for the day on my train commute is a serene almost meditative activity. Of course, I do have my noise cancelling @bose headphones 🎧 on. The leather journal and cover are from @delfonics_official. Very nice to the touch. Pr" by Do8y (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/headphones/HDP-003-thumb.jpg` — "Sennheiser Headphone Model" by xddorox (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-003-1.jpg` — "Silicon Sennheiser headphone case with a magnetic catch" by renaissancechambara (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-003-2.jpg` — "Silicon Sennheiser headphone case with a magnetic catch" by renaissancechambara (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-003-3.jpg` — "Thank you so much @aschek , these head phones are the best quality ive ever had. I really appreciate!! #sennheiser #headphone #bestquality #perfectsound #music" by ettorebechis (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-004-thumb.jpg` — "12. Audio-Technica headphones" by Audio-TechnicaUK (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/headphones/HDP-004-1.jpg` — "Audio-Technica headphone stand @ Shasonic" by Audio-TechnicaUK (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/headphones/HDP-004-2.jpg` — "Audio-Technica headphone stand @ Shasonic" by Audio-TechnicaUK (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/headphones/HDP-004-3.jpg` — "23. Audio-Technica headphones" by Audio-TechnicaUK (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/headphones/HDP-005-thumb.jpg` — "P1040740" by nSeika (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-005-1.jpg` — "Headphones Razer" by Lan Lanister (cc0). https://creativecommons.org/publicdomain/zero/1.0/
+- `images/headphones/HDP-005-2.jpg` — "P1150645.jpg" by nSeika (by). https://creativecommons.org/licenses/by/2.0/
+- `images/headphones/HDP-005-3.jpg` — "Canalphone sleeves" by HereToHelp (by-sa). https://creativecommons.org/licenses/by-sa/3.0/
+- `images/headphones/HDP-006-thumb.jpg` — "Headphones" by TalAtlas (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/headphones/HDP-006-1.jpg` — "Headphones" by TalAtlas (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/headphones/HDP-006-2.jpg` — "Headphones" by matsuyuki (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/headphones/HDP-006-3.jpg` — "Headphones iPhone 3G S 32GB, schwarz" by renatomitra (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/gamepads/GMP-001-thumb.jpg` — "Xbox Wireless Controller, Model 1914 'Shock Blue'" by mliu92 (by-sa). https://creativecommons.org/licenses/by-sa/3.0/
+- `images/gamepads/GMP-001-1.jpg` — "Xbox Wireless Controller (Halo 5 Spartan Locke, Model 1697)" by mliu92 (by-sa). https://creativecommons.org/licenses/by-sa/3.0/
+- `images/gamepads/GMP-001-2.jpg` — "Forza Horizon 5 Limited Edition Xbox Wireless Controller" by WikiPediaAid (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/gamepads/GMP-001-3.jpg` — "Xbox Wireless Controller, Model 1914 'Shock Blue'" by mliu92 (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/gamepads/GMP-002-thumb.jpg` — "Playstation 5 DualSense controller in Midnight Black, 2026-02-07 (detail of joysticks)" by Chris Woodrich (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/gamepads/GMP-002-1.jpg` — "Playstation 5 DualSense controller in Midnight Black, 2026-02-07 (front)" by Chris Woodrich (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/gamepads/GMP-002-2.jpg` — "Playstation 5 DualSense controller in Midnight Black, 2026-02-07 (rear)" by Chris Woodrich (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/gamepads/GMP-002-3.png` — "PlayStation 5 and DualSense with transparent background" by Soberian (this retouched file)Osh33m (original photograph) (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/gamepads/GMP-003-thumb.jpg` — "Logitech F310 Gamepad" by Santeri Viinamäki (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/gamepads/GMP-003-1.jpg` — "Logitech F310 Gamepad (cropped)" by Santeri Viinamäki (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/gamepads/GMP-003-2.jpg` — "Logitech F310, reverse" by FreeMediaKid! (by). https://creativecommons.org/licenses/by/4.0/
+- `images/gamepads/GMP-003-3.jpg` — "Logitech F310 & F710" by Wstomsk (by-sa). https://creativecommons.org/licenses/by-sa/3.0/
+- `images/gamepads/GMP-004-thumb.jpg` — "Razer BlackWidow Ultimate 2014 Elite Mechanical Gaming Keyboard" by osman.gucel (by). https://creativecommons.org/licenses/by/2.0/
+- `images/gamepads/GMP-004-1.jpg` — "Mi nuevo juguete <3" by JosewShots (by). https://creativecommons.org/licenses/by/2.0/
+- `images/gamepads/GMP-004-2.jpg` — "Razer Orbweaver Mechanical PC Gaming Keypad" by osman.gucel (by). https://creativecommons.org/licenses/by/2.0/
+- `images/gamepads/GMP-004-3.jpg` — "Razer Onza Tournament Edition Xbox360 Controller" by Zirguezi (cc0). https://creativecommons.org/publicdomain/zero/1.0/deed.en/
+- `images/gamepads/GMP-005-thumb.jpg` — "Nintendo Switch Pro Controller" by matsuyuki (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/gamepads/GMP-005-1.jpg` — "Nintendo Switch Pro Controller" by matsuyuki (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/gamepads/GMP-005-2.jpg` — "Nintendo Switch Pro Controller Zelda" by TaurusEmerald (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/gamepads/GMP-005-3.jpg` — "Nintendo Switch Pro Controller" by matsuyuki (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/gamepads/GMP-006-thumb.png` — "8BitDo Ultimate 2C Controller and Retro Receiver for PS" by Lemonix1004 (cc0). https://creativecommons.org/publicdomain/zero/1.0/deed.en/
+- `images/gamepads/GMP-006-1.jpg` — "8BitDo Ultimate 2C Wireless Controller Wukong" by A particle for world to form (by). https://creativecommons.org/licenses/by/4.0/
+- `images/gamepads/GMP-006-2.jpg` — "8BitDo Ultimate C Bluetooth Controller (2024-05-31)" by Wide Awake! (by). https://creativecommons.org/licenses/by/4.0/
+- `images/gamepads/GMP-006-3.jpg` — "8BitDo Ultimate 2C Wireless Controller Wukong 2" by A particle for world to form (by). https://creativecommons.org/licenses/by/4.0/
+- `images/usb-sticks/USB-001-thumb.jpg` — "16 USB flash drives" by Cjp24 (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/usb-sticks/USB-001-1.jpg` — "SanDisk 64 GB Cruzer Blade USB 2.0 Flash Drive - £15" by Tuftronic10000 (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-001-2.jpg` — "SanDisk Cruzer Blade" by 아라 (cc0). https://creativecommons.org/publicdomain/zero/1.0/deed.en/
+- `images/usb-sticks/USB-001-3.jpg` — "USB flash drive" by Nrbelex (by-sa). https://creativecommons.org/licenses/by-sa/3.0/
+- `images/usb-sticks/USB-002-thumb.jpg` — "flash-drive" by Nedko (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-002-1.jpg` — "16 USB flash drives" by Cjp24 (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/usb-sticks/USB-002-2.jpg` — "File:Kingston DataTraveler 110 8GB USB flash drive.jpg" by Taken by the uploader, w:es:Usuario:Barcex (by-sa). https://creativecommons.org/licenses/by-sa/3.0/
+- `images/usb-sticks/USB-002-3.jpg` — "Kingston DataTraveler 150 - 32GB" by Javier Aroche (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-003-thumb.jpg` — "USB flash drive - unbranded-6661" by Raimond Spekking (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/usb-sticks/USB-003-1.jpg` — "Txp Dual USB Flash Drive" by Juan93sosa (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/usb-sticks/USB-003-2.jpg` — "Intuix USB flash drive, 256 MB" by Cjp24 (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/usb-sticks/USB-003-3.jpg` — "USB flash drive (unbranded)" by Peter Hosey (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-004-thumb.jpg` — "Corsair Survivor" by DeclanTM (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-004-1.jpg` — "Corsair Survivor" by DeclanTM (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-004-2.jpg` — "Corsair Survivor" by DeclanTM (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-004-3.jpg` — "Corsair Survivor" by DeclanTM (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-005-thumb.jpg` — "Lexar USB flash drive" by Cjp24 (by-sa). https://creativecommons.org/licenses/by-sa/3.0/
+- `images/usb-sticks/USB-005-1.jpg` — "Lexar Jump Drive Secure II" by Kansir (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-005-2.jpg` — "16 USB flash drives" by Cjp24 (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/usb-sticks/USB-005-3.jpg` — "Lexar Jump Drive Secure II" by Kansir (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-006-thumb.jpg` — "Transcend USB Flash Drive" by Anton Fomkin (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-006-1.jpg` — "USB Flash Drive" by Ambuj Saxena (by). https://creativecommons.org/licenses/by/2.0/
+- `images/usb-sticks/USB-006-2.jpg` — "File:Transcend USB flash drives.jpg" by Kgw1226 (by-sa). https://creativecommons.org/licenses/by-sa/4.0
+- `images/usb-sticks/USB-006-3.jpg` — "Transcend JetFlash by Augustas Didzgalvis" by Augustas Didžgalvis (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/mousepads/PAD-001-thumb.jpg` — "Computer Mouse, Mousepad & Hand" by Si1very (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-001-1.jpg` — "Bedroom - Desk and Chest" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-001-2.jpg` — "Bedroom - Desk, Chair, and CDs / Books" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-001-3.jpg` — "steelseries Logo" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-002-thumb.jpg` — "Workstation - April 2011" by Forrestal_PL (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-002-1.jpg` — "Workstation - May 2010" by Forrestal_PL (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-002-2.jpg` — "Workstation - April 2011" by Forrestal_PL (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-002-3.jpg` — "Refresh" by Saad Baig (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/mousepads/PAD-003-thumb.jpg` — "steelseries Logo" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-003-1.jpg` — "Bedroom - Desk and Chest" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-003-2.jpg` — "Bedroom - Desk, Chair, and CDs / Books" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-003-3.jpg` — "Desk Overall" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-004-thumb.jpg` — "Desktop July 2014" by Seluryar (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-004-1.jpg` — "Refresh" by Saad Baig (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/mousepads/PAD-004-2.jpg` — "Desk April 2014" by Seluryar (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-004-3.jpg` — "Computer Mouse, Mousepad & Hand" by Si1very (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-005-thumb.jpg` — "Computer Mouse, Mousepad & Hand" by Si1very (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-005-1.jpg` — "Work space, Microsoft Custom Development Solutions Technical Innovation Partner of the Year 2006, Tiger mousepad, San Francisco, California, 20 floors up, USA" by Wonderlane (cc0). https://creativecommons.org/publicdomain/zero/1.0/
+- `images/mousepads/PAD-005-2.jpg` — "EXCLUSIVE White C89.5 Mousepad" by Atomic Taco (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-005-3.jpg` — "sat on the mousepad again!!!" by travel oriented (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-006-thumb.jpg` — "Computer Mouse, Mousepad & Hand" by Si1very (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-006-1.jpg` — "Work space, Microsoft Custom Development Solutions Technical Innovation Partner of the Year 2006, Tiger mousepad, San Francisco, California, 20 floors up, USA" by Wonderlane (cc0). https://creativecommons.org/publicdomain/zero/1.0/
+- `images/mousepads/PAD-006-2.jpg` — "EXCLUSIVE White C89.5 Mousepad" by Atomic Taco (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/mousepads/PAD-006-3.jpg` — "sat on the mousepad again!!!" by travel oriented (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/monitors/MON-001-thumb.png` — "Dell Computer Monitor" by IT Photography (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/monitors/MON-001-1.jpg` — "24-inch x 2 Workspace (iMac)" by liewcf (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/monitors/MON-001-2.jpg` — "Computer Layout Three" by Mr. JuJu Bean (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-001-3.jpg` — "Computers" by Svadilfari (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/monitors/MON-002-thumb.jpg` — "LG전자, 올레드 TV 라인업 대폭 확대" by LGEPR (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-002-1.jpg` — "Caledos Runner / ND0_4582" by Nicola since 1972 (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-002-2.jpg` — "Onscreen Keyboard - LG 23ET83 monitor" by HighTechDad (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-002-3.jpg` — "Multiple Monitors - LG 23ET83 monitor" by HighTechDad (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-003-thumb.jpg` — "My new monitor" by j.reed (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/monitors/MON-003-1.jpg` — "Mac Mini at Work" by Accretion Disc (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-003-2.jpg` — "001 Smartphone" by mrsdkrebs (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-003-3.jpg` — "Office setup" by Håkan Dahlström (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-004-thumb.jpg` — "Asus eee and Nokia N800" by Qole Tech (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-004-1.jpg` — "Foto Computer" by danycast (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/monitors/MON-004-2.jpg` — "ASUS Eee 701 vs. 14' Apple iBook G4" by c.j.b (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-004-3.jpg` — "BitFenix Prodigy" by TJStamp (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-005-thumb.jpg` — "BenQ 19' Widescreen LCD Monitor" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/monitors/MON-005-1.jpg` — "Desktop - 16th April 2008" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/monitors/MON-005-2.jpg` — "BenQ E2200HD" by yoppy (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-005-3.jpg` — "BenQ Logo" by William Hook (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/monitors/MON-006-thumb.jpg` — "AOC e2460Sd 24-Inch Widescreen LED Monitor" by osman.gucel (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-006-1.jpg` — "aoc-q2963pm 21:9 29吋 螢幕開箱" by Sinchen.Lin (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-006-2.jpg` — "19' AOC Monitor" by aleutia (by). https://creativecommons.org/licenses/by/2.0/
+- `images/monitors/MON-006-3.jpg` — "aoc-q2963pm 21:9 29吋 螢幕開箱" by Sinchen.Lin (by). https://creativecommons.org/licenses/by/2.0/
+- `images/webcams/WBC-001-thumb.jpg` — "My Home Office (2020)" by Ted Mielczarek (cc0). https://creativecommons.org/publicdomain/zero/1.0/
+- `images/webcams/WBC-001-1.jpg` — "My Home Office (2016)" by Ted Mielczarek (cc0). https://creativecommons.org/publicdomain/zero/1.0/
+- `images/webcams/WBC-001-2.jpg` — "Webcam 01" by Pmwiki1 (cc0). https://creativecommons.org/publicdomain/zero/1.0/deed.en/
+- `images/webcams/WBC-001-3.jpg` — "Logitech Webcam" by letmehearyousaydeskomdeskom (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/webcams/WBC-002-thumb.jpg` — "Windows 10 - Battlestation 2" by morrisonbrett (by). https://creativecommons.org/licenses/by/2.0/
+- `images/webcams/WBC-002-1.jpg` — "Logitech Webcam" by letmehearyousaydeskomdeskom (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/webcams/WBC-002-2.jpg` — "Infrared Logitech Webcam - Hack" by Robert Snache - Spirithands.net (by). https://creativecommons.org/licenses/by/2.0/
+- `images/webcams/WBC-002-3.jpg` — "Logitech Webcam" by Marufish (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/webcams/WBC-003-thumb.jpg` — "Refresh" by Saad Baig (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/webcams/WBC-003-1.jpg` — "Yay :)" by Saad Baig (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/webcams/WBC-003-2.jpg` — "The new Setup (New rig)" by Saad Baig (by-nd). https://creativecommons.org/licenses/by-nd/2.0/
+- `images/webcams/WBC-003-3.jpg` — "star wars usb webcam" by osde8info (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/webcams/WBC-004-thumb.jpg` — "star wars usb webcam" by osde8info (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/webcams/WBC-004-1.jpg` — "“PocketCam turns iPhone + iPad into webcam for Skype” #ios #apps #opinions / SML.20130123.IPH5.iOS.Apps.PocketCam.Skype.Opinions" by See-ming Lee (SML) (by). https://creativecommons.org/licenses/by/2.0/
+- `images/webcams/WBC-004-2.jpg` — "Webcam" by MShades (by). https://creativecommons.org/licenses/by/2.0/
+- `images/webcams/WBC-004-3.jpg` — "The most expensive webcam of all times?" by @yakobusan Jakob Montrasio (by). https://creativecommons.org/licenses/by/2.0/
+- `images/webcams/WBC-005-thumb.jpg` — "Microsoft Lifecam HD-3000 webcam" by Santeri Viinamäki (by-sa). https://creativecommons.org/licenses/by-sa/4.0/
+- `images/webcams/WBC-005-1.jpg` — "Windows 10 - Battlestation 2" by morrisonbrett (by). https://creativecommons.org/licenses/by/2.0/
+- `images/webcams/WBC-005-2.jpg` — "Les merveilles de la technologie..." by Belgapixel's (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/webcams/WBC-005-3.jpg` — "My Home Office (2016)" by Ted Mielczarek (cc0). https://creativecommons.org/publicdomain/zero/1.0/
+- `images/webcams/WBC-006-thumb.jpg` — "Windows 10 - Battlestation 2" by morrisonbrett (by). https://creativecommons.org/licenses/by/2.0/
+- `images/webcams/WBC-006-1.jpg` — "star wars usb webcam" by osde8info (by-sa). https://creativecommons.org/licenses/by-sa/2.0/
+- `images/webcams/WBC-006-2.jpg` — "“PocketCam turns iPhone + iPad into webcam for Skype” #ios #apps #opinions / SML.20130123.IPH5.iOS.Apps.PocketCam.Skype.Opinions" by See-ming Lee (SML) (by). https://creativecommons.org/licenses/by/2.0/
+- `images/webcams/WBC-006-3.jpg` — "Webcam" by MShades (by). https://creativecommons.org/licenses/by/2.0/

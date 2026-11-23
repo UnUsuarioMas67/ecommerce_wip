@@ -1,0 +1,2310 @@
+{
+  "generatedFor": "ecommerce mock seed",
+  "imageRoot": "images",
+  "products": [
+    {
+      "sku": "MOU-001",
+      "productId": "40000000-0000-4000-8000-000000000001",
+      "name": "Logitech MX Master 3S",
+      "category": "mouses",
+      "images": {
+        "1": {
+          "file": "mouses/MOU-001-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech MX Master 3S HS19",
+          "creator": "Hayden Schiff",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=176472244",
+          "query": "Logitech MX Master 3S mouse"
+        },
+        "2": {
+          "file": "mouses/MOU-001-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech MX Master 3S HS04",
+          "creator": "Hayden Schiff",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=176469739",
+          "query": "Logitech MX Master 3S mouse"
+        },
+        "3": {
+          "file": "mouses/MOU-001-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech MX Master 3S HS16",
+          "creator": "Hayden Schiff",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=176469759",
+          "query": "Logitech MX Master 3S mouse"
+        },
+        "thumb": {
+          "file": "mouses/MOU-001-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech MX Master 3S HS09",
+          "creator": "Hayden Schiff",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=176469746",
+          "query": "Logitech MX Master 3S mouse"
+        }
+      }
+    },
+    {
+      "sku": "MOU-002",
+      "productId": "40000000-0000-4000-8000-000000000002",
+      "name": "Logitech G PRO X Superlight",
+      "category": "mouses",
+      "images": {
+        "1": {
+          "file": "mouses/MOU-002-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "My Desk - 18th December 07",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2120136951",
+          "query": "Logitech computer mouse"
+        },
+        "2": {
+          "file": "mouses/MOU-002-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Keyboard",
+          "creator": "webhamster",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/26316553@N07/2476756607",
+          "query": "Logitech computer mouse"
+        },
+        "3": {
+          "file": "mouses/MOU-002-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech G5",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2778794704",
+          "query": "Logitech computer mouse"
+        },
+        "thumb": {
+          "file": "mouses/MOU-002-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "G9's Weight Tuning System",
+          "creator": "Erik Charlton",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/78042080@N00/1077711524",
+          "query": "Logitech computer mouse"
+        }
+      }
+    },
+    {
+      "sku": "MOU-003",
+      "productId": "40000000-0000-4000-8000-000000000003",
+      "name": "Razer DeathAdder V3",
+      "category": "mouses",
+      "images": {
+        "1": {
+          "file": "mouses/MOU-003-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Refresh",
+          "creator": "Saad Baig",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/9877182@N05/6396307543",
+          "query": "Razer computer mouse"
+        },
+        "2": {
+          "file": "mouses/MOU-003-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Healthy Gaming",
+          "creator": "Ruanon",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/70873497@N02/7852512706",
+          "query": "Razer computer mouse"
+        },
+        "3": {
+          "file": "mouses/MOU-003-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "HDR photo of Razer Mouse",
+          "creator": "subflux",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/18356888@N00/1341761178",
+          "query": "Razer computer mouse"
+        },
+        "thumb": {
+          "file": "mouses/MOU-003-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Apple generation III",
+          "creator": "Johan Larsson",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/38305415@N00/3044291684",
+          "query": "Razer computer mouse"
+        }
+      }
+    },
+    {
+      "sku": "MOU-004",
+      "productId": "40000000-0000-4000-8000-000000000004",
+      "name": "SteelSeries Sensei 310",
+      "category": "mouses",
+      "images": {
+        "1": {
+          "file": "mouses/MOU-004-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Desk - 5th October '09",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/3985002426",
+          "query": "SteelSeries computer mouse"
+        },
+        "2": {
+          "file": "mouses/MOU-004-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Computer Mouse Isolated on White Background",
+          "creator": "Trostle",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/42183150@N00/6848810640",
+          "query": "computer mouse"
+        },
+        "3": {
+          "file": "mouses/MOU-004-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Computer Mouse",
+          "creator": "espensorvik",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/28478778@N05/5728483245",
+          "query": "computer mouse"
+        },
+        "thumb": {
+          "file": "mouses/MOU-004-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Desk - 1st September '09",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/3879619430",
+          "query": "SteelSeries computer mouse"
+        }
+      }
+    },
+    {
+      "sku": "MOU-005",
+      "productId": "40000000-0000-4000-8000-000000000005",
+      "name": "Corsair M65 RGB Elite",
+      "category": "mouses",
+      "images": {
+        "1": {
+          "file": "mouses/MOU-005-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "BitFenix Prodigy",
+          "creator": "TJStamp",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/40246732@N00/8526390650",
+          "query": "Corsair computer mouse"
+        },
+        "2": {
+          "file": "mouses/MOU-005-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Refresh",
+          "creator": "Saad Baig",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/9877182@N05/6396307543",
+          "query": "Corsair computer mouse"
+        },
+        "3": {
+          "file": "mouses/MOU-005-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Desk April 2014",
+          "creator": "Seluryar",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/90403972@N00/13767010374",
+          "query": "Corsair computer mouse"
+        },
+        "thumb": {
+          "file": "mouses/MOU-005-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Desktop July 2014",
+          "creator": "Seluryar",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/90403972@N00/14718253184",
+          "query": "Corsair computer mouse"
+        }
+      }
+    },
+    {
+      "sku": "MOU-006",
+      "productId": "40000000-0000-4000-8000-000000000006",
+      "name": "Microsoft Sculpt Ergonomic Mouse",
+      "category": "mouses",
+      "images": {
+        "1": {
+          "file": "mouses/MOU-006-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Microsoft Sculpt Ergonomic Mouse (13491077733)",
+          "creator": "Mack Male from Edmonton, AB, Canada",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=164300994",
+          "query": "Microsoft Sculpt ergonomic mouse"
+        },
+        "2": {
+          "file": "mouses/MOU-006-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Microsoft Computer Mouse (17390241610)",
+          "creator": "Cheon Fong Liew from Kluang, Malaysia",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=164232756",
+          "query": "Microsoft computer mouse"
+        },
+        "3": {
+          "file": "mouses/MOU-006-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Microsoft Notebook Optical Mouse 3000",
+          "creator": "liewcf",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/34353636@N00/268421763",
+          "query": "Microsoft computer mouse"
+        },
+        "thumb": {
+          "file": "mouses/MOU-006-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Microsoft Sculpt Ergonomic Mouse",
+          "creator": "mastermaq",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/24311648@N00/13491077733",
+          "query": "Microsoft Sculpt ergonomic mouse"
+        }
+      }
+    },
+    {
+      "sku": "KEY-001",
+      "productId": "40000000-0000-4000-8000-000000000007",
+      "name": "Keychron K8 Pro",
+      "category": "keyboards",
+      "images": {
+        "1": {
+          "file": "keyboards/KEY-001-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Nice little Keychron keyboard and Mac Mini (54850084703)",
+          "creator": "Thomas Vogt from Paderborn, Deutschland",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=177034737",
+          "query": "Keychron computer keyboard"
+        },
+        "2": {
+          "file": "keyboards/KEY-001-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "computer keyboard",
+          "creator": "abegum",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/141776778@N02/29164807165",
+          "query": "computer keyboard"
+        },
+        "3": {
+          "file": "keyboards/KEY-001-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Computer Keyboard - stock photo",
+          "creator": "espensorvik",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/28478778@N05/5729006082",
+          "query": "computer keyboard"
+        },
+        "thumb": {
+          "file": "keyboards/KEY-001-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "ASUS PB278Q (PXL 20250914 223256075)",
+          "creator": "Hayden Schiff",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=175108590",
+          "query": "Keychron K8 Pro keyboard"
+        }
+      }
+    },
+    {
+      "sku": "KEY-002",
+      "productId": "40000000-0000-4000-8000-000000000008",
+      "name": "Logitech MX Keys",
+      "category": "keyboards",
+      "images": {
+        "1": {
+          "file": "keyboards/KEY-002-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech G15 Keyboard",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/486320813",
+          "query": "Logitech computer keyboard"
+        },
+        "2": {
+          "file": "keyboards/KEY-002-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Fast Hands",
+          "creator": "chrismetcalfTV",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/73207064@N00/441037582",
+          "query": "Logitech computer keyboard"
+        },
+        "3": {
+          "file": "keyboards/KEY-002-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "My Desk - 18th December 07",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2120136951",
+          "query": "Logitech computer keyboard"
+        },
+        "thumb": {
+          "file": "keyboards/KEY-002-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech MX Keys YR0073 Wireless Keyboard",
+          "creator": "TaurusEmerald",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=164237765",
+          "query": "Logitech MX Keys keyboard"
+        }
+      }
+    },
+    {
+      "sku": "KEY-003",
+      "productId": "40000000-0000-4000-8000-000000000009",
+      "name": "Razer BlackWidow V4",
+      "category": "keyboards",
+      "images": {
+        "1": {
+          "file": "keyboards/KEY-003-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Back again",
+          "creator": "Johan Larsson",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/38305415@N00/3058443325",
+          "query": "Razer computer keyboard"
+        },
+        "2": {
+          "file": "keyboards/KEY-003-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Workstation - April 2011",
+          "creator": "Forrestal_PL",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/23994296@N03/5589467585",
+          "query": "Razer computer keyboard"
+        },
+        "3": {
+          "file": "keyboards/KEY-003-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Razer BlackWidow Ultimate 2014 Elite Mechanical Gaming Keyboard",
+          "creator": "osman.gucel",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/126089327@N04/14714880858",
+          "query": "Razer computer keyboard"
+        },
+        "thumb": {
+          "file": "keyboards/KEY-003-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Apple generation III",
+          "creator": "Johan Larsson",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/38305415@N00/3044291684",
+          "query": "Razer computer keyboard"
+        }
+      }
+    },
+    {
+      "sku": "KEY-004",
+      "productId": "40000000-0000-4000-8000-00000000000a",
+      "name": "Corsair K70 RGB MK.2",
+      "category": "keyboards",
+      "images": {
+        "1": {
+          "file": "keyboards/KEY-004-1.webp",
+          "mimeType": "image/webp",
+          "title": "Scrambled widely across this black board",
+          "creator": "sagesolar",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/62356799@N06/24121617810",
+          "query": "Corsair computer keyboard"
+        },
+        "2": {
+          "file": "keyboards/KEY-004-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "'Smurf', Smith-Corona Corsair Deluxe",
+          "creator": "mpclemens",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/24364103@N04/3399460859",
+          "query": "Corsair computer keyboard"
+        },
+        "3": {
+          "file": "keyboards/KEY-004-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "BitFenix Prodigy",
+          "creator": "TJStamp",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/40246732@N00/8526390650",
+          "query": "Corsair computer keyboard"
+        },
+        "thumb": {
+          "file": "keyboards/KEY-004-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Desktop July 2014",
+          "creator": "Seluryar",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/90403972@N00/14718253184",
+          "query": "Corsair computer keyboard"
+        }
+      }
+    },
+    {
+      "sku": "KEY-005",
+      "productId": "40000000-0000-4000-8000-00000000000b",
+      "name": "Ducky One 2 Mini",
+      "category": "keyboards",
+      "images": {
+        "1": {
+          "file": "keyboards/KEY-005-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "ducky-zero-dk2108",
+          "creator": "Sinchen.Lin",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/24539319@N07/8366378513",
+          "query": "Ducky computer keyboard"
+        },
+        "2": {
+          "file": "keyboards/KEY-005-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "ducky-shine4",
+          "creator": "Sinchen.Lin",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/24539319@N07/15317854749",
+          "query": "Ducky computer keyboard"
+        },
+        "3": {
+          "file": "keyboards/KEY-005-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "ducky-zero-dk2108",
+          "creator": "Sinchen.Lin",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/24539319@N07/8366378729",
+          "query": "Ducky computer keyboard"
+        },
+        "thumb": {
+          "file": "keyboards/KEY-005-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "ducky-shine4",
+          "creator": "Sinchen.Lin",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/24539319@N07/15481603686",
+          "query": "Ducky computer keyboard"
+        }
+      }
+    },
+    {
+      "sku": "KEY-006",
+      "productId": "40000000-0000-4000-8000-00000000000c",
+      "name": "Microsoft Surface Keyboard",
+      "category": "keyboards",
+      "images": {
+        "1": {
+          "file": "keyboards/KEY-006-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Microsoft Type Cover 2 - IMG_4252",
+          "creator": "Nicola since 1972",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/15216811@N06/14158246545",
+          "query": "Microsoft Surface keyboard"
+        },
+        "2": {
+          "file": "keyboards/KEY-006-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Microsoft Surface 2",
+          "creator": "Janitors",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/65265630@N03/12907561955",
+          "query": "Microsoft Surface keyboard"
+        },
+        "3": {
+          "file": "keyboards/KEY-006-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Microsoft Surface 2",
+          "creator": "Janitors",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/65265630@N03/12907945444",
+          "query": "Microsoft Surface keyboard"
+        },
+        "thumb": {
+          "file": "keyboards/KEY-006-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Microsoft Type Cover 2 - IMG_4253",
+          "creator": "Nicola since 1972",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/15216811@N06/13971598410",
+          "query": "Microsoft Surface keyboard"
+        }
+      }
+    },
+    {
+      "sku": "HDP-001",
+      "productId": "40000000-0000-4000-8000-00000000000d",
+      "name": "Sony WH-1000XM5",
+      "category": "headphones",
+      "images": {
+        "1": {
+          "file": "headphones/HDP-001-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "SONY Noise Canceling Headphone WH-1000XM5",
+          "creator": "TheBetterDay",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/94977883@N08/52436931875",
+          "query": "Sony WH-1000XM5 headphones"
+        },
+        "2": {
+          "file": "headphones/HDP-001-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "SONY Noise Canceling Headphone WH-1000XM5",
+          "creator": "TheBetterDay",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/94977883@N08/52436753484",
+          "query": "Sony WH-1000XM5 headphones"
+        },
+        "3": {
+          "file": "headphones/HDP-001-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "SONY Noise Canceling Headphone WH-1000XM5",
+          "creator": "TheBetterDay",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/94977883@N08/52436995468",
+          "query": "Sony WH-1000XM5 headphones"
+        },
+        "thumb": {
+          "file": "headphones/HDP-001-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "SONY Noise Canceling Headphone WH-1000XM5",
+          "creator": "TheBetterDay",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/94977883@N08/52436478301",
+          "query": "Sony WH-1000XM5 headphones"
+        }
+      }
+    },
+    {
+      "sku": "HDP-002",
+      "productId": "40000000-0000-4000-8000-00000000000e",
+      "name": "Bose QuietComfort 45",
+      "category": "headphones",
+      "images": {
+        "1": {
+          "file": "headphones/HDP-002-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "BOSE Headphone",
+          "creator": "bfishadow",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/61368956@N00/6803334538",
+          "query": "Bose headphones"
+        },
+        "2": {
+          "file": "headphones/HDP-002-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Bose Headphones",
+          "creator": "JeepersMedia",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/39160147@N03/49406360651",
+          "query": "Bose headphones"
+        },
+        "3": {
+          "file": "headphones/HDP-002-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Darfting out my plans for the day on my train commute is a serene almost meditative activity. Of course, I do have my noise cancelling @bose headphones 🎧 on. The leather journal and cover are from @delfonics_official. Very nice to the touch. Pr",
+          "creator": "Do8y",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/55967588@N00/23954021378",
+          "query": "Bose headphones"
+        },
+        "thumb": {
+          "file": "headphones/HDP-002-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Checking out the Bose headphones!",
+          "creator": "daveparker",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/92155448@N00/14226177165",
+          "query": "Bose headphones"
+        }
+      }
+    },
+    {
+      "sku": "HDP-003",
+      "productId": "40000000-0000-4000-8000-00000000000f",
+      "name": "Sennheiser HD 660S",
+      "category": "headphones",
+      "images": {
+        "1": {
+          "file": "headphones/HDP-003-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Silicon Sennheiser headphone case with a magnetic catch",
+          "creator": "renaissancechambara",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/39435232@N00/4139328620",
+          "query": "Sennheiser headphones"
+        },
+        "2": {
+          "file": "headphones/HDP-003-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Silicon Sennheiser headphone case with a magnetic catch",
+          "creator": "renaissancechambara",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/39435232@N00/4139330514",
+          "query": "Sennheiser headphones"
+        },
+        "3": {
+          "file": "headphones/HDP-003-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Thank you so much @aschek , these head phones are the best quality ive ever had. I really appreciate!! #sennheiser #headphone #bestquality #perfectsound #music",
+          "creator": "ettorebechis",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/42971459@N07/15999017838",
+          "query": "Sennheiser headphones"
+        },
+        "thumb": {
+          "file": "headphones/HDP-003-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Sennheiser Headphone Model",
+          "creator": "xddorox",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/26745132@N00/15620433199",
+          "query": "Sennheiser headphones"
+        }
+      }
+    },
+    {
+      "sku": "HDP-004",
+      "productId": "40000000-0000-4000-8000-000000000010",
+      "name": "Audio-Technica ATH-M50x",
+      "category": "headphones",
+      "images": {
+        "1": {
+          "file": "headphones/HDP-004-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Audio-Technica headphone stand @ Shasonic",
+          "creator": "Audio-TechnicaUK",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/51667346@N07/5432771117",
+          "query": "Audio-Technica headphones"
+        },
+        "2": {
+          "file": "headphones/HDP-004-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Audio-Technica headphone stand @ Shasonic",
+          "creator": "Audio-TechnicaUK",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/51667346@N07/5432771023",
+          "query": "Audio-Technica headphones"
+        },
+        "3": {
+          "file": "headphones/HDP-004-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "23. Audio-Technica headphones",
+          "creator": "Audio-TechnicaUK",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/51667346@N07/5433575102",
+          "query": "Audio-Technica headphones"
+        },
+        "thumb": {
+          "file": "headphones/HDP-004-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "12. Audio-Technica headphones",
+          "creator": "Audio-TechnicaUK",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/51667346@N07/5430088341",
+          "query": "Audio-Technica headphones"
+        }
+      }
+    },
+    {
+      "sku": "HDP-005",
+      "productId": "40000000-0000-4000-8000-000000000011",
+      "name": "Razer BlackShark V2",
+      "category": "headphones",
+      "images": {
+        "1": {
+          "file": "headphones/HDP-005-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Headphones Razer",
+          "creator": "Lan Lanister",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://stocksnap.io/photo/headphones-razer-6V6MOT4IDD",
+          "query": "Razer headphones"
+        },
+        "2": {
+          "file": "headphones/HDP-005-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "P1150645.jpg",
+          "creator": "nSeika",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/33542052@N07/5826849732",
+          "query": "Razer headphones"
+        },
+        "3": {
+          "file": "headphones/HDP-005-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Canalphone sleeves",
+          "creator": "HereToHelp",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=2322222",
+          "query": "Razer headphones"
+        },
+        "thumb": {
+          "file": "headphones/HDP-005-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "P1040740",
+          "creator": "nSeika",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/33542052@N07/5143118074",
+          "query": "Razer headphones"
+        }
+      }
+    },
+    {
+      "sku": "HDP-006",
+      "productId": "40000000-0000-4000-8000-000000000012",
+      "name": "HyperX Cloud II",
+      "category": "headphones",
+      "images": {
+        "1": {
+          "file": "headphones/HDP-006-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Headphones",
+          "creator": "TalAtlas",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/21447112@N06/2339825670",
+          "query": "headphones"
+        },
+        "2": {
+          "file": "headphones/HDP-006-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Headphones",
+          "creator": "matsuyuki",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/12173213@N00/8503452992",
+          "query": "headphones"
+        },
+        "3": {
+          "file": "headphones/HDP-006-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Headphones iPhone 3G S 32GB, schwarz",
+          "creator": "renatomitra",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/33029569@N00/3641813860",
+          "query": "headphones"
+        },
+        "thumb": {
+          "file": "headphones/HDP-006-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Headphones",
+          "creator": "TalAtlas",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/21447112@N06/2338990355",
+          "query": "headphones"
+        }
+      }
+    },
+    {
+      "sku": "GMP-001",
+      "productId": "40000000-0000-4000-8000-000000000013",
+      "name": "Xbox Wireless Controller",
+      "category": "gamepads",
+      "images": {
+        "1": {
+          "file": "gamepads/GMP-001-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Xbox Wireless Controller (Halo 5 Spartan Locke, Model 1697)",
+          "creator": "mliu92",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=97194232",
+          "query": "Xbox Wireless controller"
+        },
+        "2": {
+          "file": "gamepads/GMP-001-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Forza Horizon 5 Limited Edition Xbox Wireless Controller",
+          "creator": "WikiPediaAid",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=112414036",
+          "query": "Xbox Wireless controller"
+        },
+        "3": {
+          "file": "gamepads/GMP-001-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Xbox Wireless Controller, Model 1914 'Shock Blue'",
+          "creator": "mliu92",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/23807199@N00/50661730363",
+          "query": "Xbox Wireless controller"
+        },
+        "thumb": {
+          "file": "gamepads/GMP-001-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Xbox Wireless Controller, Model 1914 'Shock Blue'",
+          "creator": "mliu92",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=97138382",
+          "query": "Xbox Wireless controller"
+        }
+      }
+    },
+    {
+      "sku": "GMP-002",
+      "productId": "40000000-0000-4000-8000-000000000014",
+      "name": "PlayStation 5 DualSense",
+      "category": "gamepads",
+      "images": {
+        "1": {
+          "file": "gamepads/GMP-002-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Playstation 5 DualSense controller in Midnight Black, 2026-02-07 (front)",
+          "creator": "Chris Woodrich",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=183459423",
+          "query": "PlayStation 5 DualSense controller"
+        },
+        "2": {
+          "file": "gamepads/GMP-002-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Playstation 5 DualSense controller in Midnight Black, 2026-02-07 (rear)",
+          "creator": "Chris Woodrich",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=183459424",
+          "query": "PlayStation 5 DualSense controller"
+        },
+        "3": {
+          "file": "gamepads/GMP-002-3.png",
+          "mimeType": "image/png",
+          "title": "PlayStation 5 and DualSense with transparent background",
+          "creator": "Soberian (this retouched file)Osh33m (original photograph)",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=97325012",
+          "query": "PlayStation 5 DualSense controller"
+        },
+        "thumb": {
+          "file": "gamepads/GMP-002-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Playstation 5 DualSense controller in Midnight Black, 2026-02-07 (detail of joysticks)",
+          "creator": "Chris Woodrich",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=183459426",
+          "query": "PlayStation 5 DualSense controller"
+        }
+      }
+    },
+    {
+      "sku": "GMP-003",
+      "productId": "40000000-0000-4000-8000-000000000015",
+      "name": "Logitech F310",
+      "category": "gamepads",
+      "images": {
+        "1": {
+          "file": "gamepads/GMP-003-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech F310 Gamepad (cropped)",
+          "creator": "Santeri Viinamäki",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=150572803",
+          "query": "Logitech F310 gamepad"
+        },
+        "2": {
+          "file": "gamepads/GMP-003-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech F310, reverse",
+          "creator": "FreeMediaKid!",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=150567914",
+          "query": "Logitech F310 gamepad"
+        },
+        "3": {
+          "file": "gamepads/GMP-003-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech F310 & F710",
+          "creator": "Wstomsk",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=17882409",
+          "query": "Logitech F310 gamepad"
+        },
+        "thumb": {
+          "file": "gamepads/GMP-003-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech F310 Gamepad",
+          "creator": "Santeri Viinamäki",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=54978883",
+          "query": "Logitech F310 gamepad"
+        }
+      }
+    },
+    {
+      "sku": "GMP-004",
+      "productId": "40000000-0000-4000-8000-000000000016",
+      "name": "Razer Wolverine V2",
+      "category": "gamepads",
+      "images": {
+        "1": {
+          "file": "gamepads/GMP-004-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Mi nuevo juguete <3",
+          "creator": "JosewShots",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/34432413@N08/4913290672",
+          "query": "Razer game controller"
+        },
+        "2": {
+          "file": "gamepads/GMP-004-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Razer Orbweaver Mechanical PC Gaming Keypad",
+          "creator": "osman.gucel",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/126089327@N04/14714911328",
+          "query": "Razer game controller"
+        },
+        "3": {
+          "file": "gamepads/GMP-004-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Razer Onza Tournament Edition Xbox360 Controller",
+          "creator": "Zirguezi",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=15741298",
+          "query": "Razer game controller"
+        },
+        "thumb": {
+          "file": "gamepads/GMP-004-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Razer BlackWidow Ultimate 2014 Elite Mechanical Gaming Keyboard",
+          "creator": "osman.gucel",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/126089327@N04/14714880858",
+          "query": "Razer game controller"
+        }
+      }
+    },
+    {
+      "sku": "GMP-005",
+      "productId": "40000000-0000-4000-8000-000000000017",
+      "name": "Nintendo Switch Pro Controller",
+      "category": "gamepads",
+      "images": {
+        "1": {
+          "file": "gamepads/GMP-005-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Nintendo Switch Pro Controller",
+          "creator": "matsuyuki",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/12173213@N00/36002520285",
+          "query": "Nintendo Switch Pro controller"
+        },
+        "2": {
+          "file": "gamepads/GMP-005-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Nintendo Switch Pro Controller Zelda",
+          "creator": "TaurusEmerald",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=168853829",
+          "query": "Nintendo Switch Pro controller"
+        },
+        "3": {
+          "file": "gamepads/GMP-005-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Nintendo Switch Pro Controller",
+          "creator": "matsuyuki",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/12173213@N00/35162855924",
+          "query": "Nintendo Switch Pro controller"
+        },
+        "thumb": {
+          "file": "gamepads/GMP-005-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Nintendo Switch Pro Controller",
+          "creator": "matsuyuki",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/12173213@N00/35960938306",
+          "query": "Nintendo Switch Pro controller"
+        }
+      }
+    },
+    {
+      "sku": "GMP-006",
+      "productId": "40000000-0000-4000-8000-000000000018",
+      "name": "8BitDo Ultimate Controller",
+      "category": "gamepads",
+      "images": {
+        "1": {
+          "file": "gamepads/GMP-006-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "8BitDo Ultimate 2C Wireless Controller Wukong",
+          "creator": "A particle for world to form",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=181316839",
+          "query": "8BitDo Ultimate controller"
+        },
+        "2": {
+          "file": "gamepads/GMP-006-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "8BitDo Ultimate C Bluetooth Controller (2024-05-31)",
+          "creator": "Wide Awake!",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=148905355",
+          "query": "8BitDo Ultimate controller"
+        },
+        "3": {
+          "file": "gamepads/GMP-006-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "8BitDo Ultimate 2C Wireless Controller Wukong 2",
+          "creator": "A particle for world to form",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=181316838",
+          "query": "8BitDo Ultimate controller"
+        },
+        "thumb": {
+          "file": "gamepads/GMP-006-thumb.png",
+          "mimeType": "image/png",
+          "title": "8BitDo Ultimate 2C Controller and Retro Receiver for PS",
+          "creator": "Lemonix1004",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=186129090",
+          "query": "8BitDo Ultimate controller"
+        }
+      }
+    },
+    {
+      "sku": "USB-001",
+      "productId": "40000000-0000-4000-8000-000000000019",
+      "name": "SanDisk Cruzer Blade 32GB",
+      "category": "usb-sticks",
+      "images": {
+        "1": {
+          "file": "usb-sticks/USB-001-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "SanDisk 64 GB Cruzer Blade USB 2.0 Flash Drive - £15",
+          "creator": "Tuftronic10000",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/36574363@N00/14660628356",
+          "query": "SanDisk Cruzer Blade USB flash drive"
+        },
+        "2": {
+          "file": "usb-sticks/USB-001-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "SanDisk Cruzer Blade",
+          "creator": "아라",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=24560882",
+          "query": "SanDisk Cruzer Blade USB flash drive"
+        },
+        "3": {
+          "file": "usb-sticks/USB-001-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "USB flash drive",
+          "creator": "Nrbelex",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=179956",
+          "query": "SanDisk USB flash drive"
+        },
+        "thumb": {
+          "file": "usb-sticks/USB-001-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "16 USB flash drives",
+          "creator": "Cjp24",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=88815499",
+          "query": "SanDisk Cruzer Blade USB flash drive"
+        }
+      }
+    },
+    {
+      "sku": "USB-002",
+      "productId": "40000000-0000-4000-8000-00000000001a",
+      "name": "Kingston DataTraveler 100 G3",
+      "category": "usb-sticks",
+      "images": {
+        "1": {
+          "file": "usb-sticks/USB-002-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "16 USB flash drives",
+          "creator": "Cjp24",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=88815499",
+          "query": "Kingston DataTraveler USB flash drive"
+        },
+        "2": {
+          "file": "usb-sticks/USB-002-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "File:Kingston DataTraveler 110 8GB USB flash drive.jpg",
+          "creator": "Taken by the uploader, w:es:Usuario:Barcex",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=5073464",
+          "query": "Kingston DataTraveler USB flash drive"
+        },
+        "3": {
+          "file": "usb-sticks/USB-002-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Kingston DataTraveler 150 - 32GB",
+          "creator": "Javier Aroche",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/31479545@N00/3111965076",
+          "query": "Kingston DataTraveler USB flash drive"
+        },
+        "thumb": {
+          "file": "usb-sticks/USB-002-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "flash-drive",
+          "creator": "Nedko",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/76613417@N00/111901487",
+          "query": "Kingston DataTraveler USB flash drive"
+        }
+      }
+    },
+    {
+      "sku": "USB-003",
+      "productId": "40000000-0000-4000-8000-00000000001b",
+      "name": "Samsung BAR Plus 64GB",
+      "category": "usb-sticks",
+      "images": {
+        "1": {
+          "file": "usb-sticks/USB-003-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Txp Dual USB Flash Drive",
+          "creator": "Juan93sosa",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=48943288",
+          "query": "Samsung USB flash drive"
+        },
+        "2": {
+          "file": "usb-sticks/USB-003-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Intuix USB flash drive, 256 MB",
+          "creator": "Cjp24",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=88951100",
+          "query": "Samsung USB flash drive"
+        },
+        "3": {
+          "file": "usb-sticks/USB-003-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "USB flash drive (unbranded)",
+          "creator": "Peter Hosey",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/46546251@N00/2388242386",
+          "query": "USB flash drive"
+        },
+        "thumb": {
+          "file": "usb-sticks/USB-003-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "USB flash drive - unbranded-6661",
+          "creator": "Raimond Spekking",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=180724459",
+          "query": "Samsung USB flash drive"
+        }
+      }
+    },
+    {
+      "sku": "USB-004",
+      "productId": "40000000-0000-4000-8000-00000000001c",
+      "name": "Corsair Voyager GTX 128GB",
+      "category": "usb-sticks",
+      "images": {
+        "1": {
+          "file": "usb-sticks/USB-004-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Corsair Survivor",
+          "creator": "DeclanTM",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/36006949@N00/2679745701",
+          "query": "Corsair USB flash drive"
+        },
+        "2": {
+          "file": "usb-sticks/USB-004-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Corsair Survivor",
+          "creator": "DeclanTM",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/36006949@N00/2680562480",
+          "query": "Corsair USB flash drive"
+        },
+        "3": {
+          "file": "usb-sticks/USB-004-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Corsair Survivor",
+          "creator": "DeclanTM",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/36006949@N00/2680563962",
+          "query": "Corsair USB flash drive"
+        },
+        "thumb": {
+          "file": "usb-sticks/USB-004-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Corsair Survivor",
+          "creator": "DeclanTM",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/36006949@N00/2679747255",
+          "query": "Corsair USB flash drive"
+        }
+      }
+    },
+    {
+      "sku": "USB-005",
+      "productId": "40000000-0000-4000-8000-00000000001d",
+      "name": "Lexar JumpDrive S75",
+      "category": "usb-sticks",
+      "images": {
+        "1": {
+          "file": "usb-sticks/USB-005-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Lexar Jump Drive Secure II",
+          "creator": "Kansir",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/86499133@N00/299414903",
+          "query": "Lexar USB flash drive"
+        },
+        "2": {
+          "file": "usb-sticks/USB-005-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "16 USB flash drives",
+          "creator": "Cjp24",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=88815499",
+          "query": "Lexar USB flash drive"
+        },
+        "3": {
+          "file": "usb-sticks/USB-005-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Lexar Jump Drive Secure II",
+          "creator": "Kansir",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/86499133@N00/299416134",
+          "query": "Lexar USB flash drive"
+        },
+        "thumb": {
+          "file": "usb-sticks/USB-005-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Lexar USB flash drive",
+          "creator": "Cjp24",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=19414255",
+          "query": "Lexar JumpDrive USB flash drive"
+        }
+      }
+    },
+    {
+      "sku": "USB-006",
+      "productId": "40000000-0000-4000-8000-00000000001e",
+      "name": "Transcend JetFlash 790",
+      "category": "usb-sticks",
+      "images": {
+        "1": {
+          "file": "usb-sticks/USB-006-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "USB Flash Drive",
+          "creator": "Ambuj Saxena",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/49749999@N00/345356294",
+          "query": "Transcend USB flash drive"
+        },
+        "2": {
+          "file": "usb-sticks/USB-006-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "File:Transcend USB flash drives.jpg",
+          "creator": "Kgw1226",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=61941780",
+          "query": "Transcend USB flash drive"
+        },
+        "3": {
+          "file": "usb-sticks/USB-006-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Transcend JetFlash by Augustas Didzgalvis",
+          "creator": "Augustas Didžgalvis",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=35044915",
+          "query": "Transcend USB flash drive"
+        },
+        "thumb": {
+          "file": "usb-sticks/USB-006-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Transcend USB Flash Drive",
+          "creator": "Anton Fomkin",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/32598846@N07/4311859547",
+          "query": "Transcend USB flash drive"
+        }
+      }
+    },
+    {
+      "sku": "PAD-001",
+      "productId": "40000000-0000-4000-8000-00000000001f",
+      "name": "Logitech G640",
+      "category": "mousepads",
+      "images": {
+        "1": {
+          "file": "mousepads/PAD-001-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Bedroom - Desk and Chest",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2924112002",
+          "query": "Logitech mousepad"
+        },
+        "2": {
+          "file": "mousepads/PAD-001-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Bedroom - Desk, Chair, and CDs / Books",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2923262681",
+          "query": "Logitech mousepad"
+        },
+        "3": {
+          "file": "mousepads/PAD-001-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "steelseries Logo",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2792794756",
+          "query": "Logitech mousepad"
+        },
+        "thumb": {
+          "file": "mousepads/PAD-001-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Computer Mouse, Mousepad & Hand",
+          "creator": "Si1very",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/93592462@N00/5297464066",
+          "query": "Logitech mousepad"
+        }
+      }
+    },
+    {
+      "sku": "PAD-002",
+      "productId": "40000000-0000-4000-8000-000000000020",
+      "name": "Razer Gigantus V2",
+      "category": "mousepads",
+      "images": {
+        "1": {
+          "file": "mousepads/PAD-002-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Workstation - May 2010",
+          "creator": "Forrestal_PL",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/23994296@N03/4581829475",
+          "query": "Razer mousepad"
+        },
+        "2": {
+          "file": "mousepads/PAD-002-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Workstation - April 2011",
+          "creator": "Forrestal_PL",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/23994296@N03/5590055178",
+          "query": "Razer mousepad"
+        },
+        "3": {
+          "file": "mousepads/PAD-002-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Refresh",
+          "creator": "Saad Baig",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/9877182@N05/6396307543",
+          "query": "Razer mousepad"
+        },
+        "thumb": {
+          "file": "mousepads/PAD-002-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Workstation - April 2011",
+          "creator": "Forrestal_PL",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/23994296@N03/5589467585",
+          "query": "Razer mousepad"
+        }
+      }
+    },
+    {
+      "sku": "PAD-003",
+      "productId": "40000000-0000-4000-8000-000000000021",
+      "name": "SteelSeries QcK",
+      "category": "mousepads",
+      "images": {
+        "1": {
+          "file": "mousepads/PAD-003-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Bedroom - Desk and Chest",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2924112002",
+          "query": "SteelSeries mousepad"
+        },
+        "2": {
+          "file": "mousepads/PAD-003-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Bedroom - Desk, Chair, and CDs / Books",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2923262681",
+          "query": "SteelSeries mousepad"
+        },
+        "3": {
+          "file": "mousepads/PAD-003-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Desk Overall",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2791953395",
+          "query": "SteelSeries mousepad"
+        },
+        "thumb": {
+          "file": "mousepads/PAD-003-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "steelseries Logo",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2792794756",
+          "query": "SteelSeries mousepad"
+        }
+      }
+    },
+    {
+      "sku": "PAD-004",
+      "productId": "40000000-0000-4000-8000-000000000022",
+      "name": "Corsair MM300",
+      "category": "mousepads",
+      "images": {
+        "1": {
+          "file": "mousepads/PAD-004-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Refresh",
+          "creator": "Saad Baig",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/9877182@N05/6396307543",
+          "query": "Corsair mousepad"
+        },
+        "2": {
+          "file": "mousepads/PAD-004-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Desk April 2014",
+          "creator": "Seluryar",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/90403972@N00/13767010374",
+          "query": "Corsair mousepad"
+        },
+        "3": {
+          "file": "mousepads/PAD-004-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Computer Mouse, Mousepad & Hand",
+          "creator": "Si1very",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/93592462@N00/5297464066",
+          "query": "mousepad"
+        },
+        "thumb": {
+          "file": "mousepads/PAD-004-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Desktop July 2014",
+          "creator": "Seluryar",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/90403972@N00/14718253184",
+          "query": "Corsair mousepad"
+        }
+      }
+    },
+    {
+      "sku": "PAD-005",
+      "productId": "40000000-0000-4000-8000-000000000023",
+      "name": "Artisan Zero Soft",
+      "category": "mousepads",
+      "images": {
+        "1": {
+          "file": "mousepads/PAD-005-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Work space, Microsoft Custom Development Solutions Technical Innovation Partner of the Year 2006, Tiger mousepad, San Francisco, California, 20 floors up, USA",
+          "creator": "Wonderlane",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://www.flickr.com/photos/71401718@N00/3006233559",
+          "query": "mousepad"
+        },
+        "2": {
+          "file": "mousepads/PAD-005-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "EXCLUSIVE White C89.5 Mousepad",
+          "creator": "Atomic Taco",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/25443792@N05/4723314606",
+          "query": "mousepad"
+        },
+        "3": {
+          "file": "mousepads/PAD-005-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "sat on the mousepad again!!!",
+          "creator": "travel oriented",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/99958070@N02/36998987564",
+          "query": "mousepad"
+        },
+        "thumb": {
+          "file": "mousepads/PAD-005-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Computer Mouse, Mousepad & Hand",
+          "creator": "Si1very",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/93592462@N00/5297464066",
+          "query": "mousepad"
+        }
+      }
+    },
+    {
+      "sku": "PAD-006",
+      "productId": "40000000-0000-4000-8000-000000000024",
+      "name": "HyperX Fury S Pro",
+      "category": "mousepads",
+      "images": {
+        "1": {
+          "file": "mousepads/PAD-006-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Work space, Microsoft Custom Development Solutions Technical Innovation Partner of the Year 2006, Tiger mousepad, San Francisco, California, 20 floors up, USA",
+          "creator": "Wonderlane",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://www.flickr.com/photos/71401718@N00/3006233559",
+          "query": "mousepad"
+        },
+        "2": {
+          "file": "mousepads/PAD-006-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "EXCLUSIVE White C89.5 Mousepad",
+          "creator": "Atomic Taco",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/25443792@N05/4723314606",
+          "query": "mousepad"
+        },
+        "3": {
+          "file": "mousepads/PAD-006-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "sat on the mousepad again!!!",
+          "creator": "travel oriented",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/99958070@N02/36998987564",
+          "query": "mousepad"
+        },
+        "thumb": {
+          "file": "mousepads/PAD-006-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Computer Mouse, Mousepad & Hand",
+          "creator": "Si1very",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/93592462@N00/5297464066",
+          "query": "mousepad"
+        }
+      }
+    },
+    {
+      "sku": "MON-001",
+      "productId": "40000000-0000-4000-8000-000000000025",
+      "name": "Dell UltraSharp U2723QE",
+      "category": "monitors",
+      "images": {
+        "1": {
+          "file": "monitors/MON-001-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "24-inch x 2 Workspace (iMac)",
+          "creator": "liewcf",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/34353636@N00/2937916633",
+          "query": "Dell computer monitor"
+        },
+        "2": {
+          "file": "monitors/MON-001-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Computer Layout Three",
+          "creator": "Mr. JuJu Bean",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/10386823@N02/1045716408",
+          "query": "Dell computer monitor"
+        },
+        "3": {
+          "file": "monitors/MON-001-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Computers",
+          "creator": "Svadilfari",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/22280677@N07/2264355654",
+          "query": "Dell computer monitor"
+        },
+        "thumb": {
+          "file": "monitors/MON-001-thumb.png",
+          "mimeType": "image/png",
+          "title": "Dell Computer Monitor",
+          "creator": "IT Photography",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=131135582",
+          "query": "Dell computer monitor"
+        }
+      }
+    },
+    {
+      "sku": "MON-002",
+      "productId": "40000000-0000-4000-8000-000000000026",
+      "name": "LG UltraGear 27GP850",
+      "category": "monitors",
+      "images": {
+        "1": {
+          "file": "monitors/MON-002-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Caledos Runner / ND0_4582",
+          "creator": "Nicola since 1972",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/15216811@N06/8521338394",
+          "query": "LG computer monitor"
+        },
+        "2": {
+          "file": "monitors/MON-002-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Onscreen Keyboard - LG 23ET83 monitor",
+          "creator": "HighTechDad",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/22473198@N00/8938000234",
+          "query": "LG computer monitor"
+        },
+        "3": {
+          "file": "monitors/MON-002-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Multiple Monitors - LG 23ET83 monitor",
+          "creator": "HighTechDad",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/22473198@N00/8937999990",
+          "query": "LG computer monitor"
+        },
+        "thumb": {
+          "file": "monitors/MON-002-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "LG전자, 올레드 TV 라인업 대폭 확대",
+          "creator": "LGEPR",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/32985045@N08/16014871639",
+          "query": "LG computer monitor"
+        }
+      }
+    },
+    {
+      "sku": "MON-003",
+      "productId": "40000000-0000-4000-8000-000000000027",
+      "name": "Samsung Odyssey G5",
+      "category": "monitors",
+      "images": {
+        "1": {
+          "file": "monitors/MON-003-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Mac Mini at Work",
+          "creator": "Accretion Disc",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/23642145@N00/6959157748",
+          "query": "Samsung computer monitor"
+        },
+        "2": {
+          "file": "monitors/MON-003-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "001 Smartphone",
+          "creator": "mrsdkrebs",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/56041749@N02/11691958644",
+          "query": "Samsung computer monitor"
+        },
+        "3": {
+          "file": "monitors/MON-003-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Office setup",
+          "creator": "Håkan Dahlström",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/93755244@N00/1387856074",
+          "query": "Samsung computer monitor"
+        },
+        "thumb": {
+          "file": "monitors/MON-003-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "My new monitor",
+          "creator": "j.reed",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/45383134@N00/459400598",
+          "query": "Samsung computer monitor"
+        }
+      }
+    },
+    {
+      "sku": "MON-004",
+      "productId": "40000000-0000-4000-8000-000000000028",
+      "name": "ASUS ROG Swift PG279Q",
+      "category": "monitors",
+      "images": {
+        "1": {
+          "file": "monitors/MON-004-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Foto Computer",
+          "creator": "danycast",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/37483418@N00/5627440632",
+          "query": "ASUS computer monitor"
+        },
+        "2": {
+          "file": "monitors/MON-004-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "ASUS Eee 701 vs. 14' Apple iBook G4",
+          "creator": "c.j.b",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/62961837@N00/2097714074",
+          "query": "ASUS computer monitor"
+        },
+        "3": {
+          "file": "monitors/MON-004-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "BitFenix Prodigy",
+          "creator": "TJStamp",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/40246732@N00/8526390650",
+          "query": "ASUS computer monitor"
+        },
+        "thumb": {
+          "file": "monitors/MON-004-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Asus eee and Nokia N800",
+          "creator": "Qole Tech",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/22764998@N08/2183788906",
+          "query": "ASUS computer monitor"
+        }
+      }
+    },
+    {
+      "sku": "MON-005",
+      "productId": "40000000-0000-4000-8000-000000000029",
+      "name": "BenQ PD2700U",
+      "category": "monitors",
+      "images": {
+        "1": {
+          "file": "monitors/MON-005-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Desktop - 16th April 2008",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/2418322769",
+          "query": "BenQ computer monitor"
+        },
+        "2": {
+          "file": "monitors/MON-005-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "BenQ E2200HD",
+          "creator": "yoppy",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/44124362019@N01/3244131889",
+          "query": "BenQ computer monitor"
+        },
+        "3": {
+          "file": "monitors/MON-005-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "BenQ Logo",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/513845709",
+          "query": "BenQ computer monitor"
+        },
+        "thumb": {
+          "file": "monitors/MON-005-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "BenQ 19' Widescreen LCD Monitor",
+          "creator": "William Hook",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/83542829@N00/486320841",
+          "query": "BenQ computer monitor"
+        }
+      }
+    },
+    {
+      "sku": "MON-006",
+      "productId": "40000000-0000-4000-8000-00000000002a",
+      "name": "AOC 24G2",
+      "category": "monitors",
+      "images": {
+        "1": {
+          "file": "monitors/MON-006-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "aoc-q2963pm 21:9 29吋 螢幕開箱",
+          "creator": "Sinchen.Lin",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/24539319@N07/9166178310",
+          "query": "AOC computer monitor"
+        },
+        "2": {
+          "file": "monitors/MON-006-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "19' AOC Monitor",
+          "creator": "aleutia",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/53406795@N00/6426972063",
+          "query": "AOC computer monitor"
+        },
+        "3": {
+          "file": "monitors/MON-006-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "aoc-q2963pm 21:9 29吋 螢幕開箱",
+          "creator": "Sinchen.Lin",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/24539319@N07/9166174148",
+          "query": "AOC computer monitor"
+        },
+        "thumb": {
+          "file": "monitors/MON-006-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "AOC e2460Sd 24-Inch Widescreen LED Monitor",
+          "creator": "osman.gucel",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/126089327@N04/14714851900",
+          "query": "AOC computer monitor"
+        }
+      }
+    },
+    {
+      "sku": "WBC-001",
+      "productId": "40000000-0000-4000-8000-00000000002b",
+      "name": "Logitech C920x",
+      "category": "webcams",
+      "images": {
+        "1": {
+          "file": "webcams/WBC-001-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "My Home Office (2016)",
+          "creator": "Ted Mielczarek",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://www.flickr.com/photos/49243838@N00/27821109783",
+          "query": "Logitech C920 webcam"
+        },
+        "2": {
+          "file": "webcams/WBC-001-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Webcam 01",
+          "creator": "Pmwiki1",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=103391938",
+          "query": "Logitech C920 webcam"
+        },
+        "3": {
+          "file": "webcams/WBC-001-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech Webcam",
+          "creator": "letmehearyousaydeskomdeskom",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/59023810@N00/229792440",
+          "query": "Logitech webcam"
+        },
+        "thumb": {
+          "file": "webcams/WBC-001-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "My Home Office (2020)",
+          "creator": "Ted Mielczarek",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://www.flickr.com/photos/49243838@N00/49517006647",
+          "query": "Logitech C920 webcam"
+        }
+      }
+    },
+    {
+      "sku": "WBC-002",
+      "productId": "40000000-0000-4000-8000-00000000002c",
+      "name": "Logitech Brio 4K",
+      "category": "webcams",
+      "images": {
+        "1": {
+          "file": "webcams/WBC-002-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech Webcam",
+          "creator": "letmehearyousaydeskomdeskom",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/59023810@N00/229792440",
+          "query": "Logitech webcam"
+        },
+        "2": {
+          "file": "webcams/WBC-002-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Infrared Logitech Webcam - Hack",
+          "creator": "Robert Snache - Spirithands.net",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/84614046@N00/2072830684",
+          "query": "Logitech webcam"
+        },
+        "3": {
+          "file": "webcams/WBC-002-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Logitech Webcam",
+          "creator": "Marufish",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/8819274@N04/12017964936",
+          "query": "Logitech webcam"
+        },
+        "thumb": {
+          "file": "webcams/WBC-002-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Windows 10 - Battlestation 2",
+          "creator": "morrisonbrett",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/22183514@N00/38923987065",
+          "query": "Logitech Brio 4K webcam"
+        }
+      }
+    },
+    {
+      "sku": "WBC-003",
+      "productId": "40000000-0000-4000-8000-00000000002d",
+      "name": "Razer Kiyo",
+      "category": "webcams",
+      "images": {
+        "1": {
+          "file": "webcams/WBC-003-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Yay :)",
+          "creator": "Saad Baig",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/9877182@N05/7946262754",
+          "query": "Razer webcam"
+        },
+        "2": {
+          "file": "webcams/WBC-003-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "The new Setup (New rig)",
+          "creator": "Saad Baig",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/9877182@N05/7441201154",
+          "query": "Razer webcam"
+        },
+        "3": {
+          "file": "webcams/WBC-003-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "star wars usb webcam",
+          "creator": "osde8info",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/8764442@N07/4251575223",
+          "query": "webcam"
+        },
+        "thumb": {
+          "file": "webcams/WBC-003-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Refresh",
+          "creator": "Saad Baig",
+          "license": "by-nd",
+          "licenseUrl": "https://creativecommons.org/licenses/by-nd/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/9877182@N05/6396307543",
+          "query": "Razer webcam"
+        }
+      }
+    },
+    {
+      "sku": "WBC-004",
+      "productId": "40000000-0000-4000-8000-00000000002e",
+      "name": "Elgato Facecam",
+      "category": "webcams",
+      "images": {
+        "1": {
+          "file": "webcams/WBC-004-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "“PocketCam turns iPhone + iPad into webcam for Skype” #ios #apps #opinions / SML.20130123.IPH5.iOS.Apps.PocketCam.Skype.Opinions",
+          "creator": "See-ming Lee (SML)",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/48973657@N00/8408376444",
+          "query": "webcam"
+        },
+        "2": {
+          "file": "webcams/WBC-004-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Webcam",
+          "creator": "MShades",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/23054755@N00/2404442122",
+          "query": "webcam"
+        },
+        "3": {
+          "file": "webcams/WBC-004-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "The most expensive webcam of all times?",
+          "creator": "@yakobusan Jakob Montrasio",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/37803129@N00/199247527",
+          "query": "webcam"
+        },
+        "thumb": {
+          "file": "webcams/WBC-004-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "star wars usb webcam",
+          "creator": "osde8info",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/8764442@N07/4251575223",
+          "query": "webcam"
+        }
+      }
+    },
+    {
+      "sku": "WBC-005",
+      "productId": "40000000-0000-4000-8000-00000000002f",
+      "name": "Microsoft LifeCam HD-3000",
+      "category": "webcams",
+      "images": {
+        "1": {
+          "file": "webcams/WBC-005-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Windows 10 - Battlestation 2",
+          "creator": "morrisonbrett",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/22183514@N00/38923987065",
+          "query": "Microsoft webcam"
+        },
+        "2": {
+          "file": "webcams/WBC-005-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Les merveilles de la technologie...",
+          "creator": "Belgapixel's",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/23623021@N02/3861382603",
+          "query": "Microsoft webcam"
+        },
+        "3": {
+          "file": "webcams/WBC-005-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "My Home Office (2016)",
+          "creator": "Ted Mielczarek",
+          "license": "cc0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://www.flickr.com/photos/49243838@N00/27821109783",
+          "query": "Microsoft webcam"
+        },
+        "thumb": {
+          "file": "webcams/WBC-005-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Microsoft Lifecam HD-3000 webcam",
+          "creator": "Santeri Viinamäki",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/w/index.php?curid=54789320",
+          "query": "Microsoft LifeCam HD-3000 webcam"
+        }
+      }
+    },
+    {
+      "sku": "WBC-006",
+      "productId": "40000000-0000-4000-8000-000000000030",
+      "name": "Anker PowerConf C200",
+      "category": "webcams",
+      "images": {
+        "1": {
+          "file": "webcams/WBC-006-1.jpg",
+          "mimeType": "image/jpeg",
+          "title": "star wars usb webcam",
+          "creator": "osde8info",
+          "license": "by-sa",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/8764442@N07/4251575223",
+          "query": "webcam"
+        },
+        "2": {
+          "file": "webcams/WBC-006-2.jpg",
+          "mimeType": "image/jpeg",
+          "title": "“PocketCam turns iPhone + iPad into webcam for Skype” #ios #apps #opinions / SML.20130123.IPH5.iOS.Apps.PocketCam.Skype.Opinions",
+          "creator": "See-ming Lee (SML)",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/48973657@N00/8408376444",
+          "query": "webcam"
+        },
+        "3": {
+          "file": "webcams/WBC-006-3.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Webcam",
+          "creator": "MShades",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/23054755@N00/2404442122",
+          "query": "webcam"
+        },
+        "thumb": {
+          "file": "webcams/WBC-006-thumb.jpg",
+          "mimeType": "image/jpeg",
+          "title": "Windows 10 - Battlestation 2",
+          "creator": "morrisonbrett",
+          "license": "by",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/22183514@N00/38923987065",
+          "query": "Anker webcam"
+        }
+      }
+    }
+  ]
+}
