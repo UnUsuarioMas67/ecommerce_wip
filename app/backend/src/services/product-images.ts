@@ -7,6 +7,7 @@ import { db } from '../db/index.js';
 import { productImages } from '../db/schema.js';
 import { HttpError } from '../lib/errors.js';
 import { supabase } from '../lib/supabase.js';
+import { EXTENSION_BY_MIME_TYPE } from '../lib/image-ext.js';
 
 export type ProductImageRow = typeof productImages.$inferSelect;
 
@@ -18,12 +19,6 @@ export { MAX_PRODUCT_IMAGES };
 // Raise it again only once uploads go straight from the browser to Supabase
 // Storage through signed URLs and stop passing through the function.
 export const MAX_PRODUCT_IMAGE_BYTES = 512 * 1024;
-
-const EXTENSION_BY_MIME_TYPE: Record<string, string> = {
-  'image/jpeg': 'jpg',
-  'image/png': 'png',
-  'image/webp': 'webp',
-};
 
 export function isAllowedImageMimeType(mimeType: string): boolean {
   return mimeType in EXTENSION_BY_MIME_TYPE;
