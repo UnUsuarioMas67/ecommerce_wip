@@ -1,24 +1,18 @@
-import type { AuthResponse, PublicUser } from '@ecommerce/schemas';
+import type { AuthResponse, LoginInput, PublicUser } from '@ecommerce/schemas';
 
-import { apiFetch } from '../../lib/api';
+import { api } from '@/lib/api';
 
-export function login(input: { email: string; password: string }): Promise<AuthResponse> {
-  return apiFetch<AuthResponse>('/auth/login', {
-    method: 'POST',
-    body: input,
-    auth: false,
-  });
+export function login(input: LoginInput): Promise<AuthResponse> {
+  return api
+    .post<AuthResponse>('/auth/login', input, { skipAuth: true })
+    .then(({ data }) => data);
 }
 
 export async function fetchCurrentUser(signal?: AbortSignal): Promise<PublicUser> {
-  const { user } = await apiFetch<{ user: PublicUser }>('/auth/me', { signal });
-  return user;
+  const { data } = await api.get<{ user: PublicUser }>('/auth/me', { signal });
+  return data.user;
 }
 
 export async function logout(refreshToken: string): Promise<void> {
-  await apiFetch<void>('/auth/logout', {
-    method: 'POST',
-    body: { refreshToken },
-    auth: false,
-  });
+  await api.post('/auth/logout', { refreshToken }, { skipAuth: true });
 }

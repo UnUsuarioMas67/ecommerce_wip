@@ -1,123 +1,226 @@
-import { useState } from 'react';
-import type { FormEvent } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from '@tanstack/react-router';
+import {
+  CircleAlert,
+  CreditCard,
+  LoaderCircle,
+  LockKeyhole,
+  Mail,
+  Package,
+  ShoppingBag,
+  ShoppingCart,
+} from 'lucide-react';
+import { Controller, useForm } from 'react-hook-form';
 
-import { ApiError } from '../lib/api';
-import { useLogin } from '../features/auth/use-auth';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { useLogin } from '@/features/auth/use-auth';
+import { ApiError } from '@/lib/api';
+
+import type { LoginFormValues } from '@/features/auth/schemas';
+import { loginSchema } from '@/features/auth/schemas';
+
+const highlights = [
+  {
+    icon: Package,
+    title: 'Product catalog',
+    description: 'Organize products and categories in one place.',
+  },
+  {
+    icon: ShoppingCart,
+    title: 'Cart & checkout',
+    description: 'Give shoppers a smooth path from cart to payment.',
+  },
+  {
+    icon: CreditCard,
+    title: 'Orders & payments',
+    description: 'Track order status and payment confirmation.',
+  },
+];
 
 export function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const login = useLogin();
+  const router = useRouter();
+  const { control, handleSubmit } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: '', password: '' },
+    mode: 'onBlur',
+  });
 
   const errorMessage = login.isError
-    ? login.error instanceof ApiError
+    ? login.error instanceof ApiError && login.error.status > 0
       ? login.error.message
       : 'Could not reach the API. Is the backend running?'
     : null;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    login.mutate({ email: email.trim().toLowerCase(), password });
-  }
+  const onSubmit = handleSubmit((values) => {
+    login.mutate(values, {
+      onSuccess: () => {
+        void router.navigate({ to: '/', replace: true });
+      },
+    });
+  });
 
-  function handleChange() {
+  function clearRequestError() {
     if (login.isError) {
       login.reset();
     }
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-100 via-white to-indigo-100 px-4 py-12">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-indigo-600 text-lg font-semibold text-white shadow-lg shadow-indigo-600/30">
-            E
+    <div className="flex min-h-screen">
+      <aside className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-neutral-950 p-10 text-neutral-50 lg:flex">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 -right-24 size-96 rounded-full bg-primary/30 blur-3xl"
+        />
+
+        <div className="relative flex items-center gap-3">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+            <ShoppingBag className="size-5" />
           </span>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Sign in</h1>
-          <p className="mt-1 text-sm text-slate-500">Access your ecommerce account.</p>
+          <span className="text-lg font-semibold tracking-tight">Ecommerce</span>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
-        >
-          <div className="space-y-2">
-            <label htmlFor="email" className="block text-sm font-medium text-slate-700">
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(event) => {
-                setEmail(event.target.value);
-                handleChange();
-              }}
-              className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-60"
-              placeholder="you@example.com"
-              disabled={login.isPending}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor="password" className="block text-sm font-medium text-slate-700">
-              Password
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(event) => {
-                setPassword(event.target.value);
-                handleChange();
-              }}
-              className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 disabled:opacity-60"
-              placeholder="••••••••"
-              disabled={login.isPending}
-            />
-          </div>
-
-          {errorMessage !== null && (
-            <p
-              role="alert"
-              className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
-            >
-              {errorMessage}
+        <div className="relative max-w-md space-y-10">
+          <div className="space-y-4">
+            <h2 className="text-4xl leading-tight font-semibold tracking-tight text-balance">
+              Your store, ready for business.
+            </h2>
+            <p className="text-sm leading-relaxed text-neutral-400">
+              Sign in to manage the catalog, follow orders, and keep checkout running smoothly.
             </p>
+          </div>
+
+          <ul className="space-y-5">
+            {highlights.map(({ icon: Icon, title, description }) => (
+              <li className="flex gap-3" key={title}>
+                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10">
+                  <Icon className="size-4 text-neutral-200" />
+                </span>
+                <div>
+                  <p className="text-sm font-medium">{title}</p>
+                  <p className="text-xs text-neutral-400">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="relative text-xs text-neutral-500">Secure sign in · JWT session</p>
+      </aside>
+
+      <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
+        <Card className="w-full max-w-md">
+          <CardHeader className="flex flex-col items-center text-center">
+            <span className="mb-2 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary lg:hidden">
+              <ShoppingBag className="size-5" />
+            </span>
+            <CardTitle className="text-2xl">Welcome back</CardTitle>
+            <CardDescription>Sign in to your account to continue.</CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            <form className="space-y-5" noValidate onSubmit={onSubmit}>
+              <Controller
+                control={control}
+                name="email"
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+                    <div className="relative">
+                      <Mail className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        {...field}
+                        aria-invalid={fieldState.invalid}
+                        autoComplete="email"
+                        className="h-9 pl-9"
+                        disabled={login.isPending}
+                        id={field.name}
+                        placeholder="you@example.com"
+                        type="email"
+                        onChange={(event) => {
+                          field.onChange(event);
+                          clearRequestError();
+                        }}
+                      />
+                    </div>
+                    <FieldError errors={[fieldState.error]} />
+                  </Field>
+                )}
+              />
+
+              <Controller
+                control={control}
+                name="password"
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                    <div className="relative">
+                      <LockKeyhole className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        {...field}
+                        aria-invalid={fieldState.invalid}
+                        autoComplete="current-password"
+                        className="h-9 pl-9"
+                        disabled={login.isPending}
+                        id={field.name}
+                        placeholder="••••••••"
+                        type="password"
+                        onChange={(event) => {
+                          field.onChange(event);
+                          clearRequestError();
+                        }}
+                      />
+                    </div>
+                    <FieldError errors={[fieldState.error]} />
+                  </Field>
+                )}
+              />
+
+              {errorMessage !== null && (
+                <Alert variant="destructive">
+                  <CircleAlert />
+                  <AlertTitle>Sign in failed</AlertTitle>
+                  <AlertDescription>{errorMessage}</AlertDescription>
+                </Alert>
+              )}
+
+              <Button className="h-10 w-full" disabled={login.isPending} size="lg" type="submit">
+                {login.isPending && <LoaderCircle className="animate-spin" />}
+                {login.isPending ? 'Signing in…' : 'Sign in'}
+              </Button>
+            </form>
+          </CardContent>
+
+          {import.meta.env.DEV && (
+            <CardFooter>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Dev credentials:{' '}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">
+                  admin@ecommerce.test
+                </code>{' '}
+                /{' '}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">
+                  ChangeMe1234!
+                </code>
+                <br />
+                Override with ADMIN_EMAIL / ADMIN_PASSWORD.
+              </p>
+            </CardFooter>
           )}
-
-          <button
-            type="submit"
-            disabled={login.isPending}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-indigo-400"
-          >
-            {login.isPending && (
-              <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-            )}
-            {login.isPending ? 'Signing in…' : 'Sign in'}
-          </button>
-        </form>
-
-        {import.meta.env.DEV && (
-          <p className="mt-6 text-center text-xs leading-relaxed text-slate-500">
-            Dev hint: the backend seeds{' '}
-            <code className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-slate-700">
-              admin@ecommerce.test
-            </code>{' '}
-            /{' '}
-            <code className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-slate-700">
-              ChangeMe1234!
-            </code>{' '}
-            unless ADMIN_EMAIL / ADMIN_PASSWORD are set.
-          </p>
-        )}
-      </div>
-    </main>
+        </Card>
+      </main>
+    </div>
   );
 }

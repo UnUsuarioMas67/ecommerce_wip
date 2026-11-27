@@ -1,6 +1,8 @@
 import type { TokenResponse } from '@ecommerce/schemas';
+import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import axios from 'axios';
 
-import { getSession, setSession, updateSessionTokens } from './session';
+import { useSessionStore } from '@/stores/session';
 
 // In development the app talks to the backend directly (cross-origin, so the
 // backend's CORS allowlist must include the dev server origin). Production
@@ -22,59 +24,38 @@ export class ApiError extends Error {
   }
 }
 
-type ApiFetchOptions = {
-  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
-  body?: unknown;
-  signal?: AbortSignal;
-  /** Set to false for endpoints that must not carry (or refresh) the access token. */
-  auth?: boolean;
-};
+export const api = axios.create({ baseURL: API_BASE_URL });
 
-async function send(path: string, options: ApiFetchOptions): Promise<Response> {
-  const headers = new Headers();
-  if (options.body !== undefined) {
-    headers.set('Content-Type', 'application/json');
+api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  const accessToken = useSessionStore.getState().session?.accessToken;
+  if (config.skipAuth !== true && accessToken !== undefined) {
+    config.headers.set('Authorization', `Bearer ${accessToken}`);
   }
-
-  const accessToken = getSession()?.accessToken;
-  if (accessToken !== undefined) {
-    headers.set('Authorization', `Bearer ${accessToken}`);
-  }
-
-  return fetch(`${API_BASE_URL}${path}`, {
-    method: options.method ?? 'GET',
-    headers,
-    body: options.body === undefined ? undefined : JSON.stringify(options.body),
-    signal: options.signal,
-  });
-}
+  return config;
+});
 
 let refreshInFlight: Promise<boolean> | null = null;
 
-/**
- * Single-flight refresh so concurrent 401s only rotate the token pair once.
- * A failed refresh clears the session, which sends the UI back to the login page.
- */
-async function refreshAccessToken(): Promise<boolean> {
+/** Single-flight refresh so concurrent 401s only rotate the token pair once. */
+function refreshAccessToken(): Promise<boolean> {
   refreshInFlight ??= (async () => {
-    const current = getSession();
+    const current = useSessionStore.getState().session;
     if (current === null) {
       return false;
     }
 
-    const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken: current.refreshToken }),
-    });
-
-    if (!response.ok) {
-      setSession(null);
+    try {
+      // Use plain axios here so the refresh call cannot re-enter our interceptors.
+      const { data } = await axios.post<TokenResponse>(`${API_BASE_URL}/auth/refresh`, {
+        refreshToken: current.refreshToken,
+      });
+      useSessionStore.getState().updateTokens(data);
+      return true;
+    } catch {
+      // An expired refresh token must not trap the user in a signed-in shell.
+      useSessionStore.getState().setSession(null);
       return false;
     }
-
-    updateSessionTokens((await response.json()) as TokenResponse);
-    return true;
   })().finally(() => {
     refreshInFlight = null;
   });
@@ -82,40 +63,38 @@ async function refreshAccessToken(): Promise<boolean> {
   return refreshInFlight;
 }
 
-async function toApiError(response: Response): Promise<ApiError> {
-  let message = `Request failed with status ${response.status}`;
-  let code: string | undefined;
+function toApiError(error: AxiosError): ApiError {
+  const payload = error.response?.data as { error?: unknown; code?: unknown } | undefined;
+  const message =
+    typeof payload?.error === 'string'
+      ? payload.error
+      : error.response !== undefined
+        ? `Request failed with status ${error.response.status}`
+        : 'Could not reach the API. Is the backend running?';
 
-  try {
-    const payload = (await response.json()) as { error?: unknown; code?: unknown };
-    if (typeof payload.error === 'string') {
-      message = payload.error;
-    }
-    if (typeof payload.code === 'string') {
-      code = payload.code;
-    }
-  } catch {
-    // Non-JSON error body; keep the status-based message.
-  }
-
-  return new ApiError(message, response.status, code);
+  return new ApiError(
+    message,
+    error.response?.status ?? 0,
+    typeof payload?.code === 'string' ? payload.code : undefined,
+  );
 }
 
-export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): Promise<T> {
-  const useAuth = options.auth !== false;
-  let response = await send(path, options);
+api.interceptors.response.use(undefined, async (error: AxiosError) => {
+  const config = error.config as InternalAxiosRequestConfig | undefined;
 
-  if (response.status === 401 && useAuth && (await refreshAccessToken())) {
-    response = await send(path, options);
+  if (
+    config === undefined ||
+    config.skipAuth === true ||
+    config._retry === true ||
+    error.response?.status !== 401
+  ) {
+    return Promise.reject(toApiError(error));
   }
 
-  if (!response.ok) {
-    throw await toApiError(response);
+  config._retry = true;
+  if (!(await refreshAccessToken())) {
+    return Promise.reject(toApiError(error));
   }
 
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  return (await response.json()) as T;
-}
+  return api.request(config);
+});

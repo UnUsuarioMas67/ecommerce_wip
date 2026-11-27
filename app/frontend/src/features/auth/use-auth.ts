@@ -1,9 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useSyncExternalStore } from 'react';
-
 import type { LoginInput } from '@ecommerce/schemas';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { getSession, setSession, subscribeToSession } from '../../lib/session';
+import { useSessionStore } from '@/stores/session';
 import { fetchCurrentUser, login, logout } from './api';
 
 const authKeys = {
@@ -12,7 +10,7 @@ const authKeys = {
 
 /** The signed-in session (tokens + user), shared by every component. */
 export function useSession() {
-  return useSyncExternalStore(subscribeToSession, getSession);
+  return useSessionStore((state) => state.session);
 }
 
 /**
@@ -35,6 +33,7 @@ export function useMe() {
 
 export function useLogin() {
   const queryClient = useQueryClient();
+  const setSession = useSessionStore((state) => state.setSession);
 
   return useMutation({
     mutationFn: (input: LoginInput) => login(input),
@@ -51,10 +50,11 @@ export function useLogin() {
 
 export function useLogout() {
   const queryClient = useQueryClient();
+  const setSession = useSessionStore((state) => state.setSession);
 
   return useMutation({
     mutationFn: async () => {
-      const session = getSession();
+      const session = useSessionStore.getState().session;
       if (session === null) {
         return;
       }
