@@ -97,37 +97,50 @@ Key dependencies: `express@5`, `express-zod-safe`, `drizzle-orm`, `pg`, `zod@4`,
 
 ### app/frontend (`@ecommerce/frontend`)
 
-React 19 + Vite 8 + TanStack React Query 5 + Tailwind CSS 4 (`@tailwindcss/vite`
-plugin, no `tailwind.config.js` — theme lives in `src/index.css` under
-`@theme`). Not started by `npm run dev`; run it separately.
+React 19 + Vite 8 + TanStack React Query 5 + TanStack Router 1 (file-based) +
+Tailwind CSS 4 (`@tailwindcss/vite` plugin, no `tailwind.config.js` — theme lives
+in `src/index.css` under `@theme`). UI is built from shadcn components
+(radix-nova preset) generated into `src/components/ui/`; `components.json`
+tracks the registry config and `@/*` maps to `src/*` in both `tsconfig.json`
+and `vite.config.ts`. Forms use `react-hook-form` with a Zod schema via
+`zodResolver`, and client state uses Zustand. Not started by `npm run dev`; run
+it separately.
 
-- `src/lib/session.ts` — the signed-in session (`user` + token pair) as a tiny
-  external store persisted in `localStorage` under `ecommerce.session`.
-  `useSyncExternalStore` consumes it; tokens are rotated in place so the cached
-  user survives a refresh. **Not** httpOnly cookies — a deliberate placeholder
-  trade-off; the refresh token is readable by JS.
-- `src/lib/api.ts` — `apiFetch` wrapper over `fetch` (`VITE_API_BASE_URL`;
-  when unset it defaults to `http://localhost:3000` in dev and the same-origin
-  `/api` path in production). Adds the bearer token, and on `401` refreshes once
-  (single-flight) and replays the request. A failed refresh clears the session,
-  which returns the UI to the login page. Throws `ApiError` (`status`, `code`,
-  and `message` taken from the API's `{ error, code }` body).
-- `src/features/auth/` — `api.ts` (`login`, `fetchCurrentUser`, `logout`) and
-  `use-auth.ts` (`useSession`, `useMe`, `useLogin`, `useLogout`). Login seeds the
-  `['auth','me']` cache with the response user, so the name renders before the
-  background `GET /auth/me` revalidation finishes.
-- `src/pages/` — `LoginPage` (email/password against `POST /auth/login`) and
-  `HomePage` (placeholder shell showing the signed-in user's name, role and
-  email, plus sign out). `App.tsx` switches between them on session presence —
-  no router yet.
+- `src/routes/` — file-based routes: `__root.tsx` provides the React Query
+  provider, `login.tsx` and `index.tsx` guard access with `beforeLoad` redirects.
+  `@tanstack/router-plugin` generates `src/routeTree.gen.ts` during dev/build;
+  `main.tsx` creates the router and registers its type.
+- `src/stores/session.ts` — the signed-in session (`user` + token pair) in a
+  Zustand store persisted to `localStorage` under `ecommerce.session`. Tokens
+  are rotated in place so the cached user survives a refresh. **Not** httpOnly
+  cookies — a deliberate placeholder trade-off; the refresh token is readable
+  by JS.
+- `src/lib/api.ts` — axios instance (`VITE_API_BASE_URL`; when unset it defaults
+  to `http://localhost:3000` in dev and the same-origin `/api` path in
+  production). A request interceptor adds the bearer token; a response
+  interceptor refreshes once on `401` (single-flight, via plain axios so it
+  cannot re-enter the interceptors) and replays the request. A failed refresh
+  clears the session, which returns the UI to the login page. Throws `ApiError`
+  (`status`, `code`, and `message` taken from the API's `{ error, code }` body).
+- `src/features/auth/` — `schemas.ts` (login Zod schema), `api.ts` (`login`,
+  `fetchCurrentUser`, `logout`) and `use-auth.ts` (`useSession`, `useMe`,
+  `useLogin`, `useLogout`). Login seeds the `['auth','me']` cache with the
+  response user, so the name renders before the background `GET /auth/me`
+  revalidation finishes.
+- `src/pages/` — `LoginPage` (shadcn Card/Field/Input/Button/Alert form driven by
+  `react-hook-form`, submitting email/password to `POST /auth/login`) and
+  `HomePage` (shadcn dashboard shell with Avatar/DropdownMenu badges and Cards
+  for the placeholder sections). The router picks them by path.
 - `vite.config.ts` — dev server on `:5173`. There is no dev proxy: the browser
   calls the backend directly (`http://localhost:3000` by default), and the
   backend's CORS allowlist (`CORS_ORIGINS`) admits any localhost port outside
   production. Production is expected to serve the SPA and API from one origin
   behind a reverse proxy; if they differ, set `CORS_ORIGINS` on the backend.
 - API types are imported **type-only** from `@ecommerce/schemas`, so the frontend
-  tracks the backend contract without pulling Zod into the bundle — which means
-  `packages/schemas` must be built before typechecking/building the frontend.
+  tracks the backend contract without bundling the shared schemas. The browser's
+  own login validation uses Zod directly, so Zod is a runtime dependency while
+  `@ecommerce/schemas` stays a dev dependency — which means `packages/schemas`
+  must be built before typechecking/building the frontend.
 
 ## Commands (run from repo root unless noted)
 
@@ -144,12 +157,15 @@ npm run db:studio -w @ecommerce/backend
 npm run seed:admin -w @ecommerce/backend       # NODE_ENV=development, upserts the admin
 npm run seed:admin:prod -w @ecommerce/backend  # NODE_ENV=production, loads .env.production
 npm run typecheck -w @ecommerce/frontend
+npm run lint -w @ecommerce/frontend     # oxlint (from the Vite template)
 ```
 
-There is **no lint script** defined. `packages/schemas` and `app/backend` have no
-typecheck script either: run `npx tsc --noEmit` inside the workspace using its
-own `tsconfig.json`. `app/frontend` does have `npm run typecheck -w
-@ecommerce/frontend` (its build runs the same check first).
+`packages/schemas` and `app/backend` have no typecheck or lint script: run
+`npx tsc --noEmit` inside the workspace using its own `tsconfig.json`.
+`app/frontend` has `npm run typecheck -w @ecommerce/frontend` (its build runs
+the same check first) and `npm run lint -w @ecommerce/frontend`. Oxlint reports
+a few fast-refresh warnings for the generated shadcn variants and the router's
+`Route` exports; they are expected.
 
 The backend build cleans `dist/` first and emits into `dist/src/` (its
 `tsconfig.json` includes `tests` and `drizzle.config.ts`), so `main` and
