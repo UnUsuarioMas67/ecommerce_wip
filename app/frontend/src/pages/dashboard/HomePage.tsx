@@ -88,7 +88,7 @@ export function HomePage() {
             </span>
             <span className="font-semibold tracking-tight">Ecommerce</span>
           </div>
-
+          
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button className="h-auto gap-2 px-2 py-1.5" size="sm" variant="ghost">
