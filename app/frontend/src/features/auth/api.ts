@@ -1,10 +1,16 @@
-import type { AuthResponse, LoginInput, PublicUser } from '@ecommerce/schemas';
+import type { AuthResponse, CreateUserInput, LoginInput, PublicUser } from '@ecommerce/schemas';
 
 import { api } from '@/lib/api';
 
 export function login(input: LoginInput): Promise<AuthResponse> {
   return api
     .post<AuthResponse>('/auth/login', input, { skipAuth: true })
+    .then(({ data }) => data);
+}
+
+export function register(input: CreateUserInput): Promise<AuthResponse> {
+  return api
+    .post<AuthResponse>('/auth/register', input, { skipAuth: true })
     .then(({ data }) => data);
 }
 

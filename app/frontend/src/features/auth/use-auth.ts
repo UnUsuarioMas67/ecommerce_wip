@@ -1,8 +1,8 @@
-import type { LoginInput } from '@ecommerce/schemas';
+import type { CreateUserInput, LoginInput } from '@ecommerce/schemas';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useSessionStore } from '@/stores/session';
-import { fetchCurrentUser, login, logout } from './api';
+import { fetchCurrentUser, login, logout, register } from './api';
 
 const authKeys = {
   me: ['auth', 'me'] as const,
@@ -37,6 +37,24 @@ export function useLogin() {
 
   return useMutation({
     mutationFn: (input: LoginInput) => login(input),
+    onSuccess: (data) => {
+      setSession({
+        user: data.user,
+        accessToken: data.accessToken,
+        refreshToken: data.refreshToken,
+      });
+      queryClient.setQueryData(authKeys.me, data.user);
+    },
+  });
+}
+
+/** Registers a client account (the API ignores any role supplied by callers). */
+export function useRegister() {
+  const queryClient = useQueryClient();
+  const setSession = useSessionStore((state) => state.setSession);
+
+  return useMutation({
+    mutationFn: (input: CreateUserInput) => register(input),
     onSuccess: (data) => {
       setSession({
         user: data.user,
