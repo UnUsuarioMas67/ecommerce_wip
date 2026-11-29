@@ -1,34 +1,9 @@
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from '@tanstack/react-router';
-import {
-  CircleAlert,
-  CreditCard,
-  LoaderCircle,
-  LockKeyhole,
-  Mail,
-  Package,
-  ShoppingBag,
-  ShoppingCart,
-} from 'lucide-react';
-import { Controller, useForm } from 'react-hook-form';
+import { CreditCard, Package, ShoppingBag, ShoppingCart } from 'lucide-react';
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { Field, FieldError, FieldLabel } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
-import { useLogin } from '@/features/auth/use-auth';
-import { ApiError } from '@/lib/api';
-
-import type { LoginFormValues } from '@/features/auth/schemas';
-import { loginSchema } from '@/features/auth/schemas';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { LoginForm } from '@/features/auth/components/LoginForm';
+import { RegisterForm } from '@/features/auth/components/RegisterForm';
 
 const highlights = [
   {
@@ -48,33 +23,24 @@ const highlights = [
   },
 ];
 
-export function LoginPage() {
-  const login = useLogin();
+type LoginPageProps = {
+  initialMode?: 'login' | 'register';
+};
+
+export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
   const router = useRouter();
-  const { control, handleSubmit } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
-    defaultValues: { email: '', password: '' },
-    mode: 'onBlur',
-  });
+  const isRegistering = initialMode === 'register';
 
-  const errorMessage = login.isError
-    ? login.error instanceof ApiError && login.error.status > 0
-      ? login.error.message
-      : 'Could not reach the API. Is the backend running?'
-    : null;
+  function goHome() {
+    void router.navigate({ to: '/', replace: true });
+  }
 
-  const onSubmit = handleSubmit((values) => {
-    login.mutate(values, {
-      onSuccess: () => {
-        void router.navigate({ to: '/', replace: true });
-      },
-    });
-  });
+  function goToLogin() {
+    void router.navigate({ to: '/login' });
+  }
 
-  function clearRequestError() {
-    if (login.isError) {
-      login.reset();
-    }
+  function goToRegister() {
+    void router.navigate({ to: '/register' });
   }
 
   return (
@@ -126,84 +92,25 @@ export function LoginPage() {
             <span className="mb-2 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary lg:hidden">
               <ShoppingBag className="size-5" />
             </span>
-            <CardTitle className="text-2xl">Welcome back</CardTitle>
-            <CardDescription>Sign in to your account to continue.</CardDescription>
+            <CardTitle className="text-2xl">
+              {isRegistering ? 'Create your account' : 'Welcome back'}
+            </CardTitle>
+            <CardDescription>
+              {isRegistering
+                ? 'Register a client account to start shopping.'
+                : 'Sign in to your account to continue.'}
+            </CardDescription>
           </CardHeader>
 
           <CardContent>
-            <form className="space-y-5" noValidate onSubmit={onSubmit}>
-              <Controller
-                control={control}
-                name="email"
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Email</FieldLabel>
-                    <div className="relative">
-                      <Mail className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                      <Input
-                        {...field}
-                        aria-invalid={fieldState.invalid}
-                        autoComplete="email"
-                        className="h-9 pl-9"
-                        disabled={login.isPending}
-                        id={field.name}
-                        placeholder="you@example.com"
-                        type="email"
-                        onChange={(event) => {
-                          field.onChange(event);
-                          clearRequestError();
-                        }}
-                      />
-                    </div>
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-
-              <Controller
-                control={control}
-                name="password"
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={field.name}>Password</FieldLabel>
-                    <div className="relative">
-                      <LockKeyhole className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                      <Input
-                        {...field}
-                        aria-invalid={fieldState.invalid}
-                        autoComplete="current-password"
-                        className="h-9 pl-9"
-                        disabled={login.isPending}
-                        id={field.name}
-                        placeholder="••••••••"
-                        type="password"
-                        onChange={(event) => {
-                          field.onChange(event);
-                          clearRequestError();
-                        }}
-                      />
-                    </div>
-                    <FieldError errors={[fieldState.error]} />
-                  </Field>
-                )}
-              />
-
-              {errorMessage !== null && (
-                <Alert variant="destructive">
-                  <CircleAlert />
-                  <AlertTitle>Sign in failed</AlertTitle>
-                  <AlertDescription>{errorMessage}</AlertDescription>
-                </Alert>
-              )}
-
-              <Button className="h-10 w-full" disabled={login.isPending} size="lg" type="submit">
-                {login.isPending && <LoaderCircle className="animate-spin" />}
-                {login.isPending ? 'Signing in…' : 'Sign in'}
-              </Button>
-            </form>
+            {isRegistering ? (
+              <RegisterForm onSuccess={goHome} onLoginClick={goToLogin} />
+            ) : (
+              <LoginForm onSuccess={goHome} onRegisterClick={goToRegister} />
+            )}
           </CardContent>
 
-          {import.meta.env.DEV && (
+          {import.meta.env.DEV && !isRegistering && (
             <CardFooter>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 Dev credentials:{' '}
