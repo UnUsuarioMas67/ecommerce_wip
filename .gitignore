@@ -1,8 +1,10 @@
 node_modules/
+./app/backend/seed/
 dist/
 *.log
 .env
 .env.*
+*_prompt.md
 !.env.example
 .DS_Store
 start_stripe_listener.bat
