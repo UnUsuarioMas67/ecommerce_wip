@@ -1,4 +1,4 @@
-import { useRouter } from '@tanstack/react-router';
+import { Link, useRouter } from '@tanstack/react-router';
 import { CreditCard, Package, ShoppingBag, ShoppingCart } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -51,12 +51,12 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
           className="pointer-events-none absolute -top-32 -right-24 size-96 rounded-full bg-primary/30 blur-3xl"
         />
 
-        <div className="relative flex items-center gap-3">
+        <Link className="relative flex w-fit items-center gap-3" to="/">
           <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <ShoppingBag className="size-5" />
           </span>
           <span className="text-lg font-semibold tracking-tight">Ecommerce</span>
-        </div>
+        </Link>
 
         <div className="relative max-w-md space-y-10">
           <div className="space-y-4">
@@ -89,9 +89,13 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
       <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
         <Card className="w-full max-w-md">
           <CardHeader className="flex flex-col items-center text-center">
-            <span className="mb-2 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary lg:hidden">
+            <Link
+              aria-label="Go to shop"
+              className="mb-2 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary lg:hidden"
+              to="/"
+            >
               <ShoppingBag className="size-5" />
-            </span>
+            </Link>
             <CardTitle className="text-2xl">
               {isRegistering ? 'Create your account' : 'Welcome back'}
             </CardTitle>
