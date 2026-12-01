@@ -4,9 +4,9 @@ A full-stack ecommerce API and web app: Express 5 + Drizzle/PostgreSQL backend,
 shared Zod validation schemas, and a React 19 + Vite frontend.
 
 **Status: work in progress.** The API is feature-complete for catalog, carts,
-orders, Stripe payments, and product images. The frontend is still a thin shell
-(login plus a signed-in home screen) — storefront, cart, and checkout UI are not
-built yet.
+orders, Stripe payments, and product images. The frontend has a public
+storefront that lists products by category, plus login/registration and a
+signed-in dashboard — cart and checkout UI are not built yet.
 
 ## Stack
 
@@ -22,7 +22,7 @@ built yet.
 
 ```
 app/backend/       Express API, Drizzle schema + migrations, tests
-app/frontend/      React SPA (login flow and app shell)
+app/frontend/      React SPA (public shop, auth flow and app shell)
 packages/schemas/  @ecommerce/schemas — Zod schemas shared by API and app
 ```
 
@@ -70,9 +70,12 @@ In a second terminal:
 npm run dev:frontend
 ```
 
-The SPA runs on `http://localhost:5173` and calls the API directly. The backend
-requires the browser origin to be in `CORS_ORIGINS`; development and test
-defaults already admit any localhost port.
+The SPA runs on `http://localhost:5173` and calls the API directly. The landing
+page (`/`) is a public storefront: it fetches `GET /products` and
+`GET /categories` without a session and groups products into category sections.
+The signed-in dashboard lives at `/dashboard` and redirects guests to `/login`.
+The backend requires the browser origin to be in `CORS_ORIGINS`; development and
+test defaults already admit any localhost port.
 
 ## Scripts
 

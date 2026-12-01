@@ -107,9 +107,12 @@ and `vite.config.ts`. Forms use `react-hook-form` with a Zod schema via
 it separately.
 
 - `src/routes/` — file-based routes: `__root.tsx` provides the React Query
-  provider, `login.tsx` and `index.tsx` guard access with `beforeLoad` redirects.
-  `@tanstack/router-plugin` generates `src/routeTree.gen.ts` during dev/build;
-  `main.tsx` creates the router and registers its type.
+  provider. `index.tsx` is the public shop; `dashboard.tsx` guards access with a
+  `beforeLoad` redirect to `/login`; `login.tsx` and `register.tsx` redirect
+  signed-in users to `/`. `@tanstack/router-plugin` generates
+  `src/routeTree.gen.ts` during dev/build; `main.tsx` creates the router and
+  registers its type. Run a build (or the dev server) after adding a route so the
+  generated tree picks it up before typechecking.
 - `src/stores/session.ts` — the signed-in session (`user` + token pair) in a
   Zustand store persisted to `localStorage` under `ecommerce.session`. Tokens
   are rotated in place so the cached user survives a refresh. **Not** httpOnly
@@ -122,15 +125,24 @@ it separately.
   cannot re-enter the interceptors) and replays the request. A failed refresh
   clears the session, which returns the UI to the login page. Throws `ApiError`
   (`status`, `code`, and `message` taken from the API's `{ error, code }` body).
-- `src/features/auth/` — `schemas.ts` (login Zod schema), `api.ts` (`login`,
-  `fetchCurrentUser`, `logout`) and `use-auth.ts` (`useSession`, `useMe`,
-  `useLogin`, `useLogout`). Login seeds the `['auth','me']` cache with the
-  response user, so the name renders before the background `GET /auth/me`
-  revalidation finishes.
-- `src/pages/` — `LoginPage` (shadcn Card/Field/Input/Button/Alert form driven by
-  `react-hook-form`, submitting email/password to `POST /auth/login`) and
-  `HomePage` (shadcn dashboard shell with Avatar/DropdownMenu badges and Cards
-  for the placeholder sections). The router picks them by path.
+- `src/features/auth/` — `schemas.ts` (login and registration Zod schemas),
+  `api.ts` (`login`, `register`, `fetchCurrentUser`, `logout`) and `use-auth.ts`
+  (`useSession`, `useMe`, `useLogin`, `useRegister`, `useLogout`). Login seeds
+  the `['auth','me']` cache with the response user, so the name renders before
+  the background `GET /auth/me` revalidation finishes.
+- `src/features/shop/` — `api.ts` (`GET /products` and `GET /categories` with
+  `skipAuth: true`, so browsing never depends on a session), `use-shop.ts`
+  (React Query hooks), and `catalog.ts` (groups products into category sections;
+  uncategorized products go in a final "Other products" section, and prices
+  are formatted from integer cents).
+- `src/pages/shop/ShopPage.tsx` — public storefront at `/`: header with
+  sign-in/register links for guests (dashboard link for signed-in users), hero,
+  and one section per category with display-only product cards (image, name,
+  description, price, stock). Handles loading, error/retry and empty states.
+- `src/pages/` — `LoginPage` / `RegisterPage` (shadcn Card/Field/Input/Button/
+  Alert forms driven by `react-hook-form`) and `dashboard/HomePage` (shadcn
+  dashboard shell with Avatar/DropdownMenu badges and Cards for the placeholder
+  sections). The router picks them by path.
 - `vite.config.ts` — dev server on `:5173`. There is no dev proxy: the browser
   calls the backend directly (`http://localhost:3000` by default), and the
   backend's CORS allowlist (`CORS_ORIGINS`) admits any localhost port outside
