@@ -61,8 +61,12 @@ Express 5 + Drizzle ORM + PostgreSQL API.
 - `src/db/` — `schema.ts` (Drizzle tables), `index.ts` (`pg` Pool + Drizzle
   client, 10s connect timeout), `mappers.ts`.
 - `src/routes/` — `auth`, `products`, `categories`, `addresses`, `carts`,
-  `orders`, `payments`, all mounted in `app.ts`. Product images live in
-  `product-images.ts`, mounted under `/products/:productId/images`. The Stripe
+  `orders`, `payments`, all mounted in `app.ts`. `GET /carts/active` (declared
+  before `/:id`) returns the caller's most recently updated cart with status
+  `active`, or `{ cart: null, items: [] }` when there is none; nothing enforces
+  a single active cart per user, and the storefront creates one on the first
+  add. Product images live in `product-images.ts`, mounted under
+  `/products/:productId/images`. The Stripe
   webhook (`POST /payments/webhook`) is mounted with `express.raw({ type:
   'application/json' })` **before** the global `express.json()` so the raw body
   survives signature verification.
@@ -130,15 +134,34 @@ it separately.
   (`useSession`, `useMe`, `useLogin`, `useRegister`, `useLogout`). Login seeds
   the `['auth','me']` cache with the response user, so the name renders before
   the background `GET /auth/me` revalidation finishes.
-- `src/features/shop/` — `api.ts` (`GET /products` and `GET /categories` with
-  `skipAuth: true`, so browsing never depends on a session), `use-shop.ts`
-  (React Query hooks), and `catalog.ts` (groups products into category sections;
-  uncategorized products go in a final "Other products" section, and prices
-  are formatted from integer cents).
-- `src/pages/shop/ShopPage.tsx` — public storefront at `/`: header with
-  sign-in/register links for guests (dashboard link for signed-in users), hero,
-  and one section per category with display-only product cards (image, name,
-  description, price, stock). Handles loading, error/retry and empty states.
+- `src/features/shop/` — `api.ts` (`GET /products`, `GET /products/:id` and
+  `GET /categories` with `skipAuth: true`, so browsing never depends on a
+  session), `use-shop.ts` (React Query hooks; product detail query key is
+  `['shop','product', id]`), and `catalog.ts` (groups products into category
+  sections; uncategorized products go in a final "Other products" section, and
+  prices are formatted from integer cents).
+- `src/features/cart/` — `api.ts` (`GET /carts/active` plus cart and cart-item
+  mutations), `use-cart.ts` (`useActiveCart`, `useCartDetails` joins cart items
+  with the public catalog, and add/update/remove mutations; the first add
+  creates a cart when the user has no active one), and `components/`
+  (`CartSidebar` and `CartButton`). `CartSidebar` is mounted once by
+  `__root.tsx`, renders as a right-hand shadcn Sheet (from the new
+  `src/components/ui/sheet.tsx`), and hides itself on `/login`, `/register` and
+  `/dashboard`. Its open state lives in `src/stores/cart.ts` (not persisted).
+  Guests see a sign-in prompt because the cart API is authenticated.
+- `src/components/store/StoreHeader.tsx` — shared storefront header (logo, cart
+  button with a unit-count badge, sign-in/register links or the account
+  dropdown) used by the catalog and product detail pages.
+- `src/pages/shop/ShopPage.tsx` — public storefront at `/`: shared header, hero,
+  and one section per category. Product cards link to `/products/$productId`
+  and show image, name, description, price and stock; the page handles loading,
+  error/retry and empty states.
+- `src/pages/shop/ProductDetailsPage.tsx` + `src/routes/products/$productId.tsx`
+  — public product detail page: image gallery (primary + gallery thumbnails),
+  name, price, description, category, SKU, stock, a quantity input with
+  stepper, and an add-to-cart button (guests are sent to `/login`; success
+  opens the cart sidebar). The route keys the page by product id so quantity
+  and gallery selection reset when switching products.
 - `src/pages/` — `LoginPage` / `RegisterPage` (shadcn Card/Field/Input/Button/
   Alert forms driven by `react-hook-form`) and `dashboard/HomePage` (shadcn
   dashboard shell with Avatar/DropdownMenu badges and Cards for the placeholder
