@@ -53,20 +53,8 @@ export function ProductDetailsPage({ productId }: { productId: string }) {
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-  if (productQuery.isPending) {
-    return (
-      <ProductShell>
-        <div
-          aria-live="polite"
-          className="flex items-center justify-center gap-2 py-24 text-sm text-muted-foreground"
-        >
-          <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-          Loading product…
-        </div>
-      </ProductShell>
-    );
-  }
-
+  // The route loader primes the product query before this page renders, so
+  // only failures need handling here.
   if (productQuery.isError) {
     const notFound =
       productQuery.error instanceof ApiError && productQuery.error.status === 404;

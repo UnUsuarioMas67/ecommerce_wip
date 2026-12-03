@@ -1,6 +1,6 @@
 import type { Product } from '@ecommerce/schemas';
 import { Link } from '@tanstack/react-router';
-import { AlertCircle, LoaderCircle, Package } from 'lucide-react';
+import { AlertCircle, Package } from 'lucide-react';
 
 import { StoreHeader } from '@/components/store/StoreHeader';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -61,13 +61,13 @@ export function ShopPage() {
   const productsQuery = useProducts();
   const categoriesQuery = useCategories();
 
-  const isLoading = productsQuery.isPending || categoriesQuery.isPending;
+  // The route loader primes both queries before this page renders, so data is
+  // already available here; only failures still need handling.
   const error = productsQuery.error ?? categoriesQuery.error;
   const hasError = error !== null && error !== undefined;
-  const sections =
-    !hasError && !isLoading
-      ? groupProductsByCategory(productsQuery.data ?? [], categoriesQuery.data ?? [])
-      : [];
+  const sections = hasError
+    ? []
+    : groupProductsByCategory(productsQuery.data ?? [], categoriesQuery.data ?? []);
 
   function retry() {
     void productsQuery.refetch();
@@ -90,17 +90,7 @@ export function ShopPage() {
           </p>
         </section>
 
-        {isLoading && (
-          <div
-            aria-live="polite"
-            className="flex items-center justify-center gap-2 py-16 text-sm text-muted-foreground"
-          >
-            <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-            Loading products…
-          </div>
-        )}
-
-        {!isLoading && hasError && (
+        {hasError && (
           <Alert variant="destructive">
             <AlertCircle aria-hidden="true" />
             <AlertTitle>Could not load the catalog</AlertTitle>
@@ -115,7 +105,7 @@ export function ShopPage() {
           </Alert>
         )}
 
-        {!isLoading && !hasError && sections.length === 0 && (
+        {!hasError && sections.length === 0 && (
           <Card>
             <CardHeader>
               <CardTitle>No products yet</CardTitle>
