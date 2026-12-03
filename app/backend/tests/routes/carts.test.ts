@@ -21,6 +21,10 @@ import {
 
 const CartResponseSchema = z.object({ cart: CartSchema });
 const CartWithItemsSchema = z.object({ cart: CartSchema, items: z.array(CartItemSchema) });
+const ActiveCartResponseSchema = z.object({
+  cart: CartSchema.nullable(),
+  items: z.array(CartItemSchema),
+});
 const CartItemsResponseSchema = z.object({ items: z.array(CartItemSchema) });
 const CartItemResponseSchema = z.object({ item: CartItemSchema });
 const ErrorSchema = z.object({ error: z.string() });
@@ -55,6 +59,73 @@ describe('POST /carts', () => {
     expect(() => CartResponseSchema.parse(response.body)).not.toThrow();
     expect(response.body.cart.userId).toBe(user.id);
     expect(response.body.cart.status).toBe('active');
+  });
+});
+
+describe('GET /carts/active', () => {
+  it('should return 401 without authentication', async () => {
+    const response = await request(app).get('/carts/active');
+
+    expect(response.statusCode).toBe(401);
+  });
+
+  it('should return 200 with a null cart when the user has no active cart', async () => {
+    const user = await createUser();
+
+    const response = await request(app)
+      .get('/carts/active')
+      .set('Authorization', await authHeader(user));
+
+    expect(response.statusCode).toBe(200);
+    expect(() => ActiveCartResponseSchema.parse(response.body)).not.toThrow();
+    expect(response.body.cart).toBeNull();
+    expect(response.body.items).toHaveLength(0);
+  });
+
+  it('should return the most recently updated active cart with its items', async () => {
+    const user = await createUser();
+    const older = await createCart(user.id, {
+      lastUpdated: dayjs().subtract(1, 'hour').toISOString(),
+    });
+    const newer = await createCart(user.id);
+    const product = await createProduct({ priceCents: 1800 });
+    await createCartItem(newer.id, product.id, { quantity: 2, unitPriceCents: 1800 });
+    await createCartItem(older.id, (await createProduct()).id);
+
+    const response = await request(app)
+      .get('/carts/active')
+      .set('Authorization', await authHeader(user));
+
+    expect(response.statusCode).toBe(200);
+    expect(() => ActiveCartResponseSchema.parse(response.body)).not.toThrow();
+    expect(response.body.cart.id).toBe(newer.id);
+    expect(response.body.items).toHaveLength(1);
+    expect(response.body.items[0].productId).toBe(product.id);
+  });
+
+  it('should ignore checked-out carts', async () => {
+    const user = await createUser();
+    await createCart(user.id, { status: 'checkedOut' });
+
+    const response = await request(app)
+      .get('/carts/active')
+      .set('Authorization', await authHeader(user));
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.cart).toBeNull();
+  });
+
+  it("should not return another user's active cart", async () => {
+    const user = await createUser();
+    const other = await createUser();
+    await createCart(other.id);
+
+    const response = await request(app)
+      .get('/carts/active')
+      .set('Authorization', await authHeader(user));
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.cart).toBeNull();
   });
 });
 

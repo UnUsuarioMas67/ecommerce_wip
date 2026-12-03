@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
-import { and, eq } from 'drizzle-orm';
+import { and, desc, eq } from 'drizzle-orm';
 import {
   CartIdSchema,
   CartItemIdSchema,
@@ -58,6 +58,29 @@ cartsRouter.post('/', requireAuth, validate({ body: CreateCartSchema }), async (
       lastUpdated: new Date(cart.lastUpdated),
     }).returning();
     res.status(201).json({ cart: mapCart(row) });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Registered before `/:id` so "active" is not parsed as a cart id. A user can
+// end up with more than one active cart (nothing enforces uniqueness), so the
+// most recently touched one is the cart the storefront keeps working with.
+cartsRouter.get('/active', requireAuth, async (req, res, next) => {
+  try {
+    const [cart] = await db
+      .select()
+      .from(carts)
+      .where(and(eq(carts.userId, req.auth.userId), eq(carts.status, 'active')))
+      .orderBy(desc(carts.lastUpdated), desc(carts.createdAt))
+      .limit(1);
+
+    if (cart === undefined) {
+      res.json({ cart: null, items: [] });
+      return;
+    }
+
+    res.json({ cart: mapCart(cart), items: await findCartItems(cart.id) });
   } catch (error) {
     next(error);
   }
