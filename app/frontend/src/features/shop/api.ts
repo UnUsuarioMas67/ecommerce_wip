@@ -12,6 +12,17 @@ export async function fetchProducts(signal?: AbortSignal): Promise<Product[]> {
   return data.products;
 }
 
+export async function fetchProduct(
+  productId: string,
+  signal?: AbortSignal,
+): Promise<Product> {
+  const { data } = await api.get<{ product: Product }>(`/products/${productId}`, {
+    signal,
+    skipAuth: true,
+  });
+  return data.product;
+}
+
 export async function fetchCategories(signal?: AbortSignal): Promise<Category[]> {
   const { data } = await api.get<{ categories: Category[] }>('/categories', {
     signal,
