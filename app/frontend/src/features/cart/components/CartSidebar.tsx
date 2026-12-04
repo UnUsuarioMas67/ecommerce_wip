@@ -8,7 +8,7 @@ import {
   ShoppingBag,
   Trash2,
 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -24,7 +24,10 @@ import { useSession } from '@/features/auth/use-auth';
 import { formatPrice } from '@/features/shop/catalog';
 import { useCartUiStore } from '@/stores/cart';
 
+import { useQueryClient } from '@tanstack/react-query';
+
 import {
+  optimisticallySetCartItemQuantity,
   useCartDetails,
   useRemoveCartItem,
   useUpdateCartItem,
@@ -68,7 +71,6 @@ function CartSheet() {
   const removeItem = useRemoveCartItem();
 
   const cartId = cartQuery.data?.cart?.id;
-  const updatingItemId = updateItem.isPending ? updateItem.variables?.itemId : undefined;
   const removingItemId = removeItem.isPending ? removeItem.variables?.itemId : undefined;
   const mutationError = updateItem.error ?? removeItem.error;
   const hasItems = lines.length > 0;
@@ -163,12 +165,11 @@ function CartSheet() {
                 <ul className="divide-y">
                   {lines.map((line) => (
                     <CartLineItem
-                      disabled={
-                        updatingItemId === line.item.id || removingItemId === line.item.id
-                      }
+                      cartId={cartId}
+                      isRemoving={removingItemId === line.item.id}
                       key={line.item.id}
                       line={line}
-                      onChangeQuantity={(quantity) => changeQuantity(line, quantity)}
+                      onCommitQuantity={(quantity) => changeQuantity(line, quantity)}
                       onNavigate={closeCart}
                       onRemove={() => removeLine(line)}
                     />
@@ -209,25 +210,83 @@ function CartSheet() {
   );
 }
 
+const QUANTITY_DEBOUNCE_MS = 400;
+
 type CartLineItemProps = {
+  cartId: string | undefined;
   line: CartLine;
-  disabled: boolean;
-  onChangeQuantity: (quantity: number) => void;
+  isRemoving: boolean;
+  onCommitQuantity: (quantity: number) => void;
   onNavigate: () => void;
   onRemove: () => void;
 };
 
 function CartLineItem({
+  cartId,
   line,
-  disabled,
-  onChangeQuantity,
+  isRemoving,
+  onCommitQuantity,
   onNavigate,
   onRemove,
 }: CartLineItemProps) {
+  const queryClient = useQueryClient();
   const { item, product } = line;
+  const [draftQuantity, setDraftQuantity] = useState(item.quantity);
+  const commitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingCommitRef = useRef(false);
+
+  useEffect(() => {
+    if (pendingCommitRef.current) {
+      if (item.quantity !== draftQuantity) {
+        optimisticallySetCartItemQuantity(queryClient, item.id, draftQuantity);
+      }
+      return;
+    }
+
+    setDraftQuantity(item.quantity);
+  }, [draftQuantity, item.id, item.quantity, queryClient]);
+
+  useEffect(() => {
+    return () => {
+      if (commitTimerRef.current !== null) {
+        clearTimeout(commitTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isRemoving || commitTimerRef.current === null) {
+      return;
+    }
+
+    clearTimeout(commitTimerRef.current);
+    commitTimerRef.current = null;
+    pendingCommitRef.current = false;
+  }, [isRemoving]);
+
+  function changeQuantity(nextQuantity: number) {
+    if (cartId === undefined || isRemoving) {
+      return;
+    }
+
+    setDraftQuantity(nextQuantity);
+    optimisticallySetCartItemQuantity(queryClient, item.id, nextQuantity);
+    pendingCommitRef.current = true;
+
+    if (commitTimerRef.current !== null) {
+      clearTimeout(commitTimerRef.current);
+    }
+
+    commitTimerRef.current = setTimeout(() => {
+      commitTimerRef.current = null;
+      pendingCommitRef.current = false;
+      onCommitQuantity(nextQuantity);
+    }, QUANTITY_DEBOUNCE_MS);
+  }
+
   const thumbnailUrl = product?.images?.thumbnailUrl;
   const maxQuantity = product?.stock;
-  const atLimit = maxQuantity !== undefined && item.quantity >= maxQuantity;
+  const atLimit = maxQuantity !== undefined && draftQuantity >= maxQuantity;
   const productName = product?.name ?? 'Product details unavailable';
 
   return (
@@ -258,7 +317,7 @@ function CartLineItem({
           </Link>
           <Button
             aria-label={`Remove ${productName} from cart`}
-            disabled={disabled}
+            disabled={isRemoving}
             onClick={onRemove}
             size="icon-xs"
             variant="ghost"
@@ -275,8 +334,8 @@ function CartLineItem({
           <div className="flex items-center gap-0.5 rounded-full border p-0.5">
             <Button
               aria-label="Decrease quantity"
-              disabled={disabled || item.quantity <= 1}
-              onClick={() => onChangeQuantity(item.quantity - 1)}
+              disabled={isRemoving || draftQuantity <= 1}
+              onClick={() => changeQuantity(draftQuantity - 1)}
               size="icon-xs"
               variant="ghost"
             >
@@ -286,12 +345,12 @@ function CartLineItem({
               aria-live="polite"
               className="min-w-6 text-center text-xs font-medium tabular-nums"
             >
-              {item.quantity}
+              {draftQuantity}
             </span>
             <Button
               aria-label="Increase quantity"
-              disabled={disabled || atLimit}
-              onClick={() => onChangeQuantity(item.quantity + 1)}
+              disabled={isRemoving || atLimit}
+              onClick={() => changeQuantity(draftQuantity + 1)}
               size="icon-xs"
               variant="ghost"
             >
@@ -299,7 +358,7 @@ function CartLineItem({
             </Button>
           </div>
           <span className="text-sm font-semibold tabular-nums">
-            {formatPrice(item.unitPriceCents * item.quantity)}
+            {formatPrice(item.unitPriceCents * draftQuantity)}
           </span>
         </div>
 

@@ -99,6 +99,25 @@ export type UpdateCartItemInput = {
   quantity: number;
 };
 
+export function optimisticallySetCartItemQuantity(
+  queryClient: QueryClient,
+  itemId: string,
+  quantity: number,
+): void {
+  queryClient.setQueryData<ActiveCartResponse>(cartKeys.active, (previous) => {
+    if (previous === undefined) {
+      return previous;
+    }
+
+    return {
+      ...previous,
+      items: previous.items.map((item) =>
+        item.id === itemId ? { ...item, quantity } : item,
+      ),
+    };
+  });
+}
+
 export function useUpdateCartItem() {
   const queryClient = useQueryClient();
 
@@ -108,16 +127,7 @@ export function useUpdateCartItem() {
     onMutate: async ({ itemId, quantity }) => {
       await queryClient.cancelQueries({ queryKey: cartKeys.active });
       const previous = queryClient.getQueryData<ActiveCartResponse>(cartKeys.active);
-
-      if (previous !== undefined) {
-        queryClient.setQueryData<ActiveCartResponse>(cartKeys.active, {
-          ...previous,
-          items: previous.items.map((item) =>
-            item.id === itemId ? { ...item, quantity } : item,
-          ),
-        });
-      }
-
+      optimisticallySetCartItemQuantity(queryClient, itemId, quantity);
       return { previous };
     },
     onError: (_error, _variables, context) => {
