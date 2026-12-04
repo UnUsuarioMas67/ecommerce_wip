@@ -50,6 +50,157 @@ describe('GET /products', () => {
   });
 });
 
+describe('GET /products query parameters', () => {
+  it('should filter by a case-insensitive name substring', async () => {
+    const keyboard = await createProduct({ name: 'Wireless Keyboard' });
+    const cover = await createProduct({ name: 'keyboard cover' });
+    await createProduct({ name: 'Wireless Mouse' });
+
+    const response = await request(app).get('/products').query({ name: 'KEYBOARD' });
+
+    expect(response.statusCode).toBe(200);
+    expect(() => ProductListResponseSchema.parse(response.body)).not.toThrow();
+    expect(response.body.products.map((product: { id: string }) => product.id).sort()).toEqual(
+      [keyboard.id, cover.id].sort(),
+    );
+  });
+
+  it('should treat LIKE wildcards in the name filter literally', async () => {
+    const cotton = await createProduct({ name: '100% Cotton' });
+    await createProduct({ name: '100 Cotton' });
+
+    const response = await request(app).get('/products').query({ name: '%' });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.products.map((product: { id: string }) => product.id)).toEqual([
+      cotton.id,
+    ]);
+  });
+
+  it('should filter by category slug', async () => {
+    const category = await createCategory();
+    const otherCategory = await createCategory();
+    const matching = await createProduct({ categoryId: category.id });
+    await createProduct({ categoryId: otherCategory.id });
+    await createProduct();
+
+    const response = await request(app)
+      .get('/products')
+      .query({ category: category.slug });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.products.map((product: { id: string }) => product.id)).toEqual([
+      matching.id,
+    ]);
+  });
+
+  it('should combine the name and category slug filters', async () => {
+    const category = await createCategory();
+    const matching = await createProduct({ name: 'Blue Mug', categoryId: category.id });
+    await createProduct({ name: 'Blue Plate', categoryId: category.id });
+    await createProduct({ name: 'Blue Mug' });
+
+    const response = await request(app)
+      .get('/products')
+      .query({ name: 'mug', category: category.slug });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.products.map((product: { id: string }) => product.id)).toEqual([
+      matching.id,
+    ]);
+  });
+
+  it('should sort by name ascending and descending, ignoring case', async () => {
+    const banana = await createProduct({ name: 'banana' });
+    const apple = await createProduct({ name: 'Apple' });
+    const cherry = await createProduct({ name: 'cherry' });
+
+    const ascending = await request(app)
+      .get('/products')
+      .query({ sort: 'name', order: 'asc' });
+    expect(
+      ascending.body.products.map((product: { id: string }) => product.id),
+    ).toEqual([apple.id, banana.id, cherry.id]);
+
+    const descending = await request(app)
+      .get('/products')
+      .query({ sort: 'name', order: 'desc' });
+    expect(
+      descending.body.products.map((product: { id: string }) => product.id),
+    ).toEqual([cherry.id, banana.id, apple.id]);
+  });
+
+  it('should sort by price ascending and descending', async () => {
+    const expensive = await createProduct({ priceCents: 3000 });
+    const cheap = await createProduct({ priceCents: 1000 });
+    const middle = await createProduct({ priceCents: 2000 });
+
+    const ascending = await request(app)
+      .get('/products')
+      .query({ sort: 'price', order: 'asc' });
+    expect(
+      ascending.body.products.map((product: { id: string }) => product.id),
+    ).toEqual([cheap.id, middle.id, expensive.id]);
+
+    const descending = await request(app)
+      .get('/products')
+      .query({ sort: 'price', order: 'desc' });
+    expect(
+      descending.body.products.map((product: { id: string }) => product.id),
+    ).toEqual([expensive.id, middle.id, cheap.id]);
+  });
+
+  it('should sort by creation date ascending and descending', async () => {
+    const newest = await createProduct({ createdAt: '2024-03-01T00:00:00.000Z' });
+    const oldest = await createProduct({ createdAt: '2024-01-01T00:00:00.000Z' });
+    const middle = await createProduct({ createdAt: '2024-02-01T00:00:00.000Z' });
+
+    const ascending = await request(app)
+      .get('/products')
+      .query({ sort: 'createdAt', order: 'asc' });
+    expect(
+      ascending.body.products.map((product: { id: string }) => product.id),
+    ).toEqual([oldest.id, middle.id, newest.id]);
+
+    const descending = await request(app)
+      .get('/products')
+      .query({ sort: 'createdAt', order: 'desc' });
+    expect(
+      descending.body.products.map((product: { id: string }) => product.id),
+    ).toEqual([newest.id, middle.id, oldest.id]);
+  });
+
+  it('should default to createdAt ascending', async () => {
+    const newest = await createProduct({ createdAt: '2024-02-01T00:00:00.000Z' });
+    const oldest = await createProduct({ createdAt: '2024-01-01T00:00:00.000Z' });
+
+    const response = await request(app).get('/products');
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.products.map((product: { id: string }) => product.id)).toEqual([
+      oldest.id,
+      newest.id,
+    ]);
+  });
+
+  it('should return 400 for an unsupported sort field or direction', async () => {
+    const badField = await request(app).get('/products').query({ sort: 'sku' });
+    expect(badField.statusCode).toBe(400);
+    expect(() => ValidationErrorResponseSchema.parse(badField.body)).not.toThrow();
+
+    const badDirection = await request(app).get('/products').query({ order: 'sideways' });
+    expect(badDirection.statusCode).toBe(400);
+    expect(() => ValidationErrorResponseSchema.parse(badDirection.body)).not.toThrow();
+  });
+
+  it('should return 400 for an unknown query parameter', async () => {
+    const response = await request(app).get('/products').query({ unknown: 'value' });
+
+    expect(response.statusCode).toBe(400);
+    expect(() => ValidationErrorResponseSchema.parse(response.body)).not.toThrow();
+  });
+});
+
 describe('GET /products/:id', () => {
   it('should return 200 with the product', async () => {
     const product = await createProduct();

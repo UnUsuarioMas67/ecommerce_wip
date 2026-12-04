@@ -1,15 +1,17 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
+import { and, asc, desc, eq, ilike, inArray, sql } from 'drizzle-orm';
 import {
   CreateProductSchema,
+  ListProductsQuerySchema,
   ProductIdSchema,
   UpdateProductSchema,
+  type ListProductsQuery,
   type Product,
 } from '@ecommerce/schemas';
 import { db } from '../db/index.js';
 import { mapProduct } from '../db/mappers.js';
-import { products } from '../db/schema.js';
+import { categories, products } from '../db/schema.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { nowIso } from '../lib/time.js';
 import { productImagesRouter } from './product-images.js';
@@ -18,17 +20,57 @@ import validate from 'express-zod-safe';
 
 export const productsRouter = Router();
 
-productsRouter.get('/', async (_req, res, next) => {
-  try {
-    const rows = await db.select().from(products).orderBy(products.createdAt);
-    const imagesByProduct = await productImagesByProductIds(rows.map((row) => row.id));
-    res.json({
-      products: rows.map((row) => mapProduct(row, imagesByProduct.get(row.id))),
-    });
-  } catch (error) {
-    next(error);
-  }
-});
+// PostgreSQL treats backslash, `%` and `_` as pattern syntax. Escaping them
+// makes the caller's input a literal substring search.
+function escapeLikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, (char) => `\\${char}`);
+}
+
+productsRouter.get(
+  '/',
+  validate({ query: ListProductsQuerySchema }),
+  async (req, res, next) => {
+    try {
+      const { name, category, sort, order } = req.query as unknown as ListProductsQuery;
+
+      const filters = [];
+      if (name !== undefined) {
+        filters.push(ilike(products.name, `%${escapeLikePattern(name)}%`));
+      }
+      if (category !== undefined) {
+        filters.push(
+          inArray(
+            products.categoryId,
+            db
+              .select({ id: categories.id })
+              .from(categories)
+              .where(eq(categories.slug, category)),
+          ),
+        );
+      }
+
+      const sortColumn =
+        sort === 'name'
+          ? sql`lower(${products.name})`
+          : sort === 'price'
+            ? products.priceCents
+            : products.createdAt;
+      const sortDirection = order === 'desc' ? desc : asc;
+
+      const rows = await db
+        .select()
+        .from(products)
+        .where(and(...filters))
+        .orderBy(sortDirection(sortColumn), asc(products.id));
+      const imagesByProduct = await productImagesByProductIds(rows.map((row) => row.id));
+      res.json({
+        products: rows.map((row) => mapProduct(row, imagesByProduct.get(row.id))),
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 productsRouter.get(
   '/:id',

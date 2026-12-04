@@ -35,8 +35,9 @@ frontend. Source in `src/`: `money.ts`, `users.ts`, `categories.ts`,
 `addresses.ts`, `products.ts`, `carts.ts`, `orders.ts`, `payments.ts`; barrel
 is `src/index.ts` (also exports `treeifyError`). `products.ts` also defines the
 product image schemas (`ProductImageSchema`, `ProductImagesSchema`,
-`UpdateProductImageSchema`, `UploadProductImagesSchema`) and
-`MAX_PRODUCT_IMAGES` (6). Built with `tsc` to `dist/`.
+`UpdateProductImageSchema`, `UploadProductImagesSchema`),
+`MAX_PRODUCT_IMAGES` (6), and the `GET /products` query contract
+(`ListProductsQuerySchema`). Built with `tsc` to `dist/`.
 
 **Build this package before the backend** — the backend imports schemas from
 `schema`'s `dist/`.
@@ -66,7 +67,10 @@ Express 5 + Drizzle ORM + PostgreSQL API.
   `active`, or `{ cart: null, items: [] }` when there is none; nothing enforces
   a single active cart per user, and the storefront creates one on the first
   add. Product images live in `product-images.ts`, mounted under
-  `/products/:productId/images`. The Stripe
+  `/products/:productId/images`. `GET /products` accepts `name` (case-insensitive
+  substring), `category` (slug), `sort` (`name` | `price` | `createdAt`) and `order`
+  (`asc` | `desc`) query parameters; `sort` defaults to `createdAt` and `order` to
+  `asc`. Unknown query parameters are rejected. The Stripe
   webhook (`POST /payments/webhook`) is mounted with `express.raw({ type:
   'application/json' })` **before** the global `express.json()` so the raw body
   survives signature verification.

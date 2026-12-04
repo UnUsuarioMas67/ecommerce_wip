@@ -60,6 +60,20 @@ export const UpdateProductImageSchema = z
   });
 export type UpdateProductImageInput = z.infer<typeof UpdateProductImageSchema>;
 
+export const ProductSortFieldSchema = z.enum(['name', 'price', 'createdAt']);
+export type ProductSortField = z.infer<typeof ProductSortFieldSchema>;
+
+export const SortDirectionSchema = z.enum(['asc', 'desc']);
+export type SortDirection = z.infer<typeof SortDirectionSchema>;
+
+export const ListProductsQuerySchema = z.strictObject({
+  name: z.string().trim().min(1).max(100).optional(),
+  category: z.string().trim().min(1).max(120).optional(),
+  sort: ProductSortFieldSchema.default('createdAt'),
+  order: SortDirectionSchema.default('asc'),
+});
+export type ListProductsQuery = z.infer<typeof ListProductsQuerySchema>;
+
 export const CreateProductSchema = z
   .strictObject({
     name: NameSchema,
