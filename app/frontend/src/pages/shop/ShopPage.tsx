@@ -1,61 +1,12 @@
-import type { Product } from '@ecommerce/schemas';
-import { Link } from '@tanstack/react-router';
-import { AlertCircle, Package } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 
+import { ProductCard } from '@/components/store/ProductCard';
 import { StoreHeader } from '@/components/store/StoreHeader';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { formatPrice, groupProductsByCategory } from '@/features/shop/catalog';
+import { groupProductsByCategory } from '@/features/shop/catalog';
 import { useCategories, useProducts } from '@/features/shop/use-shop';
-
-function ProductCard({ product }: { product: Product }) {
-  const thumbnailUrl = product.images?.thumbnailUrl;
-  const inStock = product.stock > 0;
-
-  return (
-    <Link
-      className="block h-full"
-      params={{ productId: product.id }}
-      to="/products/$productId"
-    >
-      <Card className="h-full transition-shadow hover:shadow-lg">
-        <div className="aspect-square bg-muted">
-          {thumbnailUrl === undefined ? (
-            <div className="flex size-full items-center justify-center text-muted-foreground">
-              <Package className="size-10" aria-hidden="true" />
-              <span className="sr-only">No image available</span>
-            </div>
-          ) : (
-            <img
-              alt={product.name}
-              className="size-full object-cover"
-              loading="lazy"
-              src={thumbnailUrl}
-            />
-          )}
-        </div>
-        <CardHeader className="pb-0">
-          <CardTitle className="text-base">{product.name}</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-1 flex-col justify-between gap-3">
-          <p className="line-clamp-2 text-sm text-muted-foreground">
-            {product.description ?? 'No description available.'}
-          </p>
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-heading text-lg font-semibold">
-              {formatPrice(product.priceCents)}
-            </span>
-            <Badge variant={inStock ? 'secondary' : 'outline'}>
-              {inStock ? 'In stock' : 'Out of stock'}
-            </Badge>
-          </div>
-        </CardContent>
-      </Card>
-    </Link>
-  );
-}
 
 export function ShopPage() {
   const productsQuery = useProducts();
