@@ -140,10 +140,14 @@ it separately.
   the background `GET /auth/me` revalidation finishes.
 - `src/features/shop/` — `api.ts` (`GET /products`, `GET /products/:id` and
   `GET /categories` with `skipAuth: true`, so browsing never depends on a
-  session), `use-shop.ts` (React Query hooks; product detail query key is
-  `['shop','product', id]`), and `catalog.ts` (groups products into category
-  sections; uncategorized products go in a final "Other products" section, and
-  prices are formatted from integer cents).
+  session; `searchProducts` forwards `name`, `category`, `sort` and `order` to
+  `GET /products`), `use-shop.ts` (React Query hooks; product detail query key is
+  `['shop','product', id]`, search results are keyed by their query object and
+  keep previous data while a new sort loads), `search.ts` (the `ProductSearch`
+  URL contract, sort options and normalization used by `validateSearch`), and
+  `catalog.ts` (groups products into category sections; uncategorized products
+  go in a final "Other products" section, and prices are formatted from integer
+  cents).
 - `src/features/cart/` — `api.ts` (`GET /carts/active` plus cart and cart-item
   mutations), `use-cart.ts` (`useActiveCart`, `useCartDetails` joins cart items
   with the public catalog, and add/update/remove mutations; the first add
@@ -153,13 +157,25 @@ it separately.
   `src/components/ui/sheet.tsx`), and hides itself on `/login`, `/register` and
   `/dashboard`. Its open state lives in `src/stores/cart.ts` (not persisted).
   Guests see a sign-in prompt because the cart API is authenticated.
-- `src/components/store/StoreHeader.tsx` — shared storefront header (logo, cart
-  button with a unit-count badge, sign-in/register links or the account
-  dropdown) used by the catalog and product detail pages.
+- `src/components/store/StoreHeader.tsx` — shared storefront header (logo,
+  search form, cart button with a unit-count badge, sign-in/register links or the
+  account dropdown) used by the catalog, product detail and search pages.
+- `src/components/store/SearchBar.tsx` — header search form: a product query
+  input plus a category combo box. It reads `q`/`category` from the URL and
+  submits to `/search` with the default sort (`createdAt` desc); it remounts when
+  the URL changes so back/forward keeps the fields in sync.
+- `src/components/store/ProductCard.tsx` — catalog card shared by the shop home
+  page and search results (image, name, description, price and stock).
 - `src/pages/shop/ShopPage.tsx` — public storefront at `/`: shared header, hero,
   and one section per category. Product cards link to `/products/$productId`
   and show image, name, description, price and stock; the page handles loading,
   error/retry and empty states.
+- `src/pages/shop/SearchPage.tsx` + `src/routes/search.tsx` — public search
+  results page at `/search?q=&category=&sort=&order=`. The route's
+  `validateSearch` normalizes the URL through `parseSearchParams`; the page
+  fetches `GET /products` with the same filters, shows the result count, and
+  offers a shadcn Select for sorting (newest/oldest, name A–Z/Z–A, price
+  low/high). Empty, loading, fetching and error states are handled.
 - `src/pages/shop/ProductDetailsPage.tsx` + `src/routes/products/$productId.tsx`
   — public product detail page: image gallery (primary + gallery thumbnails),
   name, price, description, category, SKU, stock, a quantity input with
