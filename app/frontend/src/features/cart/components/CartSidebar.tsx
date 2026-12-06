@@ -193,12 +193,9 @@ function CartSheet() {
                   {mutationError.message}
                 </p>
               )}
-              <Button className="w-full" disabled size="lg">
-                Checkout
+              <Button asChild className="w-full" onClick={closeCart} size="lg">
+                <Link to="/checkout">Checkout</Link>
               </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                Checkout becomes available once ordering ships.
-              </p>
               <Button className="w-full" onClick={closeCart} variant="outline">
                 Continue shopping
               </Button>
