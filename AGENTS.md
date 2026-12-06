@@ -117,7 +117,10 @@ it separately.
 - `src/routes/` — file-based routes: `__root.tsx` provides the React Query
   provider. `index.tsx` is the public shop; `dashboard.tsx` guards access with a
   `beforeLoad` redirect to `/login`; `login.tsx` and `register.tsx` redirect
-  signed-in users to `/`. `@tanstack/router-plugin` generates
+  signed-in users to `/`. `checkout.tsx` is the authenticated `/checkout` layout
+  (`<Outlet />`); `checkout.index.tsx` is the confirmation page, and
+  `checkout.success.tsx` / `checkout.cancel.tsx` are the Stripe return pages.
+  `@tanstack/router-plugin` generates
   `src/routeTree.gen.ts` during dev/build; `main.tsx` creates the router and
   registers its type. Run a build (or the dev server) after adding a route so the
   generated tree picks it up before typechecking.
@@ -156,7 +159,31 @@ it separately.
   `__root.tsx`, renders as a right-hand shadcn Sheet (from the new
   `src/components/ui/sheet.tsx`), and hides itself on `/login`, `/register` and
   `/dashboard`. Its open state lives in `src/stores/cart.ts` (not persisted).
-  Guests see a sign-in prompt because the cart API is authenticated.
+  Guests see a sign-in prompt because the cart API is authenticated. Its
+  Checkout button links to `/checkout`.
+- `src/features/addresses/` — `api.ts` (`GET /addresses`, `POST /addresses`),
+  `use-addresses.ts` (`useAddresses`, `useCreateAddress`; a new address is added
+  to the `['addresses','list']` cache immediately), `schemas.ts` (a local Zod
+  mirror of the backend's `CreateAddressSchema`; the form normalizes the country
+  to uppercase and drops empty optional fields), `format.ts` (address lines) and
+  `components/AddressForm.tsx` (react-hook-form form that saves an address).
+- `src/features/checkout/` — `api.ts` (`POST /orders`, `POST
+  /payments/checkout-sessions`, `GET /orders/:id`), and `use-checkout.ts`
+  (`useStartCheckout` chains order creation then Stripe session creation and
+  reuses the created order on retry via `existingOrderId`; `useResumeCheckout`
+  reopens Stripe for a pending order; `useOrder` polls a pending order, bounded,
+  until the webhook flips it to `paid`). The order detail cache key is
+  `['order', id]`.
+- `src/pages/shop/CheckoutPage.tsx` — authenticated `/checkout` confirmation
+  page: order summary from the active cart, saved-address picker plus the inline
+  add-address form, and "Continue to payment", which creates the order and
+  redirects the browser to the Stripe Checkout URL. The backend's
+  `STRIPE_SUCCESS_URL` / `STRIPE_CANCEL_URL` point at the SPA
+  `/checkout/success` and `/checkout/cancel` routes; Stripe appends `?orderId=`.
+- `src/pages/shop/CheckoutSuccessPage.tsx` / `CheckoutCancelPage.tsx` —
+  Stripe return pages. Success reads the order by `orderId`, polls while
+  `pending`, shows the paid confirmation and refreshes the cart badge; cancel
+  offers to reopen Stripe for the same still-pending order.
 - `src/components/store/StoreHeader.tsx` — shared storefront header (logo,
   search form, cart button with a unit-count badge, sign-in/register links or the
   account dropdown) used by the catalog, product detail and search pages.
@@ -183,9 +210,9 @@ it separately.
   opens the cart sidebar). The route keys the page by product id so quantity
   and gallery selection reset when switching products.
 - `src/pages/` — `LoginPage` / `RegisterPage` (shadcn Card/Field/Input/Button/
-  Alert forms driven by `react-hook-form`) and `dashboard/HomePage` (shadcn
-  dashboard shell with Avatar/DropdownMenu badges and Cards for the placeholder
-  sections). The router picks them by path.
+  Alert forms driven by `react-hook-form`), the shop/checkout pages above, and
+  `dashboard/HomePage` (shadcn dashboard shell with Avatar/DropdownMenu badges
+  and Cards for the placeholder sections). The router picks them by path.
 - `vite.config.ts` — dev server on `:5173`. There is no dev proxy: the browser
   calls the backend directly (`http://localhost:3000` by default), and the
   backend's CORS allowlist (`CORS_ORIGINS`) admits any localhost port outside
