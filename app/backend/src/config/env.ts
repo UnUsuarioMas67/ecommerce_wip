@@ -62,8 +62,9 @@ const EnvSchema = z
     STRIPE_SECRET_KEY: z.string().min(1).optional(),
     STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
     STRIPE_CURRENCY: z.string().length(3).default('usd'),
-    STRIPE_SUCCESS_URL: z.url().default('http://localhost:3000/checkout/success'),
-    STRIPE_CANCEL_URL: z.url().default('http://localhost:3000/checkout/cancel'),
+    // The SPA owns these pages; Stripe appends ?orderId=<id> to both.
+    STRIPE_SUCCESS_URL: z.url().default('http://localhost:5173/checkout/success'),
+    STRIPE_CANCEL_URL: z.url().default('http://localhost:5173/checkout/cancel'),
     SUPABASE_URL: z.url().optional(),
     SUPABASE_SECRET_KEY: z.string().min(1).optional(),
     SUPABASE_PRODUCT_IMAGES_BUCKET: z.string().min(1).default('product-images'),
