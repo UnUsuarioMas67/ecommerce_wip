@@ -11,11 +11,14 @@ import {
 } from '@ecommerce/schemas';
 import { db } from '../db/index.js';
 import { mapProduct } from '../db/mappers.js';
-import { categories, products } from '../db/schema.js';
+import { categories, productImages, products } from '../db/schema.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { nowIso } from '../lib/time.js';
 import { productImagesRouter } from './product-images.js';
-import { productImagesByProductIds } from '../services/product-images.js';
+import {
+  productImagesByProductIds,
+  removeProductImageObjects,
+} from '../services/product-images.js';
 import validate from 'express-zod-safe';
 
 export const productsRouter = Router();
@@ -184,6 +187,39 @@ productsRouter.patch(
         .returning();
       const imagesByProduct = await productImagesByProductIds([row.id]);
       res.json({ product: mapProduct(row, imagesByProduct.get(row.id)) });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+productsRouter.delete(
+  '/:id',
+  requireAuth,
+  requireRole('admin'),
+  validate({ params: { id: ProductIdSchema } }),
+  async (req, res, next) => {
+    try {
+      // Read the storage paths before the delete: once the row is gone the
+      // cascade removes the image records and the objects would be orphaned.
+      const imageRows = await db
+        .select({ storagePath: productImages.storagePath })
+        .from(productImages)
+        .where(eq(productImages.productId, req.params.id));
+
+      const [row] = await db
+        .delete(products)
+        .where(eq(products.id, req.params.id))
+        .returning({ id: products.id });
+      if (row === undefined) {
+        res.status(404).json({ error: 'Product not found' });
+        return;
+      }
+
+      // Best effort: the product row is already gone, so a storage failure
+      // must not turn a successful delete into an error response.
+      await removeProductImageObjects(imageRows.map((image) => image.storagePath));
+      res.status(204).end();
     } catch (error) {
       next(error);
     }

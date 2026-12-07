@@ -11,6 +11,7 @@ import {
   authHeader,
   createAdmin,
   createCategory,
+  createProduct,
   createUser,
 } from '../helpers.js';
 
@@ -230,5 +231,81 @@ describe('PATCH /categories/:id', () => {
       .send({ name: 'Updated', id: randomUUID() });
 
     expect(response.statusCode).toBe(400);
+  });
+});
+
+describe('DELETE /categories/:id', () => {
+  it('should return 401 without authentication', async () => {
+    const category = await createCategory();
+
+    const response = await request(app).delete(`/categories/${category.id}`);
+
+    expect(response.statusCode).toBe(401);
+  });
+
+  it('should return 403 for a non-admin user', async () => {
+    const user = await createUser();
+    const category = await createCategory();
+
+    const response = await request(app)
+      .delete(`/categories/${category.id}`)
+      .set('Authorization', await authHeader(user));
+
+    expect(response.statusCode).toBe(403);
+  });
+
+  it('should return 400 when the id is not a uuid', async () => {
+    const admin = await createAdmin();
+
+    const response = await request(app)
+      .delete('/categories/not-a-uuid')
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(400);
+  });
+
+  it('should return 404 when the category does not exist', async () => {
+    const admin = await createAdmin();
+
+    const response = await request(app)
+      .delete(`/categories/${randomUUID()}`)
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(404);
+  });
+
+  it('should delete the category and clear it from products', async () => {
+    const admin = await createAdmin();
+    const category = await createCategory();
+    const product = await createProduct({ categoryId: category.id });
+
+    const response = await request(app)
+      .delete(`/categories/${category.id}`)
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(204);
+
+    const getResponse = await request(app).get(`/categories/${category.id}`);
+    expect(getResponse.statusCode).toBe(404);
+
+    const productResponse = await request(app).get(`/products/${product.id}`);
+    expect(productResponse.statusCode).toBe(200);
+    expect(productResponse.body.product.categoryId).toBeNull();
+  });
+
+  it('should clear the parent on child categories', async () => {
+    const admin = await createAdmin();
+    const parent = await createCategory();
+    const child = await createCategory({ parentId: parent.id });
+
+    const response = await request(app)
+      .delete(`/categories/${parent.id}`)
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(204);
+
+    const childResponse = await request(app).get(`/categories/${child.id}`);
+    expect(childResponse.statusCode).toBe(200);
+    expect(childResponse.body.category.parentId).toBeNull();
   });
 });

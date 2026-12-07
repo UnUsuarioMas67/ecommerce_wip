@@ -13,7 +13,10 @@ import {
   authHeader,
   createAdmin,
   createCategory,
+  createOrder,
+  createOrderItem,
   createProduct,
+  createProductImage,
   createUser,
 } from '../helpers.js';
 
@@ -307,5 +310,85 @@ describe('POST /products', () => {
       .send({ ...body, priceCents: 1000 });
 
     expect(response.statusCode).toBe(400);
+  });
+});
+
+describe('DELETE /products/:id', () => {
+  it('should return 401 without authentication', async () => {
+    const product = await createProduct();
+
+    const response = await request(app).delete(`/products/${product.id}`);
+
+    expect(response.statusCode).toBe(401);
+  });
+
+  it('should return 403 for a non-admin user', async () => {
+    const user = await createUser();
+    const product = await createProduct();
+
+    const response = await request(app)
+      .delete(`/products/${product.id}`)
+      .set('Authorization', await authHeader(user));
+
+    expect(response.statusCode).toBe(403);
+  });
+
+  it('should return 400 when the id is not a uuid', async () => {
+    const admin = await createAdmin();
+
+    const response = await request(app)
+      .delete('/products/not-a-uuid')
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(400);
+  });
+
+  it('should return 404 when the product does not exist', async () => {
+    const admin = await createAdmin();
+
+    const response = await request(app)
+      .delete(`/products/${randomUUID()}`)
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(404);
+  });
+
+  it('should delete the product and cascade its images', async () => {
+    const admin = await createAdmin();
+    const product = await createProduct();
+    const image = await createProductImage(product.id);
+
+    const response = await request(app)
+      .delete(`/products/${product.id}`)
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(204);
+
+    const [productRow] = await db
+      .select()
+      .from(products)
+      .where(eq(products.id, product.id))
+      .limit(1);
+    expect(productRow).toBeUndefined();
+
+    const imageResponse = await request(app)
+      .delete(`/products/${product.id}/images/${image.id}`)
+      .set('Authorization', await authHeader(admin));
+    expect(imageResponse.statusCode).toBe(404);
+  });
+
+  it('should return 409 when an order item references the product', async () => {
+    const admin = await createAdmin();
+    const user = await createUser();
+    const product = await createProduct();
+    const order = await createOrder(user.id);
+    await createOrderItem(order.id, product.id);
+
+    const response = await request(app)
+      .delete(`/products/${product.id}`)
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(409);
+    expect(() => ErrorSchema.parse(response.body)).not.toThrow();
   });
 });

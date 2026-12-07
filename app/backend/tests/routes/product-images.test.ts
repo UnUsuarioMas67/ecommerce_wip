@@ -84,6 +84,56 @@ beforeEach(() => {
   storage.removed.length = 0;
 });
 
+describe('GET /products/:productId/images', () => {
+  it('should return 401 without authentication', async () => {
+    const product = await createProduct();
+
+    const response = await request(app).get(`/products/${product.id}/images`);
+
+    expect(response.statusCode).toBe(401);
+  });
+
+  it('should return 403 for a non-admin user', async () => {
+    const user = await createUser();
+    const product = await createProduct();
+
+    const response = await request(app)
+      .get(`/products/${product.id}/images`)
+      .set('Authorization', await authHeader(user));
+
+    expect(response.statusCode).toBe(403);
+  });
+
+  it('should return 404 when the product does not exist', async () => {
+    const admin = await createAdmin();
+
+    const response = await request(app)
+      .get(`/products/${randomUUID()}/images`)
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(404);
+  });
+
+  it('should list images ordered by position', async () => {
+    const admin = await createAdmin();
+    const product = await createProduct();
+    const second = await createProductImage(product.id, { position: 2 });
+    const first = await createProductImage(product.id, { position: 1, isPrimary: true });
+
+    const response = await request(app)
+      .get(`/products/${product.id}/images`)
+      .set('Authorization', await authHeader(admin));
+
+    expect(response.statusCode).toBe(200);
+    expect(() => ProductImageListResponseSchema.parse(response.body)).not.toThrow();
+    expect(response.body.images.map((image: { id: string }) => image.id)).toEqual([
+      first.id,
+      second.id,
+    ]);
+    expect(response.body.images[0].isPrimary).toBe(true);
+  });
+});
+
 describe('POST /products/:productId/images', () => {
   it('should return 401 without authentication', async () => {
     const product = await createProduct();

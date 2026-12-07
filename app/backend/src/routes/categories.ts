@@ -116,3 +116,27 @@ categoriesRouter.patch(
     }
   },
 );
+
+categoriesRouter.delete(
+  '/:id',
+  requireAuth,
+  requireRole('admin'),
+  validate({ params: { id: CategoryIdSchema } }),
+  async (req, res, next) => {
+    try {
+      // products.category_id and categories.parent_id are `set null`, so the
+      // delete succeeds and affected rows simply lose the reference.
+      const [row] = await db
+        .delete(categories)
+        .where(eq(categories.id, req.params.id))
+        .returning({ id: categories.id });
+      if (row === undefined) {
+        res.status(404).json({ error: 'Category not found' });
+        return;
+      }
+      res.status(204).end();
+    } catch (error) {
+      next(error);
+    }
+  },
+);

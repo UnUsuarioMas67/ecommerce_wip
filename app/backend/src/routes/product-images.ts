@@ -35,6 +35,30 @@ async function productExists(productId: string): Promise<boolean> {
   return row !== undefined;
 }
 
+productImagesRouter.get(
+  '/',
+  validate({ params: { productId: ProductIdSchema } }),
+  async (req, res, next) => {
+    try {
+      const { productId } = req.params;
+
+      if (!(await productExists(productId))) {
+        res.status(404).json({ error: 'Product not found' });
+        return;
+      }
+
+      const rows = await db
+        .select()
+        .from(productImages)
+        .where(eq(productImages.productId, productId))
+        .orderBy(productImages.position, productImages.createdAt);
+      res.json({ images: rows.map(mapProductImage) });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
 productImagesRouter.post(
   '/',
   validate({ params: { productId: ProductIdSchema } }),
