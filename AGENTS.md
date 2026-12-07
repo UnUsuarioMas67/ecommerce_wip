@@ -67,7 +67,11 @@ Express 5 + Drizzle ORM + PostgreSQL API.
   `active`, or `{ cart: null, items: [] }` when there is none; nothing enforces
   a single active cart per user, and the storefront creates one on the first
   add. Product images live in `product-images.ts`, mounted under
-  `/products/:productId/images`. `GET /products` accepts `name` (case-insensitive
+  `/products/:productId/images`. Products and categories are publicly readable;
+  create/update/delete require an admin (`DELETE /products/:id` cascades images,
+  removes their Storage objects, and returns `409` when an order item still
+  references the product; `DELETE /categories/:id` leaves affected products
+  uncategorized). `GET /products` accepts `name` (case-insensitive
   substring), `category` (slug), `sort` (`name` | `price` | `createdAt`) and `order`
   (`asc` | `desc`) query parameters; `sort` defaults to `createdAt` and `order` to
   `asc`. Unknown query parameters are rejected. The Stripe
@@ -115,11 +119,15 @@ and `vite.config.ts`. Forms use `react-hook-form` with a Zod schema via
 it separately.
 
 - `src/routes/` — file-based routes: `__root.tsx` provides the React Query
-  provider. `index.tsx` is the public shop; `dashboard.tsx` guards access with a
-  `beforeLoad` redirect to `/login`; `login.tsx` and `register.tsx` redirect
-  signed-in users to `/`. `checkout.tsx` is the authenticated `/checkout` layout
-  (`<Outlet />`); `checkout.index.tsx` is the confirmation page, and
-  `checkout.success.tsx` / `checkout.cancel.tsx` are the Stripe return pages.
+  provider. `index.tsx` is the public shop; `dashboard.tsx` is the admin-only
+  layout (a `beforeLoad` redirect to `/login` when signed out or `/` for a
+  non-admin, inherited by its children) and renders the sidebar shell.
+  `dashboard.index.tsx` is the overview, `dashboard.products.tsx` and
+  `dashboard.categories.tsx` are the catalog management pages; `login.tsx` and
+  `register.tsx` redirect signed-in users to `/`. `checkout.tsx` is the
+  authenticated `/checkout` layout (`<Outlet />`); `checkout.index.tsx` is the
+  confirmation page, and `checkout.success.tsx` / `checkout.cancel.tsx` are the
+  Stripe return pages.
   `@tanstack/router-plugin` generates
   `src/routeTree.gen.ts` during dev/build; `main.tsx` creates the router and
   registers its type. Run a build (or the dev server) after adding a route so the
@@ -167,6 +175,16 @@ it separately.
   mirror of the backend's `CreateAddressSchema`; the form normalizes the country
   to uppercase and drops empty optional fields), `format.ts` (address lines) and
   `components/AddressForm.tsx` (react-hook-form form that saves an address).
+- `src/features/admin/` — the admin dashboard's data layer. `api.ts` covers
+  product create/update/delete, category create/update/delete, and image
+  list/upload/set-primary/delete; `use-admin.ts` mirrors those as React Query
+  mutations that invalidate every `['shop']` query (catalog, search, product
+  detail, categories) so the storefront reflects admin edits. `schemas.ts`
+  holds the local product/category form schemas (string inputs converted to
+  cents/ids on submit) and slug generation. `components/` contains
+  `ProductFormDialog`, `ProductImagesDialog` (upload up to 6 JPEG/PNG/WebP
+  files at 512 KB each, set primary, delete), `CategoryFormDialog` and a shared
+  `ConfirmDeleteDialog`.
 - `src/features/checkout/` — `api.ts` (`POST /orders`, `POST
   /payments/checkout-sessions`, `GET /orders/:id`), and `use-checkout.ts`
   (`useStartCheckout` chains order creation then Stripe session creation and
@@ -211,8 +229,13 @@ it separately.
   and gallery selection reset when switching products.
 - `src/pages/` — `LoginPage` / `RegisterPage` (shadcn Card/Field/Input/Button/
   Alert forms driven by `react-hook-form`), the shop/checkout pages above, and
-  `dashboard/HomePage` (shadcn dashboard shell with Avatar/DropdownMenu badges
-  and Cards for the placeholder sections). The router picks them by path.
+  the admin dashboard under `pages/dashboard/`: `AdminLayout` (sidebar + mobile
+  nav + account menu, renders `<Outlet />`), `OverviewPage` (product/category
+  counts, low-stock and out-of-stock warnings, inventory value, recently
+  updated products and a category breakdown), `ProductsPage` (searchable,
+  filterable table with create/edit, image management and delete) and
+  `CategoriesPage` (table with product counts, parent selection and delete).
+  The router picks them by path.
 - `vite.config.ts` — dev server on `:5173`. There is no dev proxy: the browser
   calls the backend directly (`http://localhost:3000` by default), and the
   backend's CORS allowlist (`CORS_ORIGINS`) admits any localhost port outside
@@ -293,8 +316,9 @@ in both projects; the grants revoked by `0006` are defense in depth.
   by `order_items` (`restrict`), which keeps `name`/`unit_price_cents` history
   intact. `products.category_id` and `categories.parent_id` are `set null`;
   `refresh_tokens.replaced_by_id` is a self-FK with `set null`. Keep an index on
-  any new FK column, and note that a product delete only removes image rows —
-  Storage objects must be cleaned up via `removeProductImageObjects` first.
+  any new FK column, and note that `DELETE /products/:id` reads the image
+  storage paths and calls `removeProductImageObjects` after the row is deleted;
+  deleting a product directly in SQL would orphan those Storage objects.
   `app.ts` maps Postgres `23503` to `409`.
 - **Tests:** `.env.test`'s `DATABASE_URL` points at a second Supabase project (or
   a local Postgres offline). The suite truncates every table, hence the guard in
@@ -336,7 +360,8 @@ bucket under `<productId>/<imageId>.<ext>`; uploads/deletes use
 `SUPABASE_SECRET_KEY` (bucket RLS can stay closed to clients) and cleanups use
 `storagePath` directly. `ProductSchema.images` is optional and derived
 at read time: `thumbnailUrl` is the primary image, `galleryUrls` are the rest
-ordered by position. Image endpoints require an admin: `POST /products/:productId/images`
+ordered by position. Image endpoints require an admin: `GET /products/:productId/images`
+(full image records with ids and positions), `POST /products/:productId/images`
 (multipart `images`, optional `primaryIndex`), `PATCH .../images/:imageId`
 (`position` and/or `isPrimary: true`), `DELETE .../images/:imageId` (promotes the
 next image if the primary is removed).
