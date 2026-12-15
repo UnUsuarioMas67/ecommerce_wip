@@ -1,23 +1,144 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
+import { and, count, desc, eq, gte, inArray, sql } from 'drizzle-orm';
 import {
   CreateOrderSchema,
+  ListOrdersQuerySchema,
   OrderIdSchema,
   type AddressSnapshot,
+  type ListOrdersQuery,
   type Order,
   type OrderItem,
+  type OrderListItem,
+  type SalesStats,
 } from '@ecommerce/schemas';
 import { db } from '../db/index.js';
 import { mapAddressToSnapshot, mapCartItem, mapOrder, mapOrderItem } from '../db/mappers.js';
-import { addresses, cartItems, carts, orderItems, orders, products } from '../db/schema.js';
+import { addresses, cartItems, carts, orderItems, orders, products, users } from '../db/schema.js';
 import { HttpError } from '../lib/errors.js';
 import { ownsResource } from '../lib/ownership.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, requireRole } from '../middleware/auth.js';
 import { nowIso } from '../lib/time.js';
 import validate from 'express-zod-safe';
 
 export const ordersRouter = Router();
+
+const REVENUE_STATUSES = ['paid', 'shipped', 'delivered'] as const;
+
+ordersRouter.get(
+  '/',
+  requireAuth,
+  requireRole('admin'),
+  validate({ query: ListOrdersQuerySchema }),
+  async (req, res, next) => {
+    try {
+      const { status, limit = 50 } = req.query as unknown as ListOrdersQuery;
+
+      const filters = [];
+      if (status !== undefined) {
+        filters.push(eq(orders.status, status));
+      }
+
+      const rows = await db
+        .select({
+          order: orders,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          email: users.email,
+          itemCount: count(orderItems.id),
+        })
+        .from(orders)
+        .innerJoin(users, eq(users.id, orders.userId))
+        .leftJoin(orderItems, eq(orderItems.orderId, orders.id))
+        .where(and(...filters))
+        .groupBy(orders.id, users.id)
+        .orderBy(desc(orders.createdAt), desc(orders.id))
+        .limit(limit);
+
+      const list: OrderListItem[] = rows.map((row) => ({
+        ...mapOrder(row.order),
+        customer: {
+          firstName: row.firstName,
+          lastName: row.lastName,
+          email: row.email,
+        },
+        itemCount: Number(row.itemCount),
+      }));
+
+      res.json({ orders: list });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+ordersRouter.get(
+  '/stats',
+  requireAuth,
+  requireRole('admin'),
+  async (_req, res, next) => {
+    try {
+      const [totals] = await db
+        .select({
+          totalOrders: count(orders.id),
+          totalRevenueCents: sql<number>`coalesce(sum(case when ${orders.status} in ('paid', 'shipped', 'delivered') then ${orders.subtotalCents} else 0 end), 0)`,
+          revenueOrderCount: sql<number>`coalesce(sum(case when ${orders.status} in ('paid', 'shipped', 'delivered') then 1 else 0 end), 0)`,
+          pending: sql<number>`coalesce(sum(case when ${orders.status} = 'pending' then 1 else 0 end), 0)`,
+          paid: sql<number>`coalesce(sum(case when ${orders.status} = 'paid' then 1 else 0 end), 0)`,
+          shipped: sql<number>`coalesce(sum(case when ${orders.status} = 'shipped' then 1 else 0 end), 0)`,
+          delivered: sql<number>`coalesce(sum(case when ${orders.status} = 'delivered' then 1 else 0 end), 0)`,
+          cancelled: sql<number>`coalesce(sum(case when ${orders.status} = 'cancelled' then 1 else 0 end), 0)`,
+        })
+        .from(orders);
+
+      const since = new Date();
+      since.setUTCHours(0, 0, 0, 0);
+      since.setUTCDate(since.getUTCDate() - 29);
+
+      const dailyRows = await db
+        .select({
+          date: sql<string>`to_char(date_trunc('day', coalesce(${orders.paidAt}, ${orders.createdAt}) at time zone 'UTC'), 'YYYY-MM-DD')`,
+          revenueCents: sql<number>`coalesce(sum(${orders.subtotalCents}), 0)`,
+          orderCount: count(orders.id),
+        })
+        .from(orders)
+        .where(
+          and(
+            inArray(orders.status, [...REVENUE_STATUSES]),
+            gte(sql`coalesce(${orders.paidAt}, ${orders.createdAt})`, since),
+          ),
+        )
+        .groupBy(sql`date_trunc('day', coalesce(${orders.paidAt}, ${orders.createdAt}) at time zone 'UTC')`)
+        .orderBy(sql`date_trunc('day', coalesce(${orders.paidAt}, ${orders.createdAt}) at time zone 'UTC')`);
+
+      const totalRevenueCents = Number(totals?.totalRevenueCents ?? 0);
+      const revenueOrderCount = Number(totals?.revenueOrderCount ?? 0);
+
+      const stats: SalesStats = {
+        totalOrders: Number(totals?.totalOrders ?? 0),
+        totalRevenueCents,
+        averageOrderValueCents:
+          revenueOrderCount > 0 ? Math.round(totalRevenueCents / revenueOrderCount) : 0,
+        ordersByStatus: {
+          pending: Number(totals?.pending ?? 0),
+          paid: Number(totals?.paid ?? 0),
+          shipped: Number(totals?.shipped ?? 0),
+          delivered: Number(totals?.delivered ?? 0),
+          cancelled: Number(totals?.cancelled ?? 0),
+        },
+        revenueByDay: dailyRows.map((row) => ({
+          date: row.date,
+          revenueCents: Number(row.revenueCents),
+          orderCount: Number(row.orderCount),
+        })),
+      };
+
+      res.json({ stats });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 ordersRouter.get(
   '/:id',
