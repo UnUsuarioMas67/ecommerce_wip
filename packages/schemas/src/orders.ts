@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { CartIdSchema } from './carts.js';
 import { ProductIdSchema } from './products.js';
-import { UserIdSchema } from './users.js';
+import { UserIdSchema, UserSchema } from './users.js';
 import { AddressIdSchema, AddressSnapshotSchema } from './addresses.js';
 import { MoneyCentsSchema } from './money.js';
 
@@ -65,3 +65,44 @@ export const UpdateOrderSchema = z
     message: 'At least one field must be provided',
   });
 export type UpdateOrderInput = z.infer<typeof UpdateOrderSchema>;
+
+export const OrderCustomerSchema = UserSchema.pick({
+  firstName: true,
+  lastName: true,
+  email: true,
+});
+export type OrderCustomer = z.infer<typeof OrderCustomerSchema>;
+
+export const OrderListItemSchema = OrderSchema.extend({
+  customer: OrderCustomerSchema,
+  itemCount: z.number().int().nonnegative(),
+});
+export type OrderListItem = z.infer<typeof OrderListItemSchema>;
+
+export const ListOrdersQuerySchema = z.strictObject({
+  status: OrderStatusSchema.optional(),
+  limit: z.coerce.number().int().min(1).max(100).optional(),
+});
+export type ListOrdersQuery = z.infer<typeof ListOrdersQuerySchema>;
+
+export const SalesByDaySchema = z.strictObject({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  revenueCents: MoneyCentsSchema,
+  orderCount: z.number().int().nonnegative(),
+});
+export type SalesByDay = z.infer<typeof SalesByDaySchema>;
+
+export const SalesStatsSchema = z.strictObject({
+  totalOrders: z.number().int().nonnegative(),
+  totalRevenueCents: MoneyCentsSchema,
+  averageOrderValueCents: MoneyCentsSchema,
+  ordersByStatus: z.strictObject({
+    pending: z.number().int().nonnegative(),
+    paid: z.number().int().nonnegative(),
+    shipped: z.number().int().nonnegative(),
+    delivered: z.number().int().nonnegative(),
+    cancelled: z.number().int().nonnegative(),
+  }),
+  revenueByDay: z.array(SalesByDaySchema),
+});
+export type SalesStats = z.infer<typeof SalesStatsSchema>;
