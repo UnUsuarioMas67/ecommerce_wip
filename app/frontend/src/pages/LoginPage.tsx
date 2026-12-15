@@ -4,6 +4,7 @@ import { CreditCard, Package, ShoppingBag, ShoppingCart } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { LoginForm } from '@/features/auth/components/LoginForm';
 import { RegisterForm } from '@/features/auth/components/RegisterForm';
+import type { PublicUser } from '@ecommerce/schemas';
 
 const highlights = [
   {
@@ -31,7 +32,12 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
   const router = useRouter();
   const isRegistering = initialMode === 'register';
 
-  function goHome() {
+  function goHome(user?: PublicUser) {
+    if (user?.role === 'admin') {
+      router.navigate({ to: '/dashboard', replace: true });
+      return;
+    }
+
     void router.navigate({ to: '/', replace: true });
   }
 
@@ -92,17 +98,12 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
             <Link
               aria-label="Go to shop"
               className="mb-2 flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary lg:hidden"
-              to="/"
-            >
+              to="/">
               <ShoppingBag className="size-5" />
             </Link>
-            <CardTitle className="text-2xl">
-              {isRegistering ? 'Create your account' : 'Welcome back'}
-            </CardTitle>
+            <CardTitle className="text-2xl">{isRegistering ? 'Create your account' : 'Welcome back'}</CardTitle>
             <CardDescription>
-              {isRegistering
-                ? 'Register a client account to start shopping.'
-                : 'Sign in to your account to continue.'}
+              {isRegistering ? 'Register a client account to start shopping.' : 'Sign in to your account to continue.'}
             </CardDescription>
           </CardHeader>
 
@@ -110,7 +111,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
             {isRegistering ? (
               <RegisterForm onSuccess={goHome} onLoginClick={goToLogin} />
             ) : (
-              <LoginForm onSuccess={goHome} onRegisterClick={goToRegister} />
+              <LoginForm onSuccess={(data) => goHome(data.user)} onRegisterClick={goToRegister} />
             )}
           </CardContent>
 
@@ -118,13 +119,8 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
             <CardFooter>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 Dev credentials:{' '}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">
-                  admin@ecommerce.test
-                </code>{' '}
-                /{' '}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">
-                  ChangeMe1234!
-                </code>
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">admin@ecommerce.test</code> /{' '}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">ChangeMe1234!</code>
                 <br />
                 Override with ADMIN_EMAIL / ADMIN_PASSWORD.
               </p>

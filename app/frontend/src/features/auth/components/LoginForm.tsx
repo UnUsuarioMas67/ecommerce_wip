@@ -11,9 +11,10 @@ import { ApiError } from '@/lib/api';
 
 import type { LoginFormValues } from '@/features/auth/schemas';
 import { loginSchema } from '@/features/auth/schemas';
+import type { AuthResponse } from '@ecommerce/schemas';
 
 type LoginFormProps = {
-  onSuccess: () => void;
+  onSuccess: (data: AuthResponse) => void;
   onRegisterClick: () => void;
 };
 
