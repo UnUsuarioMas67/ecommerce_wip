@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   LogOut,
   Package,
+  ReceiptText,
   ShoppingBag,
   Store,
 } from 'lucide-react';
@@ -25,7 +26,7 @@ import { cn } from '@/lib/utils';
 import { useLogout, useMe, useSession } from '@/features/auth/use-auth';
 
 type AdminNavItem = {
-  to: '/dashboard' | '/dashboard/products' | '/dashboard/categories';
+  to: '/dashboard' | '/dashboard/products' | '/dashboard/categories' | '/dashboard/orders';
   label: string;
   icon: LucideIcon;
   exact?: boolean;
@@ -35,6 +36,7 @@ const NAV_ITEMS: AdminNavItem[] = [
   { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, exact: true },
   { to: '/dashboard/products', label: 'Products', icon: Package },
   { to: '/dashboard/categories', label: 'Categories', icon: FolderTree },
+  { to: '/dashboard/orders', label: 'Orders', icon: ReceiptText },
 ];
 
 function getInitials(firstName: string, lastName: string): string {
@@ -96,7 +98,7 @@ export function AdminLayout() {
     <div className="min-h-screen bg-muted/30">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r bg-card lg:flex">
         <div className="flex h-16 items-center gap-3 border-b px-5">
-          <Link className="flex items-center gap-3" to="/">
+          <div className="flex items-center gap-3 select-none">
             <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <ShoppingBag className="size-4" />
             </span>
@@ -104,7 +106,7 @@ export function AdminLayout() {
               <span className="block text-sm font-semibold tracking-tight">Ecommerce</span>
               <span className="block text-xs text-muted-foreground">Admin dashboard</span>
             </span>
-          </Link>
+          </div>
         </div>
 
         <nav aria-label="Admin navigation" className="flex-1 space-y-1 p-3">

@@ -2,8 +2,11 @@ import type {
   Category,
   CreateCategoryInput,
   CreateProductInput,
+  OrderListItem,
+  OrderStatus,
   Product,
   ProductImage,
+  SalesStats,
   UpdateCategoryInput,
   UpdateProductInput,
 } from '@ecommerce/schemas';
@@ -100,4 +103,28 @@ export async function updateCategory(
 
 export async function deleteCategory(categoryId: string): Promise<void> {
   await api.delete(`/categories/${categoryId}`);
+}
+
+export type ListOrdersParams = {
+  status?: OrderStatus;
+  limit?: number;
+};
+
+export async function fetchOrders(
+  params: ListOrdersParams = {},
+  signal?: AbortSignal,
+): Promise<OrderListItem[]> {
+  const { data } = await api.get<{ orders: OrderListItem[] }>('/orders', {
+    params: {
+      status: params.status,
+      limit: params.limit,
+    },
+    signal,
+  });
+  return data.orders;
+}
+
+export async function fetchSalesStats(signal?: AbortSignal): Promise<SalesStats> {
+  const { data } = await api.get<{ stats: SalesStats }>('/orders/stats', { signal });
+  return data.stats;
 }

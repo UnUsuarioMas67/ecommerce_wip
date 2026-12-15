@@ -23,6 +23,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { formatPrice } from '@/features/shop/catalog';
 import { useCategories, useProducts } from '@/features/shop/use-shop';
+import { useSalesStats } from '@/features/admin/use-admin';
 import { AdminPageHeader } from '@/pages/dashboard/AdminLayout';
 
 const LOW_STOCK_THRESHOLD = 10;
@@ -81,9 +82,11 @@ function formatUpdated(iso: string): string {
 export function OverviewPage() {
   const productsQuery = useProducts();
   const categoriesQuery = useCategories();
+  const statsQuery = useSalesStats();
 
   const products = productsQuery.data ?? [];
   const categories = categoriesQuery.data ?? [];
+  const stats = statsQuery.data;
   const isPending = productsQuery.isPending || categoriesQuery.isPending;
   const isError = productsQuery.isError || categoriesQuery.isError;
   const error = productsQuery.error ?? categoriesQuery.error;
@@ -197,6 +200,54 @@ export function OverviewPage() {
           value={formatPrice(inventoryValue)}
         />
       </div>
+
+      <Card>
+        <CardHeader className="flex-row items-start justify-between gap-3">
+          <div>
+            <CardTitle>Sales</CardTitle>
+            <CardDescription>
+              {stats
+                ? `${stats.totalOrders} total orders, ${stats.ordersByStatus.pending} pending.`
+                : statsQuery.isError
+                  ? 'Could not load sales statistics.'
+                  : 'Loading sales statistics...'}
+            </CardDescription>
+          </div>
+          <Button asChild size="sm" variant="outline">
+            <Link to="/dashboard/orders">
+              View orders
+              <ArrowRight />
+            </Link>
+          </Button>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div>
+              <p className="text-xs text-muted-foreground">Revenue</p>
+              <p className="mt-1 text-xl font-semibold">
+                {stats ? formatPrice(stats.totalRevenueCents) : '...'}
+              </p>
+              <p className="text-xs text-muted-foreground">Paid, shipped, and delivered</p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">Average order</p>
+              <p className="mt-1 text-xl font-semibold">
+                {stats ? formatPrice(stats.averageOrderValueCents) : '...'}
+              </p>
+              <p className="text-xs text-muted-foreground">Per paid order</p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">Orders</p>
+              <p className="mt-1 text-xl font-semibold">{stats ? String(stats.totalOrders) : '...'}</p>
+              <p className="text-xs text-muted-foreground">
+                {stats
+                  ? `${stats.ordersByStatus.paid + stats.ordersByStatus.shipped + stats.ordersByStatus.delivered} paid/fulfilled`
+                  : 'All statuses'}
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>

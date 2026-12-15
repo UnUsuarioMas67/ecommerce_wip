@@ -7,22 +7,29 @@ import type {
 } from '@ecommerce/schemas';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { fetchOrder } from '@/features/checkout/api';
+
 import {
   createCategory,
   createProduct,
   deleteCategory,
   deleteProduct,
   deleteProductImage,
+  fetchOrders,
   fetchProductImages,
+  fetchSalesStats,
   setPrimaryProductImage,
   updateCategory,
   updateProduct,
   uploadProductImages,
+  type ListOrdersParams,
   type UploadProductImagesInput,
 } from './api';
 
 export const adminKeys = {
   productImages: (productId: string) => ['admin', 'product-images', productId] as const,
+  orders: (params: ListOrdersParams = {}) => ['admin', 'orders', params] as const,
+  salesStats: () => ['admin', 'sales-stats'] as const,
 };
 
 /** Invalidate every cached catalog view that depends on products or categories. */
@@ -41,6 +48,28 @@ export function useProductImages(productId: string | null, enabled = true) {
     queryKey: adminKeys.productImages(productId ?? ''),
     queryFn: ({ signal }) => fetchProductImages(productId!, signal),
     enabled: enabled && productId !== null,
+  });
+}
+
+export function useAdminOrders(params: ListOrdersParams = {}) {
+  return useQuery({
+    queryKey: adminKeys.orders(params),
+    queryFn: ({ signal }) => fetchOrders(params, signal),
+  });
+}
+
+export function useSalesStats() {
+  return useQuery({
+    queryKey: adminKeys.salesStats(),
+    queryFn: ({ signal }) => fetchSalesStats(signal),
+  });
+}
+
+export function useAdminOrder(orderId: string | null) {
+  return useQuery({
+    queryKey: ['admin', 'order', orderId] as const,
+    queryFn: ({ signal }) => fetchOrder(orderId!, signal),
+    enabled: orderId !== null,
   });
 }
 
