@@ -3,7 +3,6 @@ import {
   CalendarDays,
   CircleDollarSign,
   LoaderCircle,
-  Package,
   ReceiptText,
   ShoppingCart,
   TrendingUp,
@@ -226,7 +225,7 @@ export function OrdersPage() {
 
   const statsQuery = useSalesStats();
   const ordersQuery = useAdminOrders(
-    statusFilter === 'all' ? { limit: 50 } : { status: statusFilter, limit: 50 },
+    statusFilter === 'all' ? { pageSize: 50 } : { status: statusFilter, pageSize: 50 },
   );
 
   const stats = statsQuery.data;

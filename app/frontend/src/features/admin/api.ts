@@ -107,7 +107,8 @@ export async function deleteCategory(categoryId: string): Promise<void> {
 
 export type ListOrdersParams = {
   status?: OrderStatus;
-  limit?: number;
+  page?: number;
+  pageSize?: number;
 };
 
 export async function fetchOrders(
@@ -117,7 +118,8 @@ export async function fetchOrders(
   const { data } = await api.get<{ orders: OrderListItem[] }>('/orders', {
     params: {
       status: params.status,
-      limit: params.limit,
+      page: params.page,
+      pageSize: params.pageSize,
     },
     signal,
   });

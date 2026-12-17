@@ -18,6 +18,7 @@ export type SearchProductsParams = {
 // token (and the 401 refresh flow) to a page that anyone can browse.
 export async function fetchProducts(signal?: AbortSignal): Promise<Product[]> {
   const { data } = await api.get<{ products: Product[] }>('/products', {
+    params: { pageSize: 100 },
     signal,
     skipAuth: true,
   });
@@ -34,6 +35,7 @@ export async function searchProducts(
       category: params.category,
       sort: params.sort,
       order: params.order,
+      pageSize: 100,
     },
     signal,
     skipAuth: true,
@@ -54,6 +56,7 @@ export async function fetchProduct(
 
 export async function fetchCategories(signal?: AbortSignal): Promise<Category[]> {
   const { data } = await api.get<{ categories: Category[] }>('/categories', {
+    params: { pageSize: 100 },
     signal,
     skipAuth: true,
   });
