@@ -1,11 +1,12 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
-import { and, asc, desc, eq, ilike, inArray, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, ilike, inArray, sql } from 'drizzle-orm';
 import {
   CreateProductSchema,
   ListProductsQuerySchema,
   ProductIdSchema,
   UpdateProductSchema,
+  paginationMeta,
   type ListProductsQuery,
   type Product,
 } from '@ecommerce/schemas';
@@ -34,7 +35,8 @@ productsRouter.get(
   validate({ query: ListProductsQuerySchema }),
   async (req, res, next) => {
     try {
-      const { name, category, sort, order } = req.query as unknown as ListProductsQuery;
+      const { name, category, sort, order, page, pageSize } =
+        req.query as unknown as ListProductsQuery;
 
       const filters = [];
       if (name !== undefined) {
@@ -52,6 +54,7 @@ productsRouter.get(
         );
       }
 
+      const where = and(...filters);
       const sortColumn =
         sort === 'name'
           ? sql`lower(${products.name})`
@@ -59,15 +62,26 @@ productsRouter.get(
             ? products.priceCents
             : products.createdAt;
       const sortDirection = order === 'desc' ? desc : asc;
+      const offset = (page - 1) * pageSize;
+
+      const [totalRow] = await db
+        .select({ total: count() })
+        .from(products)
+        .where(where);
 
       const rows = await db
         .select()
         .from(products)
-        .where(and(...filters))
-        .orderBy(sortDirection(sortColumn), asc(products.id));
+        .where(where)
+        .orderBy(sortDirection(sortColumn), asc(products.id))
+        .limit(pageSize)
+        .offset(offset);
       const imagesByProduct = await productImagesByProductIds(rows.map((row) => row.id));
+      const total = Number(totalRow?.total ?? 0);
+
       res.json({
         products: rows.map((row) => mapProduct(row, imagesByProduct.get(row.id))),
+        pagination: paginationMeta(total, { page, pageSize }),
       });
     } catch (error) {
       next(error);

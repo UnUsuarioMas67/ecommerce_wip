@@ -28,6 +28,95 @@ const OrderWithItemsSchema = z.object({
 });
 const ErrorSchema = z.object({ error: z.string() });
 
+describe('GET /orders', () => {
+  it('should return 401 without authentication', async () => {
+    const response = await request(app).get('/orders');
+
+    expect(response.statusCode).toBe(401);
+  });
+
+  it('should return 403 for a non-admin user', async () => {
+    const user = await createUser();
+
+    const response = await request(app)
+      .get('/orders')
+      .set('Authorization', await authHeader(user));
+
+    expect(response.statusCode).toBe(403);
+  });
+
+  it('should return paginated orders for an admin', async () => {
+    const admin = await createAdmin();
+    const user = await createUser();
+    const older = await createOrder(user.id, { createdAt: '2024-01-01T00:00:00.000Z' });
+    const newer = await createOrder(user.id, { createdAt: '2024-02-01T00:00:00.000Z' });
+
+    const response = await request(app)
+      .get('/orders')
+      .set('Authorization', await authHeader(admin))
+      .query({ page: 1, pageSize: 1 });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.orders).toHaveLength(1);
+    expect(response.body.orders[0].id).toBe(newer.id);
+    expect(response.body.orders[0].customer.email).toBe(user.email);
+    expect(response.body.orders[0].itemCount).toBe(0);
+    expect(response.body.pagination).toEqual({
+      page: 1,
+      pageSize: 1,
+      total: 2,
+      totalPages: 2,
+    });
+
+    const page2 = await request(app)
+      .get('/orders')
+      .set('Authorization', await authHeader(admin))
+      .query({ page: 2, pageSize: 1 });
+
+    expect(page2.statusCode).toBe(200);
+    expect(page2.body.orders.map((o: { id: string }) => o.id)).toEqual([older.id]);
+    expect(page2.body.pagination).toEqual({
+      page: 2,
+      pageSize: 1,
+      total: 2,
+      totalPages: 2,
+    });
+  });
+
+  it('should filter by status and paginate the filtered result', async () => {
+    const admin = await createAdmin();
+    const user = await createUser();
+    await createOrder(user.id, { status: 'pending', createdAt: '2024-01-01T00:00:00.000Z' });
+    const paid = await createOrder(user.id, { status: 'paid', createdAt: '2024-02-01T00:00:00.000Z' });
+
+    const response = await request(app)
+      .get('/orders')
+      .set('Authorization', await authHeader(admin))
+      .query({ status: 'paid', page: 1, pageSize: 10 });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.orders.map((o: { id: string }) => o.id)).toEqual([paid.id]);
+    expect(response.body.pagination).toEqual({
+      page: 1,
+      pageSize: 10,
+      total: 1,
+      totalPages: 1,
+    });
+  });
+
+  it('should return 400 for invalid pagination parameters', async () => {
+    const admin = await createAdmin();
+
+    const response = await request(app)
+      .get('/orders')
+      .set('Authorization', await authHeader(admin))
+      .query({ page: 0 });
+
+    expect(response.statusCode).toBe(400);
+    expect(() => ValidationErrorResponseSchema.parse(response.body)).not.toThrow();
+  });
+});
+
 describe('GET /orders/:id', () => {
   it('should return 401 without authentication', async () => {
     const user = await createUser();

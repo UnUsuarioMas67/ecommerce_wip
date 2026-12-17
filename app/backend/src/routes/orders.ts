@@ -5,6 +5,7 @@ import {
   CreateOrderSchema,
   ListOrdersQuerySchema,
   OrderIdSchema,
+  paginationMeta,
   type AddressSnapshot,
   type ListOrdersQuery,
   type Order,
@@ -32,12 +33,20 @@ ordersRouter.get(
   validate({ query: ListOrdersQuerySchema }),
   async (req, res, next) => {
     try {
-      const { status, limit = 50 } = req.query as unknown as ListOrdersQuery;
+      const { status, page = 1, pageSize = 20 } = req.query as unknown as ListOrdersQuery;
 
       const filters = [];
       if (status !== undefined) {
         filters.push(eq(orders.status, status));
       }
+
+      const where = and(...filters);
+      const offset = (page - 1) * pageSize;
+
+      const [totalRow] = await db
+        .select({ total: count() })
+        .from(orders)
+        .where(where);
 
       const rows = await db
         .select({
@@ -50,10 +59,11 @@ ordersRouter.get(
         .from(orders)
         .innerJoin(users, eq(users.id, orders.userId))
         .leftJoin(orderItems, eq(orderItems.orderId, orders.id))
-        .where(and(...filters))
+        .where(where)
         .groupBy(orders.id, users.id)
         .orderBy(desc(orders.createdAt), desc(orders.id))
-        .limit(limit);
+        .limit(pageSize)
+        .offset(offset);
 
       const list: OrderListItem[] = rows.map((row) => ({
         ...mapOrder(row.order),
@@ -65,7 +75,8 @@ ordersRouter.get(
         itemCount: Number(row.itemCount),
       }));
 
-      res.json({ orders: list });
+      const total = Number(totalRow?.total ?? 0);
+      res.json({ orders: list, pagination: paginationMeta(total, { page, pageSize }) });
     } catch (error) {
       next(error);
     }

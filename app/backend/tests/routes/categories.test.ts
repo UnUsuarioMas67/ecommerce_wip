@@ -45,6 +45,55 @@ describe('GET /categories', () => {
   });
 });
 
+describe('GET /categories pagination', () => {
+  it('should return pagination metadata with defaults', async () => {
+    await createCategory();
+    await createCategory();
+
+    const response = await request(app).get('/categories');
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.pagination).toEqual({
+      page: 1,
+      pageSize: 20,
+      total: 2,
+      totalPages: 1,
+    });
+  });
+
+  it('should paginate results', async () => {
+    const c1 = await createCategory({ createdAt: '2024-01-01T00:00:00.000Z' });
+    const c2 = await createCategory({ createdAt: '2024-02-01T00:00:00.000Z' });
+    const c3 = await createCategory({ createdAt: '2024-03-01T00:00:00.000Z' });
+
+    const page1 = await request(app).get('/categories').query({ page: 1, pageSize: 2 });
+    expect(page1.statusCode).toBe(200);
+    expect(page1.body.categories.map((c: { id: string }) => c.id)).toEqual([c1.id, c2.id]);
+    expect(page1.body.pagination).toEqual({ page: 1, pageSize: 2, total: 3, totalPages: 2 });
+
+    const page2 = await request(app).get('/categories').query({ page: 2, pageSize: 2 });
+    expect(page2.statusCode).toBe(200);
+    expect(page2.body.categories.map((c: { id: string }) => c.id)).toEqual([c3.id]);
+    expect(page2.body.pagination).toEqual({ page: 2, pageSize: 2, total: 3, totalPages: 2 });
+  });
+
+  it('should return 400 for invalid pagination parameters', async () => {
+    const zeroPage = await request(app).get('/categories').query({ page: 0 });
+    expect(zeroPage.statusCode).toBe(400);
+    expect(() => ValidationErrorResponseSchema.parse(zeroPage.body)).not.toThrow();
+
+    const tooLarge = await request(app).get('/categories').query({ pageSize: 101 });
+    expect(tooLarge.statusCode).toBe(400);
+  });
+
+  it('should return 400 for an unknown query parameter', async () => {
+    const response = await request(app).get('/categories').query({ unknown: 'value' });
+
+    expect(response.statusCode).toBe(400);
+    expect(() => ValidationErrorResponseSchema.parse(response.body)).not.toThrow();
+  });
+});
+
 describe('GET /categories/:id', () => {
   it('should return 200 with the category', async () => {
     const category = await createCategory();

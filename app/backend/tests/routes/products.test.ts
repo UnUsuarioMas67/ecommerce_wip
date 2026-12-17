@@ -204,6 +204,85 @@ describe('GET /products query parameters', () => {
   });
 });
 
+describe('GET /products pagination', () => {
+  it('should return pagination metadata with defaults', async () => {
+    await createProduct();
+    await createProduct();
+
+    const response = await request(app).get('/products');
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.pagination).toEqual({
+      page: 1,
+      pageSize: 20,
+      total: 2,
+      totalPages: 1,
+    });
+  });
+
+  it('should paginate results and report total pages', async () => {
+    const p1 = await createProduct({ name: 'A', createdAt: '2024-01-01T00:00:00.000Z' });
+    const p2 = await createProduct({ name: 'B', createdAt: '2024-02-01T00:00:00.000Z' });
+    const p3 = await createProduct({ name: 'C', createdAt: '2024-03-01T00:00:00.000Z' });
+
+    const page1 = await request(app).get('/products').query({ page: 1, pageSize: 2 });
+    expect(page1.statusCode).toBe(200);
+    expect(page1.body.products.map((p: { id: string }) => p.id)).toEqual([p1.id, p2.id]);
+    expect(page1.body.pagination).toEqual({ page: 1, pageSize: 2, total: 3, totalPages: 2 });
+
+    const page2 = await request(app).get('/products').query({ page: 2, pageSize: 2 });
+    expect(page2.statusCode).toBe(200);
+    expect(page2.body.products.map((p: { id: string }) => p.id)).toEqual([p3.id]);
+    expect(page2.body.pagination).toEqual({ page: 2, pageSize: 2, total: 3, totalPages: 2 });
+  });
+
+  it('should return an empty page when offset is beyond total', async () => {
+    await createProduct();
+
+    const response = await request(app).get('/products').query({ page: 3, pageSize: 10 });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.products).toEqual([]);
+    expect(response.body.pagination).toEqual({
+      page: 3,
+      pageSize: 10,
+      total: 1,
+      totalPages: 1,
+    });
+  });
+
+  it('should apply pagination after filters', async () => {
+    const category = await createCategory();
+    await createProduct({ name: 'Match One', categoryId: category.id, createdAt: '2024-01-01T00:00:00.000Z' });
+    const matchTwo = await createProduct({ name: 'Match Two', categoryId: category.id, createdAt: '2024-02-01T00:00:00.000Z' });
+    await createProduct({ name: 'Match Three', categoryId: category.id, createdAt: '2024-03-01T00:00:00.000Z' });
+    await createProduct({ name: 'Other', createdAt: '2024-01-01T00:00:00.000Z' });
+
+    const response = await request(app)
+      .get('/products')
+      .query({ name: 'match', category: category.slug, sort: 'createdAt', order: 'asc', page: 2, pageSize: 1 });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.products.map((p: { id: string }) => p.id)).toEqual([matchTwo.id]);
+    expect(response.body.pagination).toEqual({ page: 2, pageSize: 1, total: 3, totalPages: 3 });
+  });
+
+  it('should return 400 for invalid pagination parameters', async () => {
+    const zeroPage = await request(app).get('/products').query({ page: 0 });
+    expect(zeroPage.statusCode).toBe(400);
+    expect(() => ValidationErrorResponseSchema.parse(zeroPage.body)).not.toThrow();
+
+    const negativePageSize = await request(app).get('/products').query({ pageSize: -1 });
+    expect(negativePageSize.statusCode).toBe(400);
+
+    const tooLarge = await request(app).get('/products').query({ pageSize: 101 });
+    expect(tooLarge.statusCode).toBe(400);
+
+    const notAnInt = await request(app).get('/products').query({ page: 'abc' });
+    expect(notAnInt.statusCode).toBe(400);
+  });
+});
+
 describe('GET /products/:id', () => {
   it('should return 200 with the product', async () => {
     const product = await createProduct();

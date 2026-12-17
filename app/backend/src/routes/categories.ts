@@ -1,11 +1,14 @@
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
+import { count, eq } from 'drizzle-orm';
 import {
   CategoryIdSchema,
   CreateCategorySchema,
+  ListCategoriesQuerySchema,
   UpdateCategorySchema,
+  paginationMeta,
   type Category,
+  type ListCategoriesQuery,
 } from '@ecommerce/schemas';
 import { db } from '../db/index.js';
 import { mapCategory } from '../db/mappers.js';
@@ -16,14 +19,32 @@ import validate from 'express-zod-safe';
 
 export const categoriesRouter = Router();
 
-categoriesRouter.get('/', async (_req, res, next) => {
-  try {
-    const rows = await db.select().from(categories).orderBy(categories.createdAt);
-    res.json({ categories: rows.map(mapCategory) });
-  } catch (error) {
-    next(error);
-  }
-});
+categoriesRouter.get(
+  '/',
+  validate({ query: ListCategoriesQuerySchema }),
+  async (req, res, next) => {
+    try {
+      const { page, pageSize } = req.query as unknown as ListCategoriesQuery;
+      const offset = (page - 1) * pageSize;
+
+      const [totalRow] = await db.select({ total: count() }).from(categories);
+      const rows = await db
+        .select()
+        .from(categories)
+        .orderBy(categories.createdAt)
+        .limit(pageSize)
+        .offset(offset);
+
+      const total = Number(totalRow?.total ?? 0);
+      res.json({
+        categories: rows.map(mapCategory),
+        pagination: paginationMeta(total, { page, pageSize }),
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 categoriesRouter.get(
   '/:id',
