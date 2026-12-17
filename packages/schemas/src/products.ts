@@ -71,6 +71,8 @@ export const ListProductsQuerySchema = z.strictObject({
   category: z.string().trim().min(1).max(120).optional(),
   sort: ProductSortFieldSchema.default('createdAt'),
   order: SortDirectionSchema.default('asc'),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
 });
 export type ListProductsQuery = z.infer<typeof ListProductsQuerySchema>;
 

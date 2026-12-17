@@ -38,3 +38,9 @@ export const UpdateCategorySchema = z
     message: 'At least one field must be provided',
   });
 export type UpdateCategoryInput = z.infer<typeof UpdateCategorySchema>;
+
+export const ListCategoriesQuerySchema = z.strictObject({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(100).default(20),
+});
+export type ListCategoriesQuery = z.infer<typeof ListCategoriesQuerySchema>;
