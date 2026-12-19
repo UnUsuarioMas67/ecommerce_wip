@@ -1,4 +1,4 @@
-import type { Address, CreateAddressInput } from '@ecommerce/schemas';
+import type { Address, CreateAddressInput, UpdateAddressInput } from '@ecommerce/schemas';
 
 import { api } from '@/lib/api';
 
@@ -10,4 +10,16 @@ export async function fetchAddresses(signal?: AbortSignal): Promise<Address[]> {
 export async function createAddress(input: CreateAddressInput): Promise<Address> {
   const { data } = await api.post<{ address: Address }>('/addresses', input);
   return data.address;
+}
+
+export async function updateAddress(
+  addressId: string,
+  input: UpdateAddressInput,
+): Promise<Address> {
+  const { data } = await api.patch<{ address: Address }>(`/addresses/${addressId}`, input);
+  return data.address;
+}
+
+export async function deleteAddress(addressId: string): Promise<void> {
+  await api.delete(`/addresses/${addressId}`);
 }

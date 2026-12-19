@@ -1,8 +1,8 @@
-import type { CreateUserInput, LoginInput } from '@ecommerce/schemas';
+import type { CreateUserInput, LoginInput, UpdateUserInput } from '@ecommerce/schemas';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { useSessionStore } from '@/stores/session';
-import { fetchCurrentUser, login, logout, register } from './api';
+import { fetchCurrentUser, login, logout, register, updateProfile } from './api';
 
 const authKeys = {
   me: ['auth', 'me'] as const,
@@ -86,6 +86,27 @@ export function useLogout() {
     onSettled: () => {
       setSession(null);
       queryClient.clear();
+    },
+  });
+}
+
+export function useUpdateProfile() {
+  const queryClient = useQueryClient();
+  const setSession = useSessionStore((state) => state.setSession);
+
+  return useMutation({
+    mutationFn: (input: UpdateUserInput) => updateProfile(input),
+    onSuccess: (data) => {
+      const current = useSessionStore.getState().session;
+      if (current === null) {
+        return;
+      }
+      setSession({
+        user: data.user,
+        accessToken: data.accessToken ?? current.accessToken,
+        refreshToken: data.refreshToken ?? current.refreshToken,
+      });
+      queryClient.setQueryData(authKeys.me, data.user);
     },
   });
 }
