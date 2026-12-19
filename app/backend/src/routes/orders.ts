@@ -151,6 +151,30 @@ ordersRouter.get(
   },
 );
 
+ordersRouter.get('/mine', requireAuth, async (req, res, next) => {
+  try {
+    const rows = await db
+      .select({
+        order: orders,
+        itemCount: count(orderItems.id),
+      })
+      .from(orders)
+      .leftJoin(orderItems, eq(orderItems.orderId, orders.id))
+      .where(eq(orders.userId, req.auth.userId))
+      .groupBy(orders.id)
+      .orderBy(desc(orders.createdAt), desc(orders.id));
+
+    res.json({
+      orders: rows.map((row) => ({
+        ...mapOrder(row.order),
+        itemCount: Number(row.itemCount),
+      })),
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 ordersRouter.get(
   '/:id',
   requireAuth,
