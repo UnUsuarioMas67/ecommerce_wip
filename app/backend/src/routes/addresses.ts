@@ -122,3 +122,29 @@ addressesRouter.patch(
     }
   },
 );
+
+addressesRouter.delete(
+  '/:id',
+  requireAuth,
+  validate({ params: { id: AddressIdSchema } }),
+  async (req, res, next) => {
+    try {
+      const [existing] = await db
+        .select()
+        .from(addresses)
+        .where(eq(addresses.id, req.params.id))
+        .limit(1);
+      const address = existing === undefined ? undefined : mapAddress(existing);
+      if (address === undefined || !ownsResource(req.auth, address.userId)) {
+        res.status(404).json({ error: 'Address not found' });
+        return;
+      }
+      await db
+        .delete(addresses)
+        .where(and(eq(addresses.id, existing.id), eq(addresses.userId, existing.userId)));
+      res.status(204).end();
+    } catch (error) {
+      next(error);
+    }
+  },
+);

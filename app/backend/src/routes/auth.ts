@@ -7,6 +7,7 @@ import {
   CreateUserSchema,
   LoginSchema,
   RefreshTokenSchema,
+  UpdateUserSchema,
 } from '@ecommerce/schemas';
 
 import { db } from '../db/index.js';
@@ -19,6 +20,7 @@ import {
   refreshSession,
   registerUser,
   toPublicUser,
+  updateUserProfile,
 } from '../services/auth.js';
 
 export const authRouter = Router();
@@ -88,3 +90,17 @@ authRouter.get('/me', requireAuth, async (req, res, next) => {
     next(error);
   }
 });
+
+authRouter.patch(
+  '/me',
+  requireAuth,
+  validate({ body: UpdateUserSchema }),
+  async (req, res, next) => {
+    try {
+      const result = await updateUserProfile(req.auth.userId, req.body, req.get('user-agent'));
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);

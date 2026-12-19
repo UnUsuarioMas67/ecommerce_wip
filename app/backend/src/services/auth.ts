@@ -7,6 +7,7 @@ import type {
   LoginInput,
   PublicUser,
   TokenResponse,
+  UpdateUserInput,
   User,
   UserId,
 } from '@ecommerce/schemas';
@@ -86,6 +87,14 @@ function revokeFamily(familyId: string): Promise<void> {
     .update(refreshTokens)
     .set({ revokedAt: new Date() })
     .where(and(eq(refreshTokens.familyId, familyId), isNull(refreshTokens.revokedAt)))
+    .then(() => undefined);
+}
+
+function revokeAllUserTokens(userId: UserId): Promise<void> {
+  return db
+    .update(refreshTokens)
+    .set({ revokedAt: new Date() })
+    .where(and(eq(refreshTokens.userId, userId), isNull(refreshTokens.revokedAt)))
     .then(() => undefined);
 }
 
@@ -211,4 +220,55 @@ export function logoutSession(raw: string): Promise<void> {
     .set({ revokedAt: new Date() })
     .where(and(eq(refreshTokens.tokenHash, hashRefreshToken(raw)), isNull(refreshTokens.revokedAt)))
     .then(() => undefined);
+}
+
+export type UpdateProfileResult = {
+  user: PublicUser;
+  tokens?: TokenResponse;
+};
+
+export async function updateUserProfile(
+  userId: UserId,
+  input: UpdateUserInput,
+  userAgent: string | null = null,
+): Promise<UpdateProfileResult> {
+  const [row] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+  const existing = row === undefined ? undefined : mapUser(row);
+  if (existing === undefined || !existing.isActive) {
+    throw new AuthError(404, 'USER_NOT_FOUND', 'User not found');
+  }
+
+  const nextValues: Partial<typeof users.$inferInsert> = {
+    lastUpdated: new Date(),
+  };
+
+  if (input.firstName !== undefined) nextValues.firstName = input.firstName;
+  if (input.lastName !== undefined) nextValues.lastName = input.lastName;
+  if (input.phoneNumber !== undefined) nextValues.phoneNumber = input.phoneNumber;
+  if (input.birthDate !== undefined) nextValues.birthDate = input.birthDate;
+
+  const passwordChange = input.updatePassword;
+  if (passwordChange !== undefined) {
+    const matches = await verifyPassword(passwordChange.oldPassword, existing.passwordHash);
+    if (!matches) {
+      throw new AuthError(401, 'INVALID_CREDENTIALS', 'Current password is incorrect');
+    }
+    nextValues.passwordHash = await hashPassword(passwordChange.newPassword);
+    nextValues.tokenVersion = existing.tokenVersion + 1;
+  }
+
+  const [updatedRow] = await db
+    .update(users)
+    .set(nextValues)
+    .where(eq(users.id, existing.id))
+    .returning();
+  const updated = mapUser(updatedRow);
+
+  if (passwordChange !== undefined) {
+    await revokeAllUserTokens(existing.id);
+    const { tokens } = await issueTokens(updated, userAgent);
+    return { user: toPublicUser(updated), tokens };
+  }
+
+  return { user: toPublicUser(updated) };
 }
