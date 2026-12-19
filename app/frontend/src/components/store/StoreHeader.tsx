@@ -1,5 +1,5 @@
 import { Link, useLocation, useRouter } from '@tanstack/react-router';
-import { ChevronDown, LogOut, ShoppingBag, UserRound } from 'lucide-react';
+import { ChevronDown, LayoutDashboard, LogOut, ShoppingBag, UserRound } from 'lucide-react';
 
 import { SearchBar } from '@/components/store/SearchBar';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -28,8 +28,7 @@ export function StoreHeader() {
   const logout = useLogout();
 
   const currentUser = user ?? session?.user ?? null;
-  const fullName =
-    currentUser === null ? '' : `${currentUser.firstName} ${currentUser.lastName}`;
+  const fullName = currentUser === null ? '' : `${currentUser.firstName} ${currentUser.lastName}`;
 
   function signOut() {
     logout.mutate(undefined, {
@@ -49,10 +48,7 @@ export function StoreHeader() {
             </span>
             <span className="font-semibold tracking-tight">Ecommerce</span>
           </Link>
-          <nav
-            aria-label="Main navigation"
-            className="order-2 ml-auto flex items-center gap-1 sm:gap-2 md:order-3"
-          >
+          <nav aria-label="Main navigation" className="order-2 ml-auto flex items-center gap-1 sm:gap-2 md:order-3">
             <CartButton />
             {session === null ? (
               <>
@@ -68,9 +64,7 @@ export function StoreHeader() {
                 <DropdownMenuTrigger asChild>
                   <Button className="h-auto gap-2 px-2 py-1.5" size="sm" variant="ghost">
                     <Avatar>
-                      <AvatarFallback>
-                        {getInitials(currentUser.firstName, currentUser.lastName)}
-                      </AvatarFallback>
+                      <AvatarFallback>{getInitials(currentUser.firstName, currentUser.lastName)}</AvatarFallback>
                     </Avatar>
                     <span className="hidden text-left sm:block">
                       <span className="block text-xs font-medium">{fullName}</span>
@@ -95,15 +89,14 @@ export function StoreHeader() {
                   </DropdownMenuItem>
                   {currentUser.role === 'admin' ? (
                     <DropdownMenuItem asChild>
-                      <Link to="/dashboard">Dashboard</Link>
+                      <Link to="/dashboard">
+                        <LayoutDashboard />
+                        Dashboard
+                      </Link>
                     </DropdownMenuItem>
                   ) : null}
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    disabled={logout.isPending}
-                    onSelect={signOut}
-                    variant="destructive"
-                  >
+                  <DropdownMenuItem disabled={logout.isPending} onSelect={signOut} variant="destructive">
                     <LogOut />
                     {logout.isPending ? 'Signing out…' : 'Sign out'}
                   </DropdownMenuItem>
