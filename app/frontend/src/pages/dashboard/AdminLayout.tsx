@@ -10,6 +10,7 @@ import {
   ReceiptText,
   ShoppingBag,
   Store,
+  UserRound,
 } from 'lucide-react';
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -170,6 +171,12 @@ export function AdminLayout() {
                     </span>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link to="/account">
+                      <UserRound />
+                      My account
+                    </Link>
+                  </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                     <Link to="/dashboard">
                       <LayoutDashboard />

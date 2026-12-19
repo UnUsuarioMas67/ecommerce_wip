@@ -1,5 +1,5 @@
 import { Link, useLocation, useRouter } from '@tanstack/react-router';
-import { ChevronDown, LogOut, ShoppingBag } from 'lucide-react';
+import { ChevronDown, LogOut, ShoppingBag, UserRound } from 'lucide-react';
 
 import { SearchBar } from '@/components/store/SearchBar';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -87,14 +87,18 @@ export function StoreHeader() {
                     </span>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link to="/account">
+                      <UserRound />
+                      My account
+                    </Link>
+                  </DropdownMenuItem>
                   {currentUser.role === 'admin' ? (
-                    <>
-                      <DropdownMenuItem asChild>
-                        <Link to="/dashboard">Dashboard</Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                    </>
+                    <DropdownMenuItem asChild>
+                      <Link to="/dashboard">Dashboard</Link>
+                    </DropdownMenuItem>
                   ) : null}
+                  <DropdownMenuSeparator />
                   <DropdownMenuItem
                     disabled={logout.isPending}
                     onSelect={signOut}
