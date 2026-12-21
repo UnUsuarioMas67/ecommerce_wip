@@ -1,24 +1,17 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID } from 'crypto';
 import { sql } from 'drizzle-orm';
-import { PasswordSchema, type User } from '@ecommerce/schemas';
+import { hashPassword } from '../lib/password.js';
+import { nowIso } from '../lib/time.js';
+import { db } from './index.js';
+import { users } from './schema.js';
+import env from '../config/env.js';
 
-import env from './config/env.js';
-import { db } from './db/index.js';
-import { mapUser } from './db/mappers.js';
-import { users } from './db/schema.js';
-import { hashPassword } from './lib/password.js';
-import { nowIso } from './lib/time.js';
-
-let seedPromise: Promise<User> | undefined;
-
-async function createAdminUser(): Promise<User> {
+export async function createAdminUser() {
   const email = env.ADMIN_EMAIL;
   const password = env.ADMIN_PASSWORD;
 
   if (env.NODE_ENV !== 'production' && password === 'ChangeMe1234!') {
-    console.warn(
-      '[seed] using the default ADMIN_PASSWORD; set ADMIN_EMAIL/ADMIN_PASSWORD before deploying',
-    );
+    console.warn('[seed] using the default ADMIN_PASSWORD; set ADMIN_EMAIL/ADMIN_PASSWORD before deploying');
   }
 
   // const parsed = PasswordSchema.safeParse(password);
@@ -28,12 +21,14 @@ async function createAdminUser(): Promise<User> {
   //   );
   // }
 
+  console.log('[seed] creating admin user');
+
   const now = nowIso();
   const [row] = await db
     .insert(users)
     .values({
       id: randomUUID(),
-      firstName: 'Bootstrap',
+      firstName: 'Juan',
       lastName: 'Admin',
       email,
       passwordHash: await hashPassword(password),
@@ -55,10 +50,6 @@ async function createAdminUser(): Promise<User> {
       },
     })
     .returning();
-  return mapUser(row);
-}
 
-export function seedAdminUser(): Promise<User> {
-  seedPromise ??= createAdminUser();
-  return seedPromise;
+  console.log('[seed] admin user successfully created');
 }

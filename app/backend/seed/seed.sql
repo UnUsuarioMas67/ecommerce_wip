@@ -23,9 +23,7 @@ VALUES
   ('10000000-0000-4000-8000-000000000007', 'Ava', 'Thompson', 'ava.thompson@example.com', 'scrypt$32768$8$3$gTPlESRTMvw6wlA3DuLimg==$D4pcJbZ12DzNwMeHwT7MUttMT9r/EK9qQ5vBoWcqrVE=', 'client', true, 0, '+12025550107', '1993-08-05'),
   ('10000000-0000-4000-8000-000000000008', 'Ethan', 'Davis', 'ethan.davis@example.com', 'scrypt$32768$8$3$gTPlESRTMvw6wlA3DuLimg==$D4pcJbZ12DzNwMeHwT7MUttMT9r/EK9qQ5vBoWcqrVE=', 'client', true, 0, '+12025550108', '1999-02-27'),
   ('10000000-0000-4000-8000-000000000009', 'Mia', 'Martinez', 'mia.martinez@example.com', 'scrypt$32768$8$3$gTPlESRTMvw6wlA3DuLimg==$D4pcJbZ12DzNwMeHwT7MUttMT9r/EK9qQ5vBoWcqrVE=', 'client', true, 0, '+12025550109', '1991-12-09'),
-  ('10000000-0000-4000-8000-00000000000a', 'Lucas', 'Anderson', 'lucas.anderson@example.com', 'scrypt$32768$8$3$gTPlESRTMvw6wlA3DuLimg==$D4pcJbZ12DzNwMeHwT7MUttMT9r/EK9qQ5vBoWcqrVE=', 'client', true, 0, '+12025550110', '1987-07-21'),
-  ('20000000-0000-4000-8000-000000000001', 'Alex', 'Morgan', 'alex.morgan@example.com', 'scrypt$32768$8$3$gTPlESRTMvw6wlA3DuLimg==$D4pcJbZ12DzNwMeHwT7MUttMT9r/EK9qQ5vBoWcqrVE=', 'admin', true, 0, '+12025550111', '1984-05-16'),
-  ('20000000-0000-4000-8000-000000000002', 'Priya', 'Patel', 'priya.patel@example.com', 'scrypt$32768$8$3$gTPlESRTMvw6wlA3DuLimg==$D4pcJbZ12DzNwMeHwT7MUttMT9r/EK9qQ5vBoWcqrVE=', 'admin', true, 0, '+12025550112', '1989-10-03');
+  ('10000000-0000-4000-8000-00000000000a', 'Lucas', 'Anderson', 'lucas.anderson@example.com', 'scrypt$32768$8$3$gTPlESRTMvw6wlA3DuLimg==$D4pcJbZ12DzNwMeHwT7MUttMT9r/EK9qQ5vBoWcqrVE=', 'client', true, 0, '+12025550110', '1987-07-21');
 
 -- 02 - addresses
 -- 1-2 addresses per client user (15 total). Admins have none.

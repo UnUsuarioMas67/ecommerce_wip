@@ -15,10 +15,10 @@
     "db:studio": "drizzle-kit studio",
     "seed": "cross-env NODE_ENV=development tsx src/scripts/seed.ts",
     "seed:test": "cross-env NODE_ENV=test tsx src/scripts/seed.ts",
+    "seed:prod": "cross-env NODE_ENV=production tsx src/scripts/seed.ts",
     "truncate": "cross-env NODE_ENV=development tsx src/scripts/truncate.ts",
     "truncate:test": "cross-env NODE_ENV=test tsx src/scripts/truncate.ts",
-    "seed:admin": "cross-env NODE_ENV=development tsx src/scripts/seed-admin.ts",
-    "seed:admin:prod": "cross-env NODE_ENV=production tsx src/scripts/seed-admin.ts"
+    "truncate:prod": "cross-env NODE_ENV=production tsx src/scripts/truncate.ts"
   },
   "dependencies": {
     "@ecommerce/schemas": "^1.0.0",

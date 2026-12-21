@@ -9,6 +9,7 @@ import { nowIso } from '../lib/time.js';
 import { EXTENSION_BY_MIME_TYPE } from '../lib/image-ext.js';
 import { supabase } from '../lib/supabase.js';
 import env from '../config/env.js';
+import { createAdminUser } from '../db/admin.js';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const seedPath = join(dir, '..', '..', 'seed');
@@ -50,7 +51,7 @@ async function uploadImages() {
   const imageInserts: (typeof productImages.$inferInsert)[] = [];
 
   console.log('[seed] Uploading images to storage');
-  
+
   for (const product of products) {
     const entries = Object.entries(product.images);
     for (const [key, value] of entries) {
@@ -59,17 +60,17 @@ async function uploadImages() {
         const id = randomUUID();
         const ext = EXTENSION_BY_MIME_TYPE[value.mimeType];
         const path = `${product.productId}/${id}.${ext}`;
-        
+
         const storage = supabase().storage.from(bucket);
-        
+
         const { error } = await storage.upload(path, file.buffer, { contentType: value.mimeType, upsert: false });
-        
+
         if (error) {
           console.log('[seed] Image upload failed: ', { productId: product.productId, file: value.file });
           console.log(error);
           continue;
         }
-        
+
         imageInserts.push({
           id: id,
           productId: product.productId,
@@ -81,18 +82,18 @@ async function uploadImages() {
         });
 
         console.log('[seed] Image upload succeeded: ', { productId: product.productId, file: value.file });
-
       } catch (error) {
         console.log('[seed] Failed to read image', { productId: product.productId, file: value.file });
         console.log(error);
       }
     }
   }
-  
+
   await db.insert(productImages).values(imageInserts);
   console.log('[seed] All images uploaded');
 }
 
 await seedData();
+await createAdminUser();
 await uploadImages();
 await closeDb();
