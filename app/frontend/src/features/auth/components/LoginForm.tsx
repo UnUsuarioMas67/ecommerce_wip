@@ -122,7 +122,7 @@ export function LoginForm({ onSuccess, onRegisterClick }: LoginFormProps) {
           type="button"
           variant="link"
         >
-          Register as a client
+          Register here
         </Button>
       </p>
     </form>

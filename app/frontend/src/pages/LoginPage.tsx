@@ -103,7 +103,7 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
             </Link>
             <CardTitle className="text-2xl">{isRegistering ? 'Create your account' : 'Welcome back'}</CardTitle>
             <CardDescription>
-              {isRegistering ? 'Register a client account to start shopping.' : 'Sign in to your account to continue.'}
+              {isRegistering ? 'Register an account to start shopping.' : 'Sign in to your account to continue.'}
             </CardDescription>
           </CardHeader>
 
@@ -116,13 +116,9 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
           </CardContent>
 
           {import.meta.env.DEV && !isRegistering && (
-            <CardFooter>
-              <p className="text-xs leading-relaxed text-muted-foreground">
-                Dev credentials:{' '}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">admin@ecommerce.test</code> /{' '}
-                <code className="rounded bg-muted px-1 py-0.5 font-mono text-foreground">ChangeMe1234!</code>
-                <br />
-                Override with ADMIN_EMAIL / ADMIN_PASSWORD.
+            <CardFooter className='justify-center'>
+              <p className="text-xs leading-relaxed text-muted-foreground bg-muted px-2 rounded">
+                IMPORTANT: This is a development build
               </p>
             </CardFooter>
           )}

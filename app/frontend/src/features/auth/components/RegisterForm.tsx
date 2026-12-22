@@ -199,7 +199,7 @@ export function RegisterForm({ onSuccess, onLoginClick }: RegisterFormProps) {
 
       <Button className="h-10 w-full" disabled={register.isPending} size="lg" type="submit">
         {register.isPending && <LoaderCircle className="animate-spin" />}
-        {register.isPending ? 'Creating account…' : 'Create client account'}
+        {register.isPending ? 'Creating account…' : 'Create account'}
       </Button>
 
       <p className="text-center text-sm text-muted-foreground">
