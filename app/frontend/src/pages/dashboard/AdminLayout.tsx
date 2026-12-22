@@ -6,6 +6,7 @@ import {
   FolderTree,
   LayoutDashboard,
   LogOut,
+  MonitorSpeaker,
   Package,
   ReceiptText,
   ShoppingBag,
@@ -44,18 +45,8 @@ function getInitials(firstName: string, lastName: string): string {
   return `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
 }
 
-function NavLink({
-  item,
-  pathname,
-  onNavigate,
-}: {
-  item: AdminNavItem;
-  pathname: string;
-  onNavigate?: () => void;
-}) {
-  const isActive = item.exact
-    ? pathname === item.to
-    : pathname === item.to || pathname.startsWith(`${item.to}/`);
+function NavLink({ item, pathname, onNavigate }: { item: AdminNavItem; pathname: string; onNavigate?: () => void }) {
+  const isActive = item.exact ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`);
   const Icon = item.icon;
 
   return (
@@ -63,13 +54,10 @@ function NavLink({
       aria-current={isActive ? 'page' : undefined}
       className={cn(
         'flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
-        isActive
-          ? 'bg-primary text-primary-foreground'
-          : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+        isActive ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
       )}
       onClick={onNavigate}
-      to={item.to}
-    >
+      to={item.to}>
       <Icon className="size-4" />
       {item.label}
     </Link>
@@ -84,8 +72,7 @@ export function AdminLayout() {
   const logout = useLogout();
 
   const currentUser = user ?? session?.user ?? null;
-  const fullName =
-    currentUser === null ? '' : `${currentUser.firstName} ${currentUser.lastName}`;
+  const fullName = currentUser === null ? '' : `${currentUser.firstName} ${currentUser.lastName}`;
 
   function signOut() {
     logout.mutate(undefined, {
@@ -101,10 +88,10 @@ export function AdminLayout() {
         <div className="flex h-16 items-center gap-3 border-b px-5">
           <div className="flex items-center gap-3 select-none">
             <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <ShoppingBag className="size-4" />
+              <MonitorSpeaker className="size-6" />
             </span>
             <span>
-              <span className="block text-sm font-semibold tracking-tight">Ecommerce</span>
+              <span className="block text-sm font-semibold tracking-tight">HardwareStudio</span>
               <span className="block text-xs text-muted-foreground">Admin dashboard</span>
             </span>
           </div>
@@ -138,9 +125,8 @@ export function AdminLayout() {
 
             <div className="hidden lg:block">
               <p className="text-sm font-medium">
-                {NAV_ITEMS.find((item) =>
-                  item.exact ? pathname === item.to : pathname.startsWith(item.to),
-                )?.label ?? 'Admin'}
+                {NAV_ITEMS.find((item) => (item.exact ? pathname === item.to : pathname.startsWith(item.to)))?.label ??
+                  'Admin'}
               </p>
               <p className="text-xs text-muted-foreground">Manage your storefront catalog</p>
             </div>
@@ -150,15 +136,11 @@ export function AdminLayout() {
                 <DropdownMenuTrigger asChild>
                   <Button className="h-auto gap-2 px-2 py-1.5" size="sm" variant="ghost">
                     <Avatar>
-                      <AvatarFallback>
-                        {getInitials(currentUser.firstName, currentUser.lastName)}
-                      </AvatarFallback>
+                      <AvatarFallback>{getInitials(currentUser.firstName, currentUser.lastName)}</AvatarFallback>
                     </Avatar>
                     <span className="hidden text-left sm:block">
                       <span className="block text-xs font-medium">{fullName}</span>
-                      <span className="block text-xs text-muted-foreground">
-                        {currentUser.email}
-                      </span>
+                      <span className="block text-xs text-muted-foreground">{currentUser.email}</span>
                     </span>
                     <ChevronDown className="size-4 text-muted-foreground" />
                   </Button>
@@ -190,11 +172,7 @@ export function AdminLayout() {
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    disabled={logout.isPending}
-                    onSelect={signOut}
-                    variant="destructive"
-                  >
+                  <DropdownMenuItem disabled={logout.isPending} onSelect={signOut} variant="destructive">
                     <LogOut />
                     {logout.isPending ? 'Signing out…' : 'Sign out'}
                   </DropdownMenuItem>
@@ -203,10 +181,7 @@ export function AdminLayout() {
             )}
           </div>
 
-          <nav
-            aria-label="Admin navigation"
-            className="flex gap-1 overflow-x-auto border-t px-3 py-2 lg:hidden"
-          >
+          <nav aria-label="Admin navigation" className="flex gap-1 overflow-x-auto border-t px-3 py-2 lg:hidden">
             {NAV_ITEMS.map((item) => (
               <NavLink item={item} key={item.to} pathname={pathname} />
             ))}
@@ -234,9 +209,7 @@ export function AdminPageHeader({
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description !== undefined && (
-          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-        )}
+        {description !== undefined && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
       </div>
       {actions !== undefined && <div className="flex items-center gap-2">{actions}</div>}
     </div>

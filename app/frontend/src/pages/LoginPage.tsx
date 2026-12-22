@@ -1,5 +1,5 @@
 import { Link, useRouter } from '@tanstack/react-router';
-import { CreditCard, Package, ShoppingBag, ShoppingCart } from 'lucide-react';
+import { CreditCard, MonitorSpeaker, Package, ShoppingBag, ShoppingCart } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { LoginForm } from '@/features/auth/components/LoginForm';
@@ -59,9 +59,9 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
 
         <Link className="relative flex w-fit items-center gap-3" to="/">
           <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <ShoppingBag className="size-5" />
+            <MonitorSpeaker className="size-6" />
           </span>
-          <span className="text-lg font-semibold tracking-tight">Ecommerce</span>
+          <span className="text-lg font-semibold tracking-tight">HardwareStudio</span>
         </Link>
 
         <div className="relative max-w-md space-y-10">

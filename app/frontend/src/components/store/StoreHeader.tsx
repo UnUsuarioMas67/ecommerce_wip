@@ -1,5 +1,5 @@
 import { Link, useLocation, useRouter } from '@tanstack/react-router';
-import { ChevronDown, LayoutDashboard, LogOut, ShoppingBag, UserRound } from 'lucide-react';
+import { ChevronDown, LayoutDashboard, LogOut, MonitorSpeaker, UserRound } from 'lucide-react';
 
 import { SearchBar } from '@/components/store/SearchBar';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -44,9 +44,9 @@ export function StoreHeader() {
         <div className="flex flex-wrap items-center gap-3 py-3 md:h-16 md:flex-nowrap md:py-0">
           <Link className="order-1 flex shrink-0 items-center gap-3" to="/">
             <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <ShoppingBag className="size-4" />
+              <MonitorSpeaker className="size-6" />
             </span>
-            <span className="font-semibold tracking-tight">Ecommerce</span>
+            <span className="font-semibold tracking-tight">HardwareStudio</span>
           </Link>
           <nav aria-label="Main navigation" className="order-2 ml-auto flex items-center gap-1 sm:gap-2 md:order-3">
             <CartButton />
