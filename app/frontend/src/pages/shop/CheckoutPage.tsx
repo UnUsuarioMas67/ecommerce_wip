@@ -30,10 +30,12 @@ import { useCartDetails } from '@/features/cart/use-cart';
 import { useStartCheckout } from '@/features/checkout/use-checkout';
 import { formatPrice } from '@/features/shop/catalog';
 import { cn } from '@/lib/utils';
+import Title from '@/components/utils/Title';
 
 function CheckoutShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
+      <Title text='Checkout'/>
       <StoreHeader />
       <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
         <div className="space-y-2">

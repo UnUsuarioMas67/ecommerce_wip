@@ -8,21 +8,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import {
-  parseSortOption,
-  PRODUCT_SORT_OPTIONS,
-  sortOptionValue,
-  type ProductSearch,
-} from '@/features/shop/search';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { parseSortOption, PRODUCT_SORT_OPTIONS, sortOptionValue, type ProductSearch } from '@/features/shop/search';
 import { useCategories, useSearchProducts } from '@/features/shop/use-shop';
 import { cn } from '@/lib/utils';
+import Title from '@/components/utils/Title';
 
 export function SearchPage({ search }: { search: ProductSearch }) {
   const navigate = useNavigate();
@@ -44,11 +34,7 @@ export function SearchPage({ search }: { search: ProductSearch }) {
   const isRefreshing = productsQuery.isFetching && !productsQuery.isPending;
   const hasFilters = search.q !== undefined || search.category !== undefined;
   const heading =
-    search.q !== undefined
-      ? `Results for “${search.q}”`
-      : categoryLabel !== undefined
-        ? categoryLabel
-        : 'All products';
+    search.q !== undefined ? `Results for “${search.q}”` : categoryLabel !== undefined ? categoryLabel : 'All products';
 
   function changeSort(value: string) {
     const { sort, order } = parseSortOption(value);
@@ -67,21 +53,18 @@ export function SearchPage({ search }: { search: ProductSearch }) {
 
   return (
     <div className="min-h-screen bg-background">
+      <Title
+        text={search.q !== undefined ? `"${search.q}"` : categoryLabel !== undefined ? categoryLabel : 'All categories'}
+      />
       <StoreHeader />
 
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6">
         <section className="flex flex-col gap-5 border-b pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">
-            <p className="text-xs font-semibold tracking-widest text-primary uppercase">
-              Search
-            </p>
-            <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              {heading}
-            </h1>
+            <p className="text-xs font-semibold tracking-widest text-primary uppercase">Search</p>
+            <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{heading}</h1>
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              {categoryLabel !== undefined && (
-                <Badge variant="secondary">{categoryLabel}</Badge>
-              )}
+              {categoryLabel !== undefined && <Badge variant="secondary">{categoryLabel}</Badge>}
               {productsQuery.isSuccess && (
                 <span>
                   {products.length} {products.length === 1 ? 'product' : 'products'}
@@ -101,10 +84,7 @@ export function SearchPage({ search }: { search: ProductSearch }) {
             <Label className="shrink-0 text-muted-foreground" htmlFor="sort">
               Sort by
             </Label>
-            <Select
-              onValueChange={changeSort}
-              value={sortOptionValue(search.sort, search.order)}
-            >
+            <Select onValueChange={changeSort} value={sortOptionValue(search.sort, search.order)}>
               <SelectTrigger aria-label="Sort results" className="w-48" id="sort">
                 <SelectValue />
               </SelectTrigger>
@@ -155,8 +135,7 @@ export function SearchPage({ search }: { search: ProductSearch }) {
             className={cn(
               'grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
               isRefreshing && 'opacity-60',
-            )}
-          >
+            )}>
             {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

@@ -1,15 +1,6 @@
 import type { CartItem, Product } from '@ecommerce/schemas';
 import { Link, useRouter } from '@tanstack/react-router';
-import {
-  AlertCircle,
-  ArrowLeft,
-  LoaderCircle,
-  Minus,
-  Package,
-  Plus,
-  ShoppingCart,
-  Trash2,
-} from 'lucide-react';
+import { AlertCircle, ArrowLeft, LoaderCircle, Minus, Package, Plus, ShoppingCart, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { StoreHeader } from '@/components/store/StoreHeader';
@@ -32,7 +23,7 @@ import {
 import { formatPrice } from '@/features/shop/catalog';
 import { useCategories, useProduct } from '@/features/shop/use-shop';
 import { ApiError } from '@/lib/api';
-
+import Title from '@/components/utils/Title';
 
 function ProductShell({ children }: { children: ReactNode }) {
   return (
@@ -65,25 +56,19 @@ export function ProductDetailsPage({ productId }: { productId: string }) {
   // The route loader primes the product query before this page renders, so
   // only failures need handling here.
   if (productQuery.isError) {
-    const notFound =
-      productQuery.error instanceof ApiError && productQuery.error.status === 404;
+    const notFound = productQuery.error instanceof ApiError && productQuery.error.status === 404;
 
     return (
       <ProductShell>
+        <Title text={notFound ? '404' : 'Error'} />
         <Alert variant="destructive">
           <AlertCircle aria-hidden="true" />
           <AlertTitle>{notFound ? 'Product not found' : 'Could not load this product'}</AlertTitle>
           <AlertDescription>
-            {notFound
-              ? 'The product may have been removed from the catalog.'
-              : productQuery.error.message}
+            {notFound ? 'The product may have been removed from the catalog.' : productQuery.error.message}
           </AlertDescription>
           <AlertAction>
-            <Button
-              onClick={() => void productQuery.refetch()}
-              size="sm"
-              variant="outline"
-            >
+            <Button onClick={() => void productQuery.refetch()} size="sm" variant="outline">
               Retry
             </Button>
           </AlertAction>
@@ -97,21 +82,17 @@ export function ProductDetailsPage({ productId }: { productId: string }) {
     return null;
   }
 
-  const cartItem =
-    session === null
-      ? undefined
-      : activeCart.data?.items.find((item) => item.productId === product.id);
+  const cartItem = session === null ? undefined : activeCart.data?.items.find((item) => item.productId === product.id);
   const cartId = activeCart.data?.cart?.id;
 
   return (
     <ProductShell>
+      <Title text={product.name} />
       <ProductDetails
         addToCart={addToCart}
         cartId={cartId}
         cartItem={cartItem}
-        categoryName={
-          categoriesQuery.data?.find((category) => category.id === product.categoryId)?.name
-        }
+        categoryName={categoriesQuery.data?.find((category) => category.id === product.categoryId)?.name}
         onAddToCart={(selectedQuantity) => {
           if (session === null) {
             void router.navigate({ to: '/login' });
@@ -210,13 +191,9 @@ function ProductDetails({
   const maxCartQuantity = Math.max(1, product.stock);
 
   const galleryImages =
-    product.images === undefined
-      ? []
-      : [product.images.thumbnailUrl, ...product.images.galleryUrls];
+    product.images === undefined ? [] : [product.images.thumbnailUrl, ...product.images.galleryUrls];
   const activeImage =
-    selectedImage !== null && galleryImages.includes(selectedImage)
-      ? selectedImage
-      : galleryImages[0];
+    selectedImage !== null && galleryImages.includes(selectedImage) ? selectedImage : galleryImages[0];
 
   function clampAddQuantity(value: number) {
     if (!Number.isFinite(value)) {
@@ -262,9 +239,7 @@ function ProductDetails({
   }
 
   const activeQuantity = inCart ? draftCartQuantity : selectedAddQuantity;
-  const atMaxQuantity = inCart
-    ? draftCartQuantity >= maxCartQuantity
-    : selectedAddQuantity >= maxAddQuantity;
+  const atMaxQuantity = inCart ? draftCartQuantity >= maxCartQuantity : selectedAddQuantity >= maxAddQuantity;
   const quantityDisabled = outOfStock || (inCart && removeCartItem.isPending);
 
   return (
@@ -277,11 +252,7 @@ function ProductDetails({
               <span className="text-sm">No image available</span>
             </div>
           ) : (
-            <img
-              alt={product.name}
-              className="size-full object-cover"
-              src={activeImage}
-            />
+            <img alt={product.name} className="size-full object-cover" src={activeImage} />
           )}
         </div>
 
@@ -295,14 +266,11 @@ function ProductDetails({
                   aria-label={`Show image ${index + 1} of ${galleryImages.length}`}
                   aria-pressed={isActive}
                   className={`size-16 overflow-hidden rounded-xl border-2 bg-muted transition ${
-                    isActive
-                      ? 'border-primary'
-                      : 'border-transparent opacity-70 hover:opacity-100'
+                    isActive ? 'border-primary' : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                   key={url}
                   onClick={() => setSelectedImage(url)}
-                  type="button"
-                >
+                  type="button">
                   <img alt="" className="size-full object-cover" src={url} />
                 </button>
               );
@@ -314,20 +282,14 @@ function ProductDetails({
       <section className="space-y-6">
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            {categoryName !== undefined && (
-              <Badge variant="secondary">{categoryName}</Badge>
-            )}
-            <Badge variant={outOfStock ? 'outline' : 'secondary'}>
-              {outOfStock ? 'Out of stock' : 'In stock'}
-            </Badge>
+            {categoryName !== undefined && <Badge variant="secondary">{categoryName}</Badge>}
+            <Badge variant={outOfStock ? 'outline' : 'secondary'}>{outOfStock ? 'Out of stock' : 'In stock'}</Badge>
             {inCart && <Badge variant="secondary">In cart</Badge>}
           </div>
           <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             {product.name}
           </h1>
-          <p className="font-heading text-3xl font-semibold">
-            {formatPrice(product.priceCents)}
-          </p>
+          <p className="font-heading text-3xl font-semibold">{formatPrice(product.priceCents)}</p>
         </div>
 
         <Separator />
@@ -352,9 +314,7 @@ function ProductDetails({
           </div>
           <div>
             <dt className="text-muted-foreground">Availability</dt>
-            <dd className="font-medium">
-              {outOfStock ? 'Out of stock' : `${product.stock} in stock`}
-            </dd>
+            <dd className="font-medium">{outOfStock ? 'Out of stock' : `${product.stock} in stock`}</dd>
           </div>
         </dl>
 
@@ -375,8 +335,7 @@ function ProductDetails({
                   }
                 }}
                 size="icon"
-                variant="outline"
-              >
+                variant="outline">
                 <Minus />
               </Button>
               <Input
@@ -392,9 +351,7 @@ function ProductDetails({
                     if (!Number.isFinite(value)) {
                       return;
                     }
-                    changeCartQuantity(
-                      Math.min(maxCartQuantity, Math.max(1, Math.trunc(value))),
-                    );
+                    changeCartQuantity(Math.min(maxCartQuantity, Math.max(1, Math.trunc(value))));
                   } else {
                     clampAddQuantity(value);
                   }
@@ -413,8 +370,7 @@ function ProductDetails({
                   }
                 }}
                 size="icon"
-                variant="outline"
-              >
+                variant="outline">
                 <Plus />
               </Button>
             </div>
@@ -430,13 +386,8 @@ function ProductDetails({
                   disabled={removeCartItem.isPending || cartId === undefined}
                   onClick={removeFromCart}
                   size="lg"
-                  variant="outline"
-                >
-                  {removeCartItem.isPending ? (
-                    <LoaderCircle className="animate-spin" />
-                  ) : (
-                    <Trash2 />
-                  )}
+                  variant="outline">
+                  {removeCartItem.isPending ? <LoaderCircle className="animate-spin" /> : <Trash2 />}
                   {removeCartItem.isPending ? 'Removing…' : 'Remove from cart'}
                 </Button>
               </>
@@ -445,13 +396,8 @@ function ProductDetails({
                 className="flex-1 sm:flex-none"
                 disabled={outOfStock || addToCart.isPending}
                 onClick={() => onAddToCart(selectedAddQuantity)}
-                size="lg"
-              >
-                {addToCart.isPending ? (
-                  <LoaderCircle className="animate-spin" />
-                ) : (
-                  <ShoppingCart />
-                )}
+                size="lg">
+                {addToCart.isPending ? <LoaderCircle className="animate-spin" /> : <ShoppingCart />}
                 {addToCart.isPending
                   ? 'Adding…'
                   : outOfStock
@@ -465,9 +411,7 @@ function ProductDetails({
           {!outOfStock && (
             <p className="text-xs text-muted-foreground">
               {inCart
-                ? `${draftCartQuantity} of ${product.stock} ${
-                    product.stock === 1 ? 'unit' : 'units'
-                  } in your cart`
+                ? `${draftCartQuantity} of ${product.stock} ${product.stock === 1 ? 'unit' : 'units'} in your cart`
                 : `${product.stock} ${product.stock === 1 ? 'unit' : 'units'} available`}
             </p>
           )}

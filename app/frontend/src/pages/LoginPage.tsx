@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { LoginForm } from '@/features/auth/components/LoginForm';
 import { RegisterForm } from '@/features/auth/components/RegisterForm';
 import type { PublicUser } from '@ecommerce/schemas';
+import Title from '@/components/utils/Title';
 
 const highlights = [
   {
@@ -51,6 +52,8 @@ export function LoginPage({ initialMode = 'login' }: LoginPageProps) {
 
   return (
     <div className="flex min-h-screen">
+      <Title text={ isRegistering ? 'Register' : 'Sign in' } />
+
       <aside className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-neutral-950 p-10 text-neutral-50 lg:flex">
         <div
           aria-hidden="true"

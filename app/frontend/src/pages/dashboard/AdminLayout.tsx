@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 import { useLogout, useMe, useSession } from '@/features/auth/use-auth';
+import Title from '@/components/utils/Title';
 
 type AdminNavItem = {
   to: '/dashboard' | '/dashboard/products' | '/dashboard/categories' | '/dashboard/orders';
@@ -71,6 +72,16 @@ export function AdminLayout() {
   const { data: user } = useMe();
   const logout = useLogout();
 
+  const typedPathname = pathname as AdminNavItem['to'];
+  const title =
+    typedPathname === '/dashboard/products'
+      ? 'Products'
+      : typedPathname === '/dashboard/categories'
+        ? 'Categories'
+        : typedPathname === '/dashboard/orders'
+          ? 'Orders'
+          : 'Overview';
+
   const currentUser = user ?? session?.user ?? null;
   const fullName = currentUser === null ? '' : `${currentUser.firstName} ${currentUser.lastName}`;
 
@@ -84,6 +95,7 @@ export function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-muted/30">
+      <Title text={ title } />
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r bg-card lg:flex">
         <div className="flex h-16 items-center gap-3 border-b px-5">
           <div className="flex items-center gap-3 select-none">
